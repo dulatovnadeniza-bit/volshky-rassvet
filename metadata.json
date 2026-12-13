@@ -1,0 +1,10 @@
+{
+  "name": "Волжский рассвет",
+  "description": "Интерактивный литературный сайт по творчеству А. Н. Островского: каталог пьес, ожившие герои «Грозы», разбор речи, распознавание предметов и литературный тест.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Lora", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Requested Summer Kalinov Museum Palette */
+  --color-ivory: #FFF8E9;
+  --color-cream-card: #FFFDF7;
+  --color-cream-soft: #F9F0DB;
+  --color-sky: #A9D8E8;
+  --color-sun: #F4D46B;
+  --color-coral: #E99A7D;
+  --color-sage: #A9BDA0;
+  --color-lavender: #D9C6E8;
+
+  /* Accessible Deep Ink Counterparts (WCAG AA compliant) */
+  --color-ink: #252A26;
+  --color-ink-muted: #5B6059;
+  --color-emerald-deep: #294E3B;
+  --color-seafoam: #2A657E;
+  --color-navy-noble: #1F4E63;
+  --color-gold-muted: #C29F53;
+  --color-terracotta: #873923;
+  --color-plum-deep: #51366B;
+  --color-graphite: #252A26;
+  --color-taupe: #5B6059;
+}
+
+@layer base {
+  html {
+    background-color: #FFF8E9;
+    color: #252A26;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #FFF8E9;
+    color: #252A26;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial drop cap for opening museum prose */
+.editorial-dropcap::first-letter {
+  font-family: var(--font-serif);
+  font-size: 3.45rem;
+  font-weight: 600;
+  line-height: 0.82;
+  float: left;
+  margin-right: 0.65rem;
+  margin-top: 0.25rem;
+  color: #294E3B;
+}
+
+/* Museum paper card with gentle rounded corners and single-level elevation */
+.album-card {
+  background-color: #FFFDF7;
+  border: 1px solid rgba(182, 148, 86, 0.34);
+  box-shadow: 0 10px 30px -16px rgba(37, 42, 38, 0.11);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.album-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: rgba(42, 101, 126, 0.48);
+  box-shadow: 0 18px 36px -16px rgba(42, 101, 126, 0.18);
+}
+
+/* Artistic layered mat frame for character & museum portraits */
+.portrait-art-frame {
+  position: relative;
+  border-radius: 0.875rem;
+  padding: 0.5rem;
+  background: linear-gradient(145deg, #FFFDF7 0%, #F7EDD5 100%);
+  border: 1px solid rgba(194, 159, 83, 0.52);
+  box-shadow: 0 14px 32px -18px rgba(37, 42, 38, 0.2);
+}
+
+.portrait-art-frame::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(194, 159, 83, 0.26);
+  pointer-events: none;
+}
+
+.gold-hairline {
+  border-color: rgba(194, 159, 83, 0.36);
+}
+
+@keyframes gentleFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-album-reveal {
+  animation: gentleFadeUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-album-reveal {
+    animation: none;
+  }
+  .album-card,
+  .album-card-interactive:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Print / PDF Book Export layout */
+.print-only-book {
+  display: none;
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #1c1917 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-book {
+    display: block !important;
+  }
+
+  .print-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+}
