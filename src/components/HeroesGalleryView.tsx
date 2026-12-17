@@ -21,43 +21,43 @@ export function HeroesGalleryView({ onCharacterChatted }: HeroesGalleryViewProps
   };
 
   return (
-    <div className="heroes-museum-canvas min-h-screen text-[#252A26]">
+    <div className="heroes-museum-canvas min-h-screen text-[#F6EAEF]">
       <div className="mx-auto max-w-[1360px] px-5 py-10 sm:px-6 lg:py-14 space-y-12">
         {/* Museum Header Banner */}
         <motion.header
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-2xl border border-[#C29F53]/45 bg-[#FFFDF7] p-7 sm:p-10 shadow-xs"
+          className="rounded-2xl border border-[#D4A5B5]/35 bg-[#28111B] p-7 sm:p-10 shadow-md"
           style={{
             backgroundImage:
-              'radial-gradient(ellipse 55% 65% at 88% 20%, rgba(169, 216, 232, 0.28), transparent 62%), radial-gradient(ellipse 48% 55% at 14% 85%, rgba(247, 217, 196, 0.35), transparent 58%)',
+              'radial-gradient(ellipse 55% 65% at 88% 20%, rgba(139, 63, 89, 0.28), transparent 62%), radial-gradient(ellipse 48% 55% at 14% 85%, rgba(212, 165, 181, 0.14), transparent 58%)',
           }}
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#1F4E63]">
-                <span>Литературный музей «Волжский рассвет»</span>
-                <span aria-hidden="true" className="text-[#C29F53]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#E5C3CE]">
+                <span>Литературный музей-галерея</span>
+                <span aria-hidden="true" className="text-[#D4A5B5]">
                   ·
                 </span>
-                <span className="text-[#873923]">Пьеса А. Н. Островского «Гроза»</span>
+                <span className="text-[#CFAAB6]">Пьеса А. Н. Островского «Гроза»</span>
               </div>
 
               <div className="space-y-2">
-                <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#252A26] sm:text-5xl">
-                  Ожившие герои
+                <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#F6EAEF] sm:text-5xl">
+                  Ожившие герои · персонажи грозы
                 </h1>
-                <p className="max-w-2xl font-serif text-xl italic text-[#294E3B] sm:text-2xl">
+                <p className="max-w-2xl font-serif text-xl italic text-[#E5C3CE] sm:text-2xl">
                   Познакомьтесь с героями Калинова. Каждый из них готов рассказать свою историю
                 </p>
               </div>
 
-              <MuseumFlourishDivider accentColor="#C29F53" />
+              <MuseumFlourishDivider accentColor="#D4A5B5" />
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border border-[#A9BDA0]/60 bg-[#A9BDA0]/16 px-4 py-3 text-xs text-[#294E3B] shrink-0">
-              <Film className="h-4 w-4 shrink-0" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#D4A5B5]/35 bg-[#361624] px-4 py-3 text-xs text-[#F6EAEF] shrink-0">
+              <Film className="h-4 w-4 shrink-0 text-[#E5C3CE]" />
               <span className="tabular-nums font-medium">
                 5 живых видеопортретов · просмотрено {metHeroes.length} из {ALIVE_HEROES_LIST.length}
               </span>
@@ -78,17 +78,18 @@ export function HeroesGalleryView({ onCharacterChatted }: HeroesGalleryViewProps
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.35, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className={`heroes-card-frame flex flex-col overflow-hidden rounded-2xl border bg-gradient-to-b ${hero.accentBorder} ${hero.accentGradient} ${colSpanClass}`}
+                onClick={() => handleOpenHero(hero)}
+                className={`heroes-card-frame group flex cursor-pointer flex-col overflow-hidden rounded-2xl border bg-gradient-to-b ${hero.accentBorder} ${hero.accentGradient} ${colSpanClass}`}
               >
                 {/* Framed Realistic Portrait */}
                 <div className="p-4 pb-0">
                   <div className="portrait-art-frame overflow-hidden rounded-xl p-1.5">
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#C29F53]/30 bg-[#F4E8D4]">
+                    <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-[#D4A5B5]/35 bg-[#1B0B12] shadow-inner">
                       <img
                         src={hero.portraitUrl}
-                        alt={`Реалистичный портрет: ${hero.name}`}
+                        alt={`Портрет героя: ${hero.name}`}
                         referrerPolicy="no-referrer"
-                        className="h-full w-full object-cover object-top"
+                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
                   </div>
@@ -101,18 +102,18 @@ export function HeroesGalleryView({ onCharacterChatted }: HeroesGalleryViewProps
                       <p className={`text-xs font-medium ${hero.accentInk}`}>
                         {hero.role}
                       </p>
-                      <h2 className="font-serif text-2xl font-semibold leading-snug text-[#252A26]">
+                      <h2 className="font-serif text-2xl font-semibold leading-snug text-[#F6EAEF]">
                         {hero.name}
                       </h2>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[#5B6059]">
+                    <p className="text-sm leading-relaxed text-[#CFAAB6]">
                       {hero.description}
                     </p>
 
                     {/* Clean unboxed behavior / mimicry traits */}
-                    <p className="border-t border-[#C29F53]/25 pt-3 text-xs leading-relaxed text-[#5B6059]">
-                      <span className="font-medium text-[#252A26]">Мимика и манера: </span>
+                    <p className="border-t border-[#D4A5B5]/25 pt-3 text-xs leading-relaxed text-[#CFAAB6]">
+                      <span className="font-medium text-[#F6EAEF]">Мимика и манера: </span>
                       {hero.emotions.join(' · ')}
                     </p>
                   </div>
@@ -120,8 +121,11 @@ export function HeroesGalleryView({ onCharacterChatted }: HeroesGalleryViewProps
                   <div className="pt-1">
                     <button
                       type="button"
-                      onClick={() => handleOpenHero(hero)}
-                      className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-[#FFF8E9] shadow-xs transition-colors ${hero.buttonBg} ${hero.buttonHoverBg}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleOpenHero(hero);
+                      }}
+                      className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-[#F6EAEF] shadow-sm transition-colors ${hero.buttonBg} ${hero.buttonHoverBg}`}
                     >
                       <Play className="h-4 w-4 fill-current" />
                       <span>Познакомиться</span>

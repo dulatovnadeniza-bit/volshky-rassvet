@@ -726,19 +726,19 @@ export function CameraTeachablePanel({
   return (
     <section className="album-card rounded-lg p-6 sm:p-8 space-y-6">
       {/* Section Heading & Engine Tabs */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#B69A61]/30 pb-5 lg:flex-row lg:items-end">
+      <div className="flex flex-col justify-between gap-4 border-b border-[#8E4963]/35 pb-5 lg:flex-row lg:items-end">
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#477C78]">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#E2B5C4]">
             <span>Камера реального времени</span>
             <span aria-hidden="true">·</span>
             <span>TensorFlow.js</span>
             <span aria-hidden="true">·</span>
             <span>Google Teachable Machine</span>
           </div>
-          <h2 className="font-serif text-3xl font-semibold text-[#30332F]">
+          <h2 className="font-serif text-3xl font-semibold text-[#F6EAEF]">
             Живое распознавание предметов через камеру
           </h2>
-          <p className="max-w-2xl text-xs leading-relaxed text-[#777267]">
+          <p className="max-w-2xl text-xs leading-relaxed text-[#CFAAB6]">
             Наведите камеру телефона или компьютера на физический объект — обученная нейросеть
             непрерывно классифицирует видеопоток в реальном времени, оценивает уверенность и
             связывает находку с драмой А. Н. Островского «Гроза».
@@ -749,7 +749,7 @@ export function CameraTeachablePanel({
         <div
           role="tablist"
           aria-label="Выбор модели распознавания"
-          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#B69A61]/35 bg-[#F1EBDD] p-1 shrink-0"
+          className="inline-flex flex-wrap items-center gap-1 rounded-lg border border-[#8E4963]/45 bg-[#1F0C15] p-1 shrink-0"
         >
           <button
             type="button"
@@ -758,8 +758,8 @@ export function CameraTeachablePanel({
             onClick={() => handleSelectEngineMode('mobilenet')}
             className={`cursor-pointer rounded-md px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               engineMode === 'mobilenet'
-                ? 'bg-[#245B4A] text-[#F7F3E9] shadow-xs'
-                : 'text-[#30332F] hover:bg-[#F7F3E9]'
+                ? 'bg-[#8B3F59] text-[#F6EAEF] shadow-xs'
+                : 'text-[#CFAAB6] hover:bg-[#2B121D] hover:text-[#F6EAEF]'
             }`}
           >
             Модель MobileNet
@@ -772,8 +772,8 @@ export function CameraTeachablePanel({
             onClick={() => handleSelectEngineMode('custom')}
             className={`cursor-pointer rounded-md px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               engineMode === 'custom'
-                ? 'bg-[#245B4A] text-[#F7F3E9] shadow-xs'
-                : 'text-[#30332F] hover:bg-[#F7F3E9]'
+                ? 'bg-[#8B3F59] text-[#F6EAEF] shadow-xs'
+                : 'text-[#CFAAB6] hover:bg-[#2B121D] hover:text-[#F6EAEF]'
             }`}
           >
             Свои классы ({trainedClassesCount})
@@ -786,8 +786,8 @@ export function CameraTeachablePanel({
             onClick={() => handleSelectEngineMode('teachable_url')}
             className={`cursor-pointer rounded-md px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               engineMode === 'teachable_url'
-                ? 'bg-[#245B4A] text-[#F7F3E9] shadow-xs'
-                : 'text-[#30332F] hover:bg-[#F7F3E9]'
+                ? 'bg-[#8B3F59] text-[#F6EAEF] shadow-xs'
+                : 'text-[#CFAAB6] hover:bg-[#2B121D] hover:text-[#F6EAEF]'
             }`}
           >
             Teachable Machine URL
@@ -799,8 +799,8 @@ export function CameraTeachablePanel({
       <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
         {/* Left 6 Columns: Live Video Stream & Controls */}
         <div className="space-y-4 lg:col-span-6">
-          <div className="relative overflow-hidden rounded-lg border border-[#B69A61]/55 bg-[#121614] shadow-sm">
-            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#121614]">
+          <div className="relative overflow-hidden rounded-lg border border-[#8E4963]/55 bg-[#12070C] shadow-sm">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#12070C]">
               <video
                 ref={videoRef}
                 autoPlay
@@ -812,14 +812,14 @@ export function CameraTeachablePanel({
               />
 
               {!cameraActive && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#F1EBDD] to-[#E9E0CE] p-6 text-center">
-                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#B69A61]/45 bg-[#FBF8F1] text-[#245B4A]">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-[#28111B] to-[#1A0B12] p-6 text-center">
+                  <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full border border-[#D4A5B5]/45 bg-[#3A1927] text-[#E5C3CE]">
                     <Camera className="h-6 w-6" />
                   </div>
-                  <p className="font-serif text-2xl font-semibold text-[#30332F]">
+                  <p className="font-serif text-2xl font-semibold text-[#F6EAEF]">
                     Камера отключена
                   </p>
-                  <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[#777267]">
+                  <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-[#CFAAB6]">
                     Нажмите «Включить камеру», разрешите доступ в браузере и покажите объект
                     в объектив. Анализ идёт прямо в браузере через TensorFlow.js.
                   </p>
@@ -827,7 +827,7 @@ export function CameraTeachablePanel({
                     type="button"
                     disabled={cameraStarting}
                     onClick={() => void startCameraWithFacing(facingMode)}
-                    className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#245B4A] px-5 py-2.5 text-sm font-medium text-[#F7F3E9] transition-colors hover:bg-[#1C483B] disabled:opacity-50 whitespace-nowrap shrink-0"
+                    className="mt-5 inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#8B3F59] px-5 py-2.5 text-sm font-medium text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] disabled:opacity-50 whitespace-nowrap shrink-0"
                   >
                     {cameraStarting ? (
                       <>
@@ -845,8 +845,8 @@ export function CameraTeachablePanel({
               )}
 
               {cameraActive && modelLoading && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#121614]/70 p-4 text-center text-[#F7F3E9]">
-                  <Loader2 className="mb-2 h-7 w-7 animate-spin text-[#B69A61]" />
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#14070D]/75 p-4 text-center text-[#F6EAEF]">
+                  <Loader2 className="mb-2 h-7 w-7 animate-spin text-[#D4A5B5]" />
                   <p className="text-sm font-medium">
                     Загружаем обученную модель TensorFlow.js…
                   </p>
@@ -855,14 +855,14 @@ export function CameraTeachablePanel({
             </div>
 
             {/* Clean unboxed live stream bar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#B69A61]/30 bg-[#FBF8F1] px-4 py-2.5 text-xs text-[#777267]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#8E4963]/35 bg-[#1F0C15] px-4 py-2.5 text-xs text-[#CFAAB6]">
               <div className="flex items-center gap-2">
                 <Video
                   className={`h-3.5 w-3.5 ${
-                    cameraActive ? 'text-[#245B4A]' : 'text-[#777267]'
+                    cameraActive ? 'text-[#E5C3CE]' : 'text-[#CFAAB6]'
                   }`}
                 />
-                <span className="font-medium text-[#30332F]">
+                <span className="font-medium text-[#F6EAEF]">
                   {cameraActive
                     ? 'Видеопоток активен · непрерывный анализ'
                     : 'Ожидание запуска камеры'}
@@ -875,7 +875,7 @@ export function CameraTeachablePanel({
                 {cameraActive && (
                   <>
                     <span aria-hidden="true">·</span>
-                    <span className="text-[#245B4A]">{fpsText} кадр/с</span>
+                    <span className="text-[#E5C3CE]">{fpsText} кадр/с</span>
                   </>
                 )}
               </div>
@@ -889,7 +889,7 @@ export function CameraTeachablePanel({
                 type="button"
                 disabled={cameraStarting}
                 onClick={() => void startCameraWithFacing(facingMode)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#245B4A] px-5 py-2.5 text-sm font-medium text-[#F7F3E9] transition-colors hover:bg-[#1C483B] disabled:opacity-50 whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#8B3F59] px-5 py-2.5 text-sm font-medium text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] disabled:opacity-50 whitespace-nowrap shrink-0"
               >
                 <Camera className="h-4 w-4" />
                 <span>Включить камеру</span>
@@ -898,7 +898,7 @@ export function CameraTeachablePanel({
               <button
                 type="button"
                 onClick={stopCameraStream}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#8C4E37] px-5 py-2.5 text-sm font-medium text-[#F7F3E9] transition-colors hover:bg-[#733D29] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#78263C] px-5 py-2.5 text-sm font-medium text-[#F6EAEF] transition-colors hover:bg-[#8E2F48] whitespace-nowrap shrink-0"
               >
                 <CameraOff className="h-4 w-4" />
                 <span>Остановить камеру</span>
@@ -914,9 +914,9 @@ export function CameraTeachablePanel({
                   ? 'Переключить между передней и задней камерой'
                   : 'Переключить режим камеры (передняя / задняя)'
               }
-              className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#B69A61]/55 bg-[#F7F3E9] px-4 py-2.5 text-sm font-medium text-[#30332F] transition-colors hover:border-[#245B4A] hover:bg-[#F1EBDD] whitespace-nowrap shrink-0"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-4 py-2.5 text-sm font-medium text-[#F6EAEF] transition-colors hover:border-[#D4A5B5] hover:bg-[#3A1927] whitespace-nowrap shrink-0"
             >
-              <RefreshCw className="h-4 w-4 text-[#344D65]" />
+              <RefreshCw className="h-4 w-4 text-[#E2B5C4]" />
               <span>
                 {facingMode === 'environment'
                   ? 'Переключить на переднюю'
@@ -926,15 +926,15 @@ export function CameraTeachablePanel({
           </div>
 
           {/* Confidence Threshold Control */}
-          <div className="rounded-md border border-[#B69A61]/30 bg-[#F7F3E9] px-4 py-3 space-y-1.5">
+          <div className="rounded-md border border-[#8E4963]/40 bg-[#1F0C15] px-4 py-3 space-y-1.5">
             <div className="flex items-center justify-between text-xs">
               <label
                 htmlFor="tm-confidence-threshold"
-                className="font-medium text-[#30332F]"
+                className="font-medium text-[#F6EAEF]"
               >
                 Порог уверенности модели
               </label>
-              <span className="font-mono font-medium text-[#245B4A] tabular-nums">
+              <span className="font-mono font-medium text-[#E5C3CE] tabular-nums">
                 {confidenceThreshold}%
               </span>
             </div>
@@ -946,16 +946,16 @@ export function CameraTeachablePanel({
               step={5}
               value={confidenceThreshold}
               onChange={(e) => setConfidenceThreshold(Number(e.target.value))}
-              className="w-full accent-[#245B4A]"
+              className="w-full accent-[#D4A5B5]"
             />
-            <p className="text-[11px] text-[#777267]">
+            <p className="text-[11px] text-[#CFAAB6]">
               Если максимальная вероятность ниже {confidenceThreshold}%, система честно выведет
               «Объект пока не распознан».
             </p>
           </div>
 
           {(cameraError || modelError) && (
-            <div className="flex items-start gap-2.5 rounded-md border border-[#B8755B]/50 bg-[#B8755B]/12 p-3.5 text-xs leading-relaxed text-[#8C4E37]">
+            <div className="flex items-start gap-2.5 rounded-md border border-[#E1889B]/55 bg-[#521A2B]/80 p-3.5 text-xs leading-relaxed text-[#F4B4C2]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{cameraError || modelError}</span>
             </div>
@@ -964,13 +964,13 @@ export function CameraTeachablePanel({
 
         {/* Right 6 Columns: Real-Time Classification, Probability Bars & Literary Description */}
         <div className="space-y-5 lg:col-span-6">
-          <div className="rounded-lg border border-[#B69A61]/40 bg-[#F7F3E9] p-6 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#B69A61]/30 pb-3.5">
+          <div className="rounded-lg border border-[#8E4963]/45 bg-[#1F0C15] p-6 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#8E4963]/35 pb-3.5">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-[#477C78]">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#E2B5C4]">
                   Результат анализа в реальном времени
                 </p>
-                <h3 className="mt-1 font-serif text-2xl font-semibold text-[#30332F]">
+                <h3 className="mt-1 font-serif text-2xl font-semibold text-[#F6EAEF]">
                   {!cameraActive
                     ? 'Камера ожидает включения'
                     : engineMode === 'custom' && trainedClassesCount === 0
@@ -987,10 +987,10 @@ export function CameraTeachablePanel({
 
               {cameraActive && isConfident && topPrediction && (
                 <div className="text-right">
-                  <span className="block text-[11px] uppercase tracking-wider text-[#777267]">
+                  <span className="block text-[11px] uppercase tracking-wider text-[#CFAAB6]">
                     Уверенность
                   </span>
-                  <span className="font-mono text-2xl font-semibold text-[#245B4A] tabular-nums">
+                  <span className="font-mono text-2xl font-semibold text-[#E5C3CE] tabular-nums">
                     {topPrediction.percent}%
                   </span>
                 </div>
@@ -999,7 +999,7 @@ export function CameraTeachablePanel({
 
             {/* Active state hints when camera is off or custom/TM model not yet configured */}
             {!cameraActive && (
-              <p className="text-sm leading-relaxed text-[#777267]">
+              <p className="text-sm leading-relaxed text-[#CFAAB6]">
                 После запуска камеры модель{' '}
                 {engineMode === 'mobilenet'
                   ? 'TensorFlow.js MobileNet'
@@ -1012,28 +1012,28 @@ export function CameraTeachablePanel({
             )}
 
             {cameraActive && !activeModeReady && !modelLoading && (
-              <div className="rounded-md border border-[#B69A61]/40 bg-[#FBF8F1] p-4 text-xs leading-relaxed text-[#777267]">
+              <div className="rounded-md border border-[#8E4963]/45 bg-[#2B121D] p-4 text-xs leading-relaxed text-[#CFAAB6]">
                 {engineMode === 'custom' ? (
                   <p>
                     Во вкладке «Свои классы» пока нет записанных образцов. Нажмите{' '}
-                    <strong className="text-[#30332F]">«Снять с камеры»</strong> или загрузите фото
+                    <strong className="text-[#F6EAEF]">«Снять с камеры»</strong> или загрузите фото
                     для одного или нескольких классов ниже — после этого классификация заработает
                     мгновенно.
                   </p>
                 ) : (
                   <p>
                     Укажите ссылку на модель Google Teachable Machine или загрузите её файлы
-                    (<code className="font-mono">model.json</code>,{' '}
-                    <code className="font-mono">weights.bin</code>,{' '}
-                    <code className="font-mono">metadata.json</code>) в панели ниже.
+                    (<code className="font-mono text-[#E5C3CE]">model.json</code>,{' '}
+                    <code className="font-mono text-[#E5C3CE]">weights.bin</code>,{' '}
+                    <code className="font-mono text-[#E5C3CE]">metadata.json</code>) в панели ниже.
                   </p>
                 )}
               </div>
             )}
 
             {cameraActive && activeModeReady && !isConfident && (
-              <div className="rounded-md border border-[#B69A61]/35 bg-[#FBF8F1] p-4 text-xs leading-relaxed text-[#777267]">
-                <p className="font-semibold text-[#30332F]">Объект пока не распознан</p>
+              <div className="rounded-md border border-[#8E4963]/45 bg-[#2B121D] p-4 text-xs leading-relaxed text-[#CFAAB6]">
+                <p className="font-semibold text-[#F6EAEF]">Объект пока не распознан</p>
                 <p className="mt-1">
                   Ни один класс не набрал уверенности выше {confidenceThreshold}%. Наведите камеру
                   ближе на предмет, выровняйте освещение или дообучите модель новым примером.
@@ -1044,7 +1044,7 @@ export function CameraTeachablePanel({
             {/* Visual Probability Indicators */}
             {cameraActive && predictions.length > 0 && (
               <div className="space-y-2.5">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#777267]">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#CFAAB6]">
                   Визуальные индикаторы вероятности
                 </p>
                 <div className="space-y-2.5">
@@ -1052,27 +1052,27 @@ export function CameraTeachablePanel({
                     const meetsThreshold = pred.percent >= confidenceThreshold;
                     const barColor =
                       idx === 0 && meetsThreshold
-                        ? 'bg-[#245B4A]'
+                        ? 'bg-[#D4A5B5]'
                         : meetsThreshold
-                          ? 'bg-[#477C78]'
-                          : 'bg-[#B69A61]/70';
+                          ? 'bg-[#9E4B67]'
+                          : 'bg-[#6E354A]';
 
                     return (
                       <div key={pred.classId} className="space-y-1">
                         <div className="flex items-center justify-between gap-3 text-xs">
                           <span
                             className={`truncate font-medium ${
-                              idx === 0 && meetsThreshold ? 'text-[#245B4A]' : 'text-[#30332F]'
+                              idx === 0 && meetsThreshold ? 'text-[#E5C3CE]' : 'text-[#F6EAEF]'
                             }`}
                             title={pred.displayLabel}
                           >
                             {pred.displayLabel}
                           </span>
-                          <span className="font-mono font-medium text-[#30332F] tabular-nums shrink-0">
+                          <span className="font-mono font-medium text-[#F6EAEF] tabular-nums shrink-0">
                             {pred.percent}%
                           </span>
                         </div>
-                        <div className="h-2 w-full overflow-hidden rounded-full bg-[#E9E0CE]">
+                        <div className="h-2 w-full overflow-hidden rounded-full bg-[#341624]">
                           <div
                             className={`h-full rounded-full transition-all duration-150 ${barColor}`}
                             style={{ width: `${Math.max(2, Math.min(100, pred.percent))}%` }}
@@ -1090,45 +1090,45 @@ export function CameraTeachablePanel({
               <div
                 className={`space-y-3 rounded-md border p-4 ${
                   literaryOutcome.hasGrozaLink
-                    ? 'border-[#245B4A]/35 bg-[#245B4A]/8'
-                    : 'border-[#B69A61]/35 bg-[#FBF8F1]'
+                    ? 'border-[#D4A5B5]/45 bg-[#8B3F59]/22'
+                    : 'border-[#8E4963]/45 bg-[#2B121D]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#30332F]">
-                    <BookOpen className="h-4 w-4 text-[#245B4A]" />
+                  <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#F6EAEF]">
+                    <BookOpen className="h-4 w-4 text-[#E2B5C4]" />
                     <span>
                       {literaryOutcome.hasGrozaLink
                         ? 'Литературное описание · Драма «Гроза»'
                         : 'Литературно-историческая заметка'}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-[#777267]">
+                  <span className="font-mono text-[11px] text-[#CFAAB6]">
                     Класс модели: {topPrediction.rawLabel.split(',')[0]}
                   </span>
                 </div>
 
-                <p className="text-sm leading-relaxed text-[#30332F]">
+                <p className="text-sm leading-relaxed text-[#EAD3DC]">
                   {literaryOutcome.literaryDescription}
                 </p>
 
-                <p className="text-xs leading-relaxed text-[#777267]">
-                  <strong className="text-[#30332F]">Смысл и контекст: </strong>
+                <p className="text-xs leading-relaxed text-[#CFAAB6]">
+                  <strong className="text-[#F6EAEF]">Смысл и контекст: </strong>
                   {literaryOutcome.symbolism}
                 </p>
 
                 {literaryOutcome.characters.length > 0 && (
-                  <p className="text-xs text-[#777267]">
-                    <strong className="text-[#30332F]">Персонажи пьесы: </strong>
+                  <p className="text-xs text-[#CFAAB6]">
+                    <strong className="text-[#F6EAEF]">Персонажи пьесы: </strong>
                     {literaryOutcome.characters.join(' · ')}
                   </p>
                 )}
 
                 {literaryOutcome.quote && (
-                  <blockquote className="border-y border-[#B69A61]/35 py-2.5 text-xs italic text-[#344D65]">
+                  <blockquote className="border-y border-[#8E4963]/40 py-2.5 text-xs italic text-[#E5C3CE]">
                     «{literaryOutcome.quote}»
                     {literaryOutcome.quoteSource && (
-                      <span className="not-italic text-[#777267]">
+                      <span className="not-italic text-[#CFAAB6]">
                         {' '}
                         — {literaryOutcome.quoteSource}
                       </span>
@@ -1146,7 +1146,7 @@ export function CameraTeachablePanel({
                           literaryOutcome.catalogItem!.id,
                         ]);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#245B4A] px-3.5 py-2 text-xs font-medium text-[#F7F3E9] transition-colors hover:bg-[#1C483B] whitespace-nowrap shrink-0"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B3F59] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] whitespace-nowrap shrink-0"
                     >
                       <span>Открыть полное досье в галерее</span>
                     </button>
@@ -1160,9 +1160,9 @@ export function CameraTeachablePanel({
                         literaryOutcome.catalogItem ? [literaryOutcome.catalogItem.id] : [],
                       )
                     }
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3.5 py-2 text-xs font-medium text-[#30332F] transition-colors hover:border-[#245B4A] whitespace-nowrap shrink-0"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:border-[#D4A5B5] whitespace-nowrap shrink-0"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#245B4A]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#E5C3CE]" />
                     <span>Сохранить находку в историю</span>
                   </button>
                 </div>
@@ -1174,17 +1174,17 @@ export function CameraTeachablePanel({
 
       {/* Mode-Specific Panel 2: Custom Class Training & Expansion Studio (Teachable Machine Transfer Learning) */}
       {engineMode === 'custom' && (
-        <div className="space-y-6 border-t border-[#B69A61]/35 pt-6">
+        <div className="space-y-6 border-t border-[#8E4963]/35 pt-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#245B4A]">
+              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-[#E2B5C4]">
                 <Layers className="h-3.5 w-3.5" />
                 <span>Дополнительное обучение модели в браузере</span>
               </div>
-              <h3 className="font-serif text-2xl font-semibold text-[#30332F]">
+              <h3 className="font-serif text-2xl font-semibold text-[#F6EAEF]">
                 Расширение списка распознаваемых классов ({customClasses.length})
               </h3>
-              <p className="text-xs leading-relaxed text-[#777267]">
+              <p className="text-xs leading-relaxed text-[#CFAAB6]">
                 Снимите образцы предметов с веб-камеры (или загрузите фотографии) для каждого
                 класса. Модель извлекает признаки через TensorFlow.js MobileNet и обучает
                 классификатор в реальном времени без отправки видео на сервер.
@@ -1195,14 +1195,14 @@ export function CameraTeachablePanel({
               <button
                 type="button"
                 onClick={handleExportCustomModel}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/45 bg-[#F7F3E9] px-3 py-1.5 text-xs font-medium text-[#30332F] hover:border-[#245B4A] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/50 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] whitespace-nowrap shrink-0"
               >
-                <Download className="h-3.5 w-3.5 text-[#344D65]" />
+                <Download className="h-3.5 w-3.5 text-[#E2B5C4]" />
                 <span>Экспорт классов</span>
               </button>
 
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/45 bg-[#F7F3E9] px-3 py-1.5 text-xs font-medium text-[#30332F] hover:border-[#245B4A] whitespace-nowrap shrink-0">
-                <FolderUp className="h-3.5 w-3.5 text-[#344D65]" />
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/50 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] whitespace-nowrap shrink-0">
+                <FolderUp className="h-3.5 w-3.5 text-[#E2B5C4]" />
                 <span>Импорт JSON</span>
                 <input
                   type="file"
@@ -1218,7 +1218,7 @@ export function CameraTeachablePanel({
                   setCustomClasses(DEFAULT_CUSTOM_CLASSES);
                   setTrainingNotice('Список классов сброшен к базовым заготовкам.');
                 }}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/45 bg-[#F7F3E9] px-3 py-1.5 text-xs font-medium text-[#777267] hover:text-[#8C4E37] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/50 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#CFAAB6] hover:text-[#F4B4C2] whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Сбросить</span>
@@ -1227,7 +1227,7 @@ export function CameraTeachablePanel({
           </div>
 
           {trainingNotice && (
-            <div className="rounded-md border border-[#477C78]/40 bg-[#477C78]/10 px-4 py-2.5 text-xs text-[#245B4A]">
+            <div className="rounded-md border border-[#D4A5B5]/45 bg-[#3A1927] px-4 py-2.5 text-xs text-[#E5C3CE]">
               {trainingNotice}
             </div>
           )}
@@ -1235,10 +1235,10 @@ export function CameraTeachablePanel({
           {/* Create New Class Form */}
           <form
             onSubmit={handleAddNewClass}
-            className="rounded-lg border border-[#B69A61]/40 bg-[#F1EBDD]/70 p-5 space-y-4"
+            className="rounded-lg border border-[#8E4963]/45 bg-[#1F0C15] p-5 space-y-4"
           >
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#30332F]">
-              <Plus className="h-4 w-4 text-[#245B4A]" />
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#F6EAEF]">
+              <Plus className="h-4 w-4 text-[#E2B5C4]" />
               <span>Добавить новый класс в модель</span>
             </div>
 
@@ -1246,7 +1246,7 @@ export function CameraTeachablePanel({
               <div className="md:col-span-4 space-y-1">
                 <label
                   htmlFor="new-class-name"
-                  className="block text-xs font-medium text-[#777267]"
+                  className="block text-xs font-medium text-[#CFAAB6]"
                 >
                   Название класса
                 </label>
@@ -1256,14 +1256,14 @@ export function CameraTeachablePanel({
                   value={newClassName}
                   onChange={(e) => setNewClassName(e.target.value)}
                   placeholder="Например: Шаль Катерины или Книга «Гроза»"
-                  className="w-full rounded-md border border-[#B69A61]/45 bg-[#FBF8F1] px-3 py-2 text-xs text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                  className="w-full rounded-md border border-[#8E4963]/50 bg-[#28111B] px-3 py-2 text-xs text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                 />
               </div>
 
               <div className="md:col-span-4 space-y-1">
                 <label
                   htmlFor="new-class-groza-link"
-                  className="block text-xs font-medium text-[#777267]"
+                  className="block text-xs font-medium text-[#CFAAB6]"
                 >
                   Связь с образом драмы «Гроза»
                 </label>
@@ -1275,7 +1275,7 @@ export function CameraTeachablePanel({
                       e.target.value as LiteraryObjectItem['id'] | 'none',
                     )
                   }
-                  className="w-full rounded-md border border-[#B69A61]/45 bg-[#FBF8F1] px-3 py-2 text-xs text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                  className="w-full rounded-md border border-[#8E4963]/50 bg-[#28111B] px-3 py-2 text-xs text-[#F6EAEF] focus:border-[#D4A5B5] focus:outline-none"
                 >
                   <option value="none">Свободный предмет (без привязки к символу)</option>
                   {LITERARY_OBJECTS_CATALOG.map((obj) => (
@@ -1289,7 +1289,7 @@ export function CameraTeachablePanel({
               <div className="md:col-span-4 space-y-1">
                 <label
                   htmlFor="new-class-desc"
-                  className="block text-xs font-medium text-[#777267]"
+                  className="block text-xs font-medium text-[#CFAAB6]"
                 >
                   Литературное пояснение (необязательно)
                 </label>
@@ -1299,18 +1299,18 @@ export function CameraTeachablePanel({
                   value={newClassDesc}
                   onChange={(e) => setNewClassDesc(e.target.value)}
                   placeholder="Краткое описание роли предмета..."
-                  className="w-full rounded-md border border-[#B69A61]/45 bg-[#FBF8F1] px-3 py-2 text-xs text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                  className="w-full rounded-md border border-[#8E4963]/50 bg-[#28111B] px-3 py-2 text-xs text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                 />
               </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-[11px] text-[#777267] tabular-nums">
+              <p className="text-[11px] text-[#CFAAB6] tabular-nums">
                 Всего записано обучающих образцов: {totalTrainedSamples}
               </p>
               <button
                 type="submit"
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#245B4A] px-4 py-2 text-xs font-medium text-[#F7F3E9] transition-colors hover:bg-[#1C483B] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B3F59] px-4 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] whitespace-nowrap shrink-0"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Добавить класс</span>
@@ -1330,25 +1330,25 @@ export function CameraTeachablePanel({
               return (
                 <div
                   key={cls.id}
-                  className="flex flex-col justify-between rounded-lg border border-[#B69A61]/40 bg-[#F7F3E9] p-5 space-y-4"
+                  className="flex flex-col justify-between rounded-lg border border-[#8E4963]/45 bg-[#1F0C15] p-5 space-y-4"
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#777267]">
-                          <span className="font-mono font-medium text-[#245B4A] tabular-nums">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#CFAAB6]">
+                          <span className="font-mono font-medium text-[#E5C3CE] tabular-nums">
                             Образцов: {cls.embeddings.length}
                           </span>
                           {linkedCatalog && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="text-[#477C78]">
+                              <span className="text-[#E2B5C4]">
                                 Образ «Грозы»: {linkedCatalog.title}
                               </span>
                             </>
                           )}
                         </div>
-                        <h4 className="mt-0.5 font-serif text-xl font-semibold text-[#30332F]">
+                        <h4 className="mt-0.5 font-serif text-xl font-semibold text-[#F6EAEF]">
                           {cls.name}
                         </h4>
                       </div>
@@ -1358,14 +1358,14 @@ export function CameraTeachablePanel({
                           type="button"
                           aria-label={`Удалить класс ${cls.name}`}
                           onClick={() => handleDeleteClass(cls.id)}
-                          className="cursor-pointer rounded p-1 text-[#777267] hover:bg-[#E9E0CE] hover:text-[#8C4E37]"
+                          className="cursor-pointer rounded p-1 text-[#CFAAB6] hover:bg-[#3A1927] hover:text-[#F4B4C2]"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       )}
                     </div>
 
-                    <p className="text-xs leading-relaxed text-[#777267]">
+                    <p className="text-xs leading-relaxed text-[#CFAAB6]">
                       {cls.description}
                     </p>
                   </div>
@@ -1378,19 +1378,19 @@ export function CameraTeachablePanel({
                           key={`${cls.id}-thumb-${idx}`}
                           src={thumb}
                           alt={`Образец ${idx + 1} класса ${cls.name}`}
-                          className="h-12 w-16 shrink-0 rounded border border-[#B69A61]/40 object-cover"
+                          className="h-12 w-16 shrink-0 rounded border border-[#8E4963]/45 object-cover"
                         />
                       ))}
                     </div>
                   )}
 
                   {/* Capture & Upload Actions */}
-                  <div className="flex flex-wrap items-center gap-2 border-t border-[#B69A61]/25 pt-3">
+                  <div className="flex flex-wrap items-center gap-2 border-t border-[#8E4963]/30 pt-3">
                     <button
                       type="button"
                       disabled={!cameraActive || Boolean(burstCapturingId)}
                       onClick={() => void handleCaptureSingleSample(cls.id)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#245B4A] px-3 py-1.5 text-xs font-medium text-[#F7F3E9] transition-colors hover:bg-[#1C483B] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B3F59] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0"
                     >
                       <Camera className="h-3.5 w-3.5" />
                       <span>Снять с камеры (+1)</span>
@@ -1400,7 +1400,7 @@ export function CameraTeachablePanel({
                       type="button"
                       disabled={!cameraActive || Boolean(burstCapturingId)}
                       onClick={() => void handleCaptureBurstSamples(cls.id)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#245B4A]/40 bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#245B4A] transition-colors hover:bg-[#245B4A]/10 disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D4A5B5]/45 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#E5C3CE] transition-colors hover:bg-[#3A1927] disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap shrink-0"
                     >
                       {isBursting ? (
                         <>
@@ -1415,8 +1415,8 @@ export function CameraTeachablePanel({
                       )}
                     </button>
 
-                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#30332F] transition-colors hover:border-[#245B4A] whitespace-nowrap shrink-0">
-                      <Upload className="h-3.5 w-3.5 text-[#344D65]" />
+                    <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/50 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] transition-colors hover:border-[#D4A5B5] whitespace-nowrap shrink-0">
+                      <Upload className="h-3.5 w-3.5 text-[#E2B5C4]" />
                       <span>Фото</span>
                       <input
                         type="file"
@@ -1431,7 +1431,7 @@ export function CameraTeachablePanel({
                       <button
                         type="button"
                         onClick={() => handleClearClassSamples(cls.id)}
-                        className="ml-auto cursor-pointer text-xs text-[#8C4E37] hover:underline"
+                        className="ml-auto cursor-pointer text-xs text-[#F4B4C2] hover:underline"
                       >
                         Очистить
                       </button>
@@ -1446,21 +1446,21 @@ export function CameraTeachablePanel({
 
       {/* Mode-Specific Panel 3: External Google Teachable Machine Image Model Loader */}
       {engineMode === 'teachable_url' && (
-        <div className="space-y-5 border-t border-[#B69A61]/35 pt-6">
+        <div className="space-y-5 border-t border-[#8E4963]/35 pt-6">
           <div className="space-y-1">
-            <p className="text-xs font-medium uppercase tracking-wider text-[#245B4A]">
+            <p className="text-xs font-medium uppercase tracking-wider text-[#E2B5C4]">
               Подключение модели Google Teachable Machine
             </p>
-            <h3 className="font-serif text-2xl font-semibold text-[#30332F]">
+            <h3 className="font-serif text-2xl font-semibold text-[#F6EAEF]">
               Загрузка обученной модели (Image Project)
             </h3>
-            <p className="max-w-3xl text-xs leading-relaxed text-[#777267]">
+            <p className="max-w-3xl text-xs leading-relaxed text-[#CFAAB6]">
               Вставьте публичную ссылку на модель, обученную в Google Teachable Machine (например,{' '}
-              <code className="font-mono">https://teachablemachine.withgoogle.com/models/.../</code>
+              <code className="font-mono text-[#E5C3CE]">https://teachablemachine.withgoogle.com/models/.../</code>
               ), либо загрузите три экспортированных файла (
-              <code className="font-mono">model.json</code>,{' '}
-              <code className="font-mono">weights.bin</code>,{' '}
-              <code className="font-mono">metadata.json</code>). Названия классов автоматически
+              <code className="font-mono text-[#E5C3CE]">model.json</code>,{' '}
+              <code className="font-mono text-[#E5C3CE]">weights.bin</code>,{' '}
+              <code className="font-mono text-[#E5C3CE]">metadata.json</code>). Названия классов автоматически
               сопоставятся с базой «Грозы».
             </p>
           </div>
@@ -1468,30 +1468,30 @@ export function CameraTeachablePanel({
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             <form
               onSubmit={handleLoadTmFromUrl}
-              className="space-y-3 rounded-lg border border-[#B69A61]/40 bg-[#F7F3E9] p-5 lg:col-span-7"
+              className="space-y-3 rounded-lg border border-[#8E4963]/45 bg-[#1F0C15] p-5 lg:col-span-7"
             >
               <label
                 htmlFor="tm-model-url"
-                className="block text-xs font-medium text-[#30332F]"
+                className="block text-xs font-medium text-[#F6EAEF]"
               >
                 Ссылка на модель Teachable Machine
               </label>
               <div className="flex flex-col gap-2.5 sm:flex-row">
                 <div className="relative flex-1">
-                  <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777267]" />
+                  <Link2 className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#CFAAB6]" />
                   <input
                     id="tm-model-url"
                     type="url"
                     value={tmUrlInput}
                     onChange={(e) => setTmUrlInput(e.target.value)}
                     placeholder="https://teachablemachine.withgoogle.com/models/..."
-                    className="w-full rounded-md border border-[#B69A61]/45 bg-[#FBF8F1] py-2 pl-9 pr-3 text-xs text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                    className="w-full rounded-md border border-[#8E4963]/50 bg-[#28111B] py-2 pl-9 pr-3 text-xs text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={tmLoading}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-[#245B4A] px-4 py-2 text-xs font-medium text-[#F7F3E9] transition-colors hover:bg-[#1C483B] disabled:opacity-50 whitespace-nowrap shrink-0"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md bg-[#8B3F59] px-4 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] disabled:opacity-50 whitespace-nowrap shrink-0"
                 >
                   {tmLoading ? (
                     <>
@@ -1505,19 +1505,19 @@ export function CameraTeachablePanel({
               </div>
             </form>
 
-            <div className="flex flex-col justify-between space-y-3 rounded-lg border border-[#B69A61]/40 bg-[#F7F3E9] p-5 lg:col-span-5">
+            <div className="flex flex-col justify-between space-y-3 rounded-lg border border-[#8E4963]/45 bg-[#1F0C15] p-5 lg:col-span-5">
               <div className="space-y-1">
-                <p className="text-xs font-medium text-[#30332F]">
+                <p className="text-xs font-medium text-[#F6EAEF]">
                   Или загрузите локальные файлы модели
                 </p>
-                <p className="text-[11px] text-[#777267]">
-                  Выберите вместе <code className="font-mono">model.json</code>,{' '}
-                  <code className="font-mono">weights.bin</code> и{' '}
-                  <code className="font-mono">metadata.json</code>.
+                <p className="text-[11px] text-[#CFAAB6]">
+                  Выберите вместе <code className="font-mono text-[#E5C3CE]">model.json</code>,{' '}
+                  <code className="font-mono text-[#E5C3CE]">weights.bin</code> и{' '}
+                  <code className="font-mono text-[#E5C3CE]">metadata.json</code>.
                 </p>
               </div>
 
-              <label className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#344D65] bg-[#344D65] px-4 py-2 text-xs font-medium text-[#F7F3E9] transition-colors hover:bg-[#283D51]">
+              <label className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#8E4963]/55 bg-[#5E283D] px-4 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:bg-[#73324B]">
                 <FolderUp className="h-4 w-4" />
                 <span>Выбрать файлы модели</span>
                 <input
@@ -1532,23 +1532,23 @@ export function CameraTeachablePanel({
           </div>
 
           {tmError && (
-            <div className="flex items-start gap-2 rounded-md border border-[#B8755B]/50 bg-[#B8755B]/12 p-3.5 text-xs text-[#8C4E37]">
+            <div className="flex items-start gap-2 rounded-md border border-[#E1889B]/55 bg-[#521A2B]/80 p-3.5 text-xs text-[#F4B4C2]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{tmError}</span>
             </div>
           )}
 
           {tmInfo && (
-            <div className="rounded-lg border border-[#245B4A]/35 bg-[#245B4A]/8 p-4 space-y-2">
+            <div className="rounded-lg border border-[#D4A5B5]/45 bg-[#8B3F59]/22 p-4 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-semibold text-[#245B4A]">
+                <span className="font-semibold text-[#E5C3CE]">
                   Модель подключена: {tmInfo.modelName || tmInfo.sourceLabel}
                 </span>
-                <span className="font-mono text-[#777267] tabular-nums">
+                <span className="font-mono text-[#CFAAB6] tabular-nums">
                   Классов: {tmInfo.labels.length}
                 </span>
               </div>
-              <p className="text-xs text-[#30332F]">
+              <p className="text-xs text-[#F6EAEF]">
                 Классы модели: {tmInfo.labels.join(' · ')}
               </p>
             </div>

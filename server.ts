@@ -3,7 +3,7 @@ import express, { type Request, type Response } from 'express';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import { GoogleGenAI, Type } from '@google/genai';
+import { GoogleGenAI } from '@google/genai';
 import { createKaterinaRouter } from './server/katerinaRoutes.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -23,6 +23,18 @@ function getModelName(): string {
     return envModel;
   }
   return 'gemini-4-hydrogen';
+}
+
+function getFastModelName(): string {
+  const envFast = process.env.GEMINI_FAST_MODEL?.trim();
+  if (envFast && !DEPRECATED_MODELS.has(envFast)) {
+    return envFast;
+  }
+  const envModel = process.env.GEMINI_MODEL?.trim();
+  if (envModel && !DEPRECATED_MODELS.has(envModel) && envModel !== 'gemini-4-hydrogen') {
+    return envModel;
+  }
+  return 'gemini-3.5-flash-lite';
 }
 
 function getGeminiClient(): GoogleGenAI {
@@ -77,6 +89,7 @@ async function startServer() {
       getGeminiClient,
       getTtsGeminiClient,
       getModelName,
+      getFastModelName,
     }),
   );
 
@@ -119,17 +132,20 @@ async function startServer() {
 2. Объясни, в чём именно состоит языковая или стилистическая ошибка в данном фрагменте.
 3. Отметь, как на самом деле строит живую речь этого героя А. Н. Островский.`;
 
+      const fastModel = getFastModelName();
       const ai = getGeminiClient();
-      const response = await ai.models.generateContent({
-        model: getModelName(),
-        contents: prompt,
-        config: {
-          systemInstruction:
-            'Ты — филолог и специалист по русской литературе XIX века и языку пьес А. Н. Островского. Пиши ясно, доброжелательно и грамотно, без канцелярита.',
+      const interaction = await ai.interactions.create({
+        model: fastModel,
+        input: prompt,
+        system_instruction:
+          'Ты — филолог и специалист по русской литературе XIX века и языку пьес А. Н. Островского. Пиши ясно, доброжелательно и грамотно, без канцелярита.',
+        generation_config: {
+          thinking_level: fastModel.includes('flash-lite') ? 'minimal' : 'low',
         },
+        store: false,
       });
 
-      const explanation = response.text?.trim();
+      const explanation = interaction.output_text?.trim();
       if (!explanation) {
         res.status(502).json({ error: 'Не удалось сформировать объяснение ИИ.' });
         return;
@@ -287,9 +303,9 @@ async function startServer() {
         return;
       }
 
-      const parts: Array<
-        | { text: string }
-        | { inlineData: { mimeType: string; data: string } }
+      const inputContent: Array<
+        | { type: 'text'; text: string }
+        | { type: 'image'; mime_type: string; data: string }
       > = [];
 
       if (hasImage) {
@@ -298,11 +314,10 @@ async function startServer() {
         const base64Payload = imageBase64.includes(',')
           ? imageBase64.split(',')[1]
           : imageBase64;
-        parts.push({
-          inlineData: {
-            mimeType: resolvedMime,
-            data: base64Payload,
-          },
+        inputContent.push({
+          type: 'image',
+          mime_type: resolvedMime,
+          data: base64Payload,
         });
       }
 
@@ -343,82 +358,88 @@ async function startServer() {
    - "Историко-тематическая ассоциация" — если связан с эпохой, бытом или темами.
    - "Нет прямой связи с пьесой" — если предмет далёк от мира драмы «Гроза».`;
 
-      parts.push({ text: textPrompt });
+      inputContent.push({ type: 'text', text: textPrompt });
 
+      const fastModel = getFastModelName();
       const ai = getGeminiClient();
-      const response = await ai.models.generateContent({
-        model: getModelName(),
-        contents: { parts },
-        config: {
-          systemInstruction:
-            'Ты — научный сотрудник литературного музея и эксперт по культуре XIX века и творчеству А. Н. Островского. Отвечай строго на русском языке (кроме searchQueryEn), максимально точно и честно: не выдумывай связи с «Грозой», если её нет, и не привязывай чужие картины из галереи к неподходящим объектам.',
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
+      const interaction = await ai.interactions.create({
+        model: fastModel,
+        input: inputContent,
+        system_instruction:
+          'Ты — научный сотрудник литературного музея и эксперт по культуре XIX века и творчеству А. Н. Островского. Отвечай строго на русском языке (кроме searchQueryEn), максимально точно и честно: не выдумывай связи с «Грозой», если её нет, и не привязывай чужие картины из галереи к неподходящим объектам.',
+        generation_config: {
+          thinking_level: fastModel.includes('flash-lite') ? 'minimal' : 'low',
+        },
+        store: false,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
             properties: {
               itemName: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Точное название определённого объекта.',
               },
               searchQueryEn: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Точный короткий запрос на английском (2-4 слова) для поиска фотографии объекта.',
               },
               searchQueryRu: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Точный короткий запрос на русском (2-4 слова).',
               },
               description: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Чёткое описание распознанного объекта (2-3 предложения).',
               },
               historicalInfo: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Историческая и культурно-бытовая справка об объекте (2-3 предложения).',
               },
               hasGrozaConnection: {
-                type: Type.BOOLEAN,
+                type: 'boolean',
                 description: 'True, если объект связан с пьесой «Гроза» прямо или тематически; иначе false.',
               },
               grozaConnection: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Подробное описание связи с пьесой «Гроза» (или честное пояснение её отсутствия).',
               },
               relationType: {
-                type: Type.STRING,
+                type: 'string',
                 description:
                   'Одно из значений: "Прямое упоминание в тексте", "Историко-тематическая ассоциация" или "Нет прямой связи с пьесой".',
               },
               matchedObjectIds: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
+                type: 'array',
+                items: { type: 'string' },
                 description:
                   'Строго подходящие ID из 10 зарисовок каталога. Пустой массив [], если объект отсутствует в галерее.',
               },
               matchReasoning: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Краткое пояснение подбора зарисовок (или почему их нет в галерее).',
               },
               visualSigns: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
+                type: 'array',
+                items: { type: 'string' },
                 description: 'От 2 до 4 визуальных признаков объекта.',
               },
               plays: {
-                type: Type.ARRAY,
-                items: { type: Type.STRING },
+                type: 'array',
+                items: { type: 'string' },
                 description: 'Связанные пьесы Островского (пустой массив, если связи нет).',
               },
               characterConnection: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Связь с героями «Грозы» или указание, что герои с этим объектом не связаны.',
               },
               textualEvidence: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Цитата/отсылка к пьесе или пояснение характера связи.',
               },
               symbolism: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Символическое значение в «Грозе» или в культурном контексте эпохи.',
               },
             },
@@ -443,7 +464,10 @@ async function startServer() {
         },
       });
 
-      const rawJson = response.text?.trim();
+      const rawJson = (interaction.output_text ?? '')
+        .trim()
+        .replace(/^```json\s*/i, '')
+        .replace(/```\s*$/, '');
       if (!rawJson) {
         res.status(502).json({ error: 'ИИ не вернул структурированный анализ объекта.' });
         return;
@@ -725,21 +749,24 @@ ${safeCustom ? `\nДополнительный вопрос ученика: «${
 Задача помощника:
 ${DIARY_ASSIST_PROMPTS[actionKey]}`;
 
+      const fastModel = getFastModelName();
       const ai = getGeminiClient();
-      const response = await ai.models.generateContent({
-        model: getModelName(),
-        contents: userPrompt,
-        config: {
-          systemInstruction: `Ты — мудрый литературный наставник и редактор при музее А. Н. Островского.
+      const interaction = await ai.interactions.create({
+        model: fastModel,
+        input: userPrompt,
+        system_instruction: `Ты — мудрый литературный наставник и редактор при музее А. Н. Островского.
 Правила работы:
 1. Помогай ученику развивать собственную фантазию, предлагай варианты, идеи, образные детали или редакторские правки, но НИКОГДА не пиши всю книгу целиком за ученика.
 2. Учитывай характеры героев, быт уездного Калинова и исторический контекст середины XIX века.
 3. Если вы обсуждаете альтернативный финал или новую сюжетную линию, обязательно мягко отмечай, что это авторский замысел ученика, а не оригинальный текст Островского.
 4. Пиши на красивом, понятном русском языке, кратко и структурированно (до 1400 знаков), без канцелярита и разметки markdown-решётками.`,
+        generation_config: {
+          thinking_level: fastModel.includes('flash-lite') ? 'minimal' : 'low',
         },
+        store: false,
       });
 
-      const suggestion = response.text?.trim();
+      const suggestion = interaction.output_text?.trim();
       if (!suggestion) {
         res.status(502).json({ error: 'ИИ не смог подготовить подсказку. Попробуйте ещё раз.' });
         return;

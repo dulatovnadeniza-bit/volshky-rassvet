@@ -184,7 +184,7 @@ export const CHARACTERS: CharacterProfile[] = [
     shortName: 'Катерина',
     role: 'Молодая жена Тихона Кабанова',
     ageOrStatus: 'Главная героиня · Невестка в купеческом доме',
-    portraitUrl: '/src/assets/images/portrait_katerina_1797105775076.jpg',
+    portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.24_8df3063d.jpeg',
     signatureQuote: '«Отчего люди не летают так, как птицы?»',
     speechStyle: 'Искренняя, поэтичная, народно-песенная речь с интонацией исповеди.',
     greeting:
@@ -201,7 +201,7 @@ export const CHARACTERS: CharacterProfile[] = [
     shortName: 'Кабаниха',
     role: 'Богатая купчиха, мать Тихона',
     ageOrStatus: 'Хранительница домостроевского уклада',
-    portraitUrl: '/src/assets/images/portrait_kabanikha_1797105775181.jpg',
+    portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10_3dd91fbf.jpeg',
     signatureQuote: '«Что ж, разве из страху-то не любят?»',
     speechStyle: 'Назидательная, степенная, с укором и опорой на старинный порядок.',
     greeting:
@@ -218,7 +218,7 @@ export const CHARACTERS: CharacterProfile[] = [
     shortName: 'Тихон',
     role: 'Купеческий сын, муж Катерины',
     ageOrStatus: 'Младший Кабанов · Между матерью и женой',
-    portraitUrl: '/src/assets/images/portrait_tikhon_1797105778590.jpg',
+    portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.11_a211fe1d.jpeg',
     signatureQuote: '«Да как же я могу, маменька, ослушаться!»',
     speechStyle: 'Смятенная, уклончивая, порой неожиданно горькая и откровенная.',
     greeting:
@@ -235,7 +235,7 @@ export const CHARACTERS: CharacterProfile[] = [
     shortName: 'Борис',
     role: 'Племянник купца Дикого',
     ageOrStatus: 'Воспитанник Коммерческой академии',
-    portraitUrl: '/src/assets/images/portrait_boris_1797105776016.jpg',
+    portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10__1__6dc665c3.jpeg',
     signatureQuote: '«Ах, кабы вы знали, как я полюбил её…»',
     speechStyle: 'Литературная, образованная, сдержанная и полная внутренней тоски.',
     greeting:
@@ -252,7 +252,7 @@ export const CHARACTERS: CharacterProfile[] = [
     shortName: 'Дикой',
     role: 'Именитый купец, городской самодур',
     ageOrStatus: 'Дядя Бориса · Влиятельный калиновский купец',
-    portraitUrl: '/src/assets/images/portrait_dikoy_1797105777748.jpg',
+    portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10__2__b198c453.jpeg',
     signatureQuote: '«Гроза-то нам в наказание посылается!»',
     speechStyle: 'Резкая, повелительная, вспыльчивая, с купеческим гонором.',
     greeting:

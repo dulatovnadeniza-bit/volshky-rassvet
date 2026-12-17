@@ -120,35 +120,35 @@ export const DIARY_ILLUSTRATION_LIBRARY: DiaryIllustrationItem[] = [
     id: 'katerina_portrait',
     title: 'Катерина у резного крыльца над Волгой',
     category: 'Катерина',
-    imageUrl: '/src/assets/images/portrait_katerina_1797105775076.jpg',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.24_8df3063d.jpeg',
     description: 'Художественный портрет героини в узорчатой шали на фоне речного простора.',
   },
   {
     id: 'boris_portrait',
     title: 'Борис Григорьевич у окна',
     category: 'Борис',
-    imageUrl: '/src/assets/images/portrait_boris_1797105776016.jpg',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10__1__6dc665c3.jpeg',
     description: 'Задумчивый молодой человек с книгой на фоне вечернего города.',
   },
   {
     id: 'tikhon_portrait',
     title: 'Тихон Иванович Кабанов',
     category: 'Тихон',
-    imageUrl: '/src/assets/images/portrait_tikhon_1797105778590.jpg',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.11_a211fe1d.jpeg',
     description: 'Портрет Тихона Кабанова в купеческом костюме середины XIX века.',
   },
   {
     id: 'kabanikha_portrait',
     title: 'Марфа Игнатьевна Кабанова (Кабаниха)',
     category: 'Кабаниха',
-    imageUrl: '/src/assets/images/portrait_kabanikha_1797105775181.jpg',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10_3dd91fbf.jpeg',
     description: 'Строгая хранительница старинного уклада в тёмной парчовой душегрее.',
   },
   {
     id: 'dikoy_portrait',
     title: 'Купец Савел Прокофьевич Дикой',
     category: 'Дикой',
-    imageUrl: '/src/assets/images/portrait_dikoy_1797105777748.jpg',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10__2__b198c453.jpeg',
     description: 'Властный калиновский купец в парадном кафтане.',
   },
   {
@@ -226,7 +226,7 @@ export const DIARY_COVER_OPTIONS = [
   {
     id: 'cover_katerina',
     label: 'Портрет Катерины',
-    imageUrl: '/src/assets/images/portrait_katerina_1797105775076.jpg',
+    imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.24_8df3063d.jpeg',
   },
   {
     id: 'cover_album',
@@ -302,7 +302,7 @@ export const DIARY_TEMPLATES: DiaryTemplate[] = [
       {
         chapterTitle: 'Запись первая. Утро на высоком берегу',
         text: 'Сегодня я вышла на крыльцо чуть свет, пока в доме ещё все спали. Над Волгой стелется лёгкий белый туман, и кажется, будто сама река дышит свободно и ровно. Я достала свою заветную тетрадь, чтобы записать то, о чём нельзя сказать вслух за чайным столом.',
-        imageUrl: '/src/assets/images/portrait_katerina_1797105775076.jpg',
+        imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.24_8df3063d.jpeg',
         layout: 'image-left',
       },
       {
@@ -449,7 +449,7 @@ export const DIARY_EXAMPLE_BOOKS: DiaryBook[] = [
     author: 'Артём Волков (пример ученика)',
     annotation:
       'История событий «Грозы» глазами Бориса Григорьевича — от первых прогулок по Калинову до дороги в далёкую Сибирь.',
-    coverUrl: '/src/assets/images/portrait_boris_1797105776016.jpg',
+    coverUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10__1__6dc665c3.jpeg',
     plotIdea: 'История глазами Бориса',
     characters: ['Борис Григорьевич', 'Катерина Кабанова', 'Савел Дикой'],
     setting: 'Дорога в Москву или в Сибирь',
@@ -461,7 +461,7 @@ export const DIARY_EXAMPLE_BOOKS: DiaryBook[] = [
         id: 'ex2-p1',
         chapterTitle: 'Страница 1. Чужой среди калиновских улиц',
         text: 'После московской академии Калинов казался мне сонным и суровым. Каждое утро дядюшка Савел Прокофьевич начинал с крика, и я часами стоял у окна своей комнаты, перечитывая старые книги, чтобы не растерять себя в этом доме.',
-        imageUrl: '/src/assets/images/portrait_boris_1797105776016.jpg',
+        imageUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10__1__6dc665c3.jpeg',
         imageCaption: 'Борис Григорьевич у окна',
         imageSize: 'medium',
         layout: 'image-left',

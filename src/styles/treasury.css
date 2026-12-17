@@ -1,23 +1,23 @@
-/* Раздел «Словарная сокровищница» — светлая пергаментная палитра и эстетика русской литературы XIX века */
+/* Раздел «Словарная сокровищница» — тёмно-розовая палитра с пыльно-сливовыми и серебристо-розовыми акцентами */
 
 .treasury-canvas {
-  background-color: #fff8e9;
+  background-color: #1a0b12;
   background-image:
-    radial-gradient(ellipse 68% 45% at 10% 5%, rgba(169, 189, 160, 0.25), transparent 60%),
-    radial-gradient(ellipse 56% 42% at 90% 10%, rgba(244, 212, 107, 0.22), transparent 58%),
-    radial-gradient(ellipse 60% 50% at 50% 94%, rgba(249, 240, 219, 0.85), transparent 65%);
+    radial-gradient(ellipse 68% 45% at 10% 5%, rgba(148, 73, 100, 0.25), transparent 60%),
+    radial-gradient(ellipse 56% 42% at 90% 10%, rgba(188, 124, 145, 0.18), transparent 58%),
+    radial-gradient(ellipse 60% 50% at 50% 94%, rgba(84, 30, 50, 0.42), transparent 65%);
 }
 
 .treasury-parchment-hero {
-  background: linear-gradient(135deg, #fffdf7 0%, #fff8e9 52%, #f9f0db 100%);
-  border: 1px solid rgba(194, 159, 83, 0.45);
-  box-shadow: 0 18px 44px -24px rgba(37, 42, 38, 0.16);
+  background: linear-gradient(135deg, #331623 0%, #27101a 52%, #1d0c13 100%);
+  border: 1px solid rgba(212, 165, 181, 0.42);
+  box-shadow: 0 20px 48px -24px rgba(6, 1, 4, 0.82);
 }
 
 .treasury-word-card {
-  background-color: #fffdf7;
-  border: 1px solid rgba(194, 159, 83, 0.36);
-  box-shadow: 0 10px 28px -18px rgba(37, 42, 38, 0.14);
+  background: linear-gradient(155deg, #321522 0%, #261019 100%);
+  border: 1px solid rgba(212, 165, 181, 0.3);
+  box-shadow: 0 14px 32px -18px rgba(8, 2, 5, 0.74);
   transition:
     transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -26,21 +26,21 @@
 
 .treasury-word-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(41, 78, 59, 0.52);
-  box-shadow: 0 20px 40px -20px rgba(41, 78, 59, 0.18);
+  border-color: rgba(229, 188, 201, 0.56);
+  box-shadow: 0 22px 44px -20px rgba(8, 2, 5, 0.88);
 }
 
 .treasury-modal-backdrop {
-  background: rgba(37, 42, 38, 0.42);
-  backdrop-filter: blur(6px);
+  background: rgba(14, 5, 10, 0.82);
+  backdrop-filter: blur(8px);
 }
 
 .treasury-modal-sheet {
-  background: linear-gradient(165deg, #fffdf7 0%, #fff8e9 56%, #f8eed8 100%);
-  border: 1px solid rgba(194, 159, 83, 0.65);
+  background: linear-gradient(165deg, #331623 0%, #26101a 56%, #1c0b13 100%);
+  border: 1px solid rgba(212, 165, 181, 0.52);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
-    0 32px 72px -24px rgba(37, 42, 38, 0.34);
+    inset 0 0 0 1px rgba(246, 234, 239, 0.08),
+    0 32px 72px -24px rgba(6, 1, 4, 0.88);
 }
 
 @media (prefers-reduced-motion: reduce) {

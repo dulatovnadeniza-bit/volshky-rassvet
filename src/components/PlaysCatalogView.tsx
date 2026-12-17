@@ -116,39 +116,39 @@ export function PlaysCatalogView({
 
   return (
     <div className="animate-album-reveal pb-20 space-y-12">
-      {/* Main Library Hero: Portrait + Biography + Stats (Sage & Sunny Accent) */}
+      {/* Main Library Hero: Portrait + Biography + Stats */}
       <section
-        className="border-b border-[#A9BDA0]/55 bg-[#FFF8E9]"
+        className="border-b border-[#D4A5B5]/25 bg-[#220E17]"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 60% 60% at 88% 20%, rgba(169, 189, 160, 0.28), transparent 62%), radial-gradient(ellipse 45% 45% at 15% 75%, rgba(244, 212, 107, 0.18), transparent 58%)',
+            'radial-gradient(ellipse 60% 60% at 88% 20%, rgba(139, 63, 89, 0.28), transparent 62%), radial-gradient(ellipse 45% 45% at 15% 75%, rgba(212, 165, 181, 0.14), transparent 58%)',
         }}
       >
         <div className="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-10 px-6 py-10 lg:grid-cols-12 lg:py-14">
           <div className="space-y-6 lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#294E3B]">
-              <span>Зал I · Пьесы Островского · Шалфейная библиотека</span>
-              <span aria-hidden="true" className="text-[#C29F53]">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#E5C3CE]">
+              <span>Пьеса Островского · Литературная коллекция</span>
+              <span aria-hidden="true" className="text-[#D4A5B5]">
                 ·
               </span>
-              <span className="text-[#5B6059]">{OSTROVSKY_BIOGRAPHY.dates}</span>
+              <span className="text-[#CFAAB6]">{OSTROVSKY_BIOGRAPHY.dates}</span>
             </div>
 
             <div className="space-y-2">
-              <h1 className="font-serif text-4xl font-semibold leading-tight text-[#252A26] sm:text-5xl">
+              <h1 className="font-serif text-4xl font-semibold leading-tight text-[#F6EAEF] sm:text-5xl">
                 Мир пьес Александра Островского
               </h1>
-              <p className="font-serif text-xl italic text-[#294E3B] sm:text-2xl">
+              <p className="font-serif text-xl italic text-[#E5C3CE] sm:text-2xl">
                 Откройте для себя произведения великого русского драматурга
               </p>
             </div>
 
-            <p className="max-w-3xl text-[15px] leading-relaxed text-[#30332F]">
+            <p className="max-w-3xl text-[15px] leading-relaxed text-[#F6EAEF]/90">
               {OSTROVSKY_BIOGRAPHY.summary}
             </p>
 
             {/* Highlights list */}
-            <ul className="grid grid-cols-1 gap-2 border-t border-[#B69A61]/35 pt-4 text-xs text-[#777267] sm:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-2 border-t border-[#D4A5B5]/25 pt-4 text-xs text-[#CFAAB6] sm:grid-cols-2">
               {OSTROVSKY_BIOGRAPHY.highlights.map((item) => (
                 <li key={item} className="leading-relaxed">
                   {item}
@@ -157,18 +157,18 @@ export function PlaysCatalogView({
             </ul>
 
             {/* Clean Typographic Counters */}
-            <div className="flex flex-wrap items-center gap-8 border-t border-[#B69A61]/35 pt-4 text-sm">
+            <div className="flex flex-wrap items-center gap-8 border-t border-[#D4A5B5]/25 pt-4 text-sm">
               <div>
-                <span className="font-mono text-2xl font-medium text-[#245B4A] tabular-nums">
+                <span className="font-mono text-2xl font-medium text-[#E5C3CE] tabular-nums">
                   {OSTROVSKY_PLAYS_LIBRARY.length}
                 </span>{' '}
-                <span className="text-[#777267]">произведений в библиотеке</span>
+                <span className="text-[#CFAAB6]">произведений в библиотеке</span>
               </div>
               <div>
-                <span className="font-mono text-2xl font-medium text-[#344D65] tabular-nums">
+                <span className="font-mono text-2xl font-medium text-[#D4A5B5] tabular-nums">
                   {viewedPlayIds.length} / {OSTROVSKY_PLAYS_LIBRARY.length}
                 </span>{' '}
-                <span className="text-[#777267]">изучено вами</span>
+                <span className="text-[#CFAAB6]">изучено вами</span>
               </div>
             </div>
           </div>
@@ -177,7 +177,7 @@ export function PlaysCatalogView({
           <div className="lg:col-span-4">
             <figure className="mx-auto max-w-[340px]">
               <div className="portrait-art-frame rounded-2xl p-2.5">
-                <div className="overflow-hidden rounded-xl border border-[#C29F53]/30">
+                <div className="overflow-hidden rounded-xl border border-[#D4A5B5]/30">
                   {!portraitFailed ? (
                     <img
                       src={OSTROVSKY_PORTRAIT_URL}
@@ -185,20 +185,21 @@ export function PlaysCatalogView({
                       referrerPolicy="no-referrer"
                       onError={() => setPortraitFailed(true)}
                       className="aspect-[3/4] w-full object-cover"
+                      style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.9)' }}
                     />
                   ) : (
-                    <div className="flex aspect-[3/4] w-full flex-col items-center justify-center bg-[#FFFDF7] p-6 text-center">
-                      <BookOpen className="mb-2 h-10 w-10 text-[#294E3B]" />
-                      <p className="font-serif text-xl font-semibold text-[#252A26]">
+                    <div className="flex aspect-[3/4] w-full flex-col items-center justify-center bg-[#2B121D] p-6 text-center">
+                      <BookOpen className="mb-2 h-10 w-10 text-[#E5C3CE]" />
+                      <p className="font-serif text-xl font-semibold text-[#F6EAEF]">
                         {OSTROVSKY_BIOGRAPHY.fullName}
                       </p>
                     </div>
                   )}
                 </div>
               </div>
-              <figcaption className="mt-2.5 flex items-center justify-between text-xs italic text-[#777267]">
+              <figcaption className="mt-2.5 flex items-center justify-between text-xs italic text-[#CFAAB6]">
                 <span>{OSTROVSKY_BIOGRAPHY.fullName}</span>
-                <span className="font-mono not-italic text-[#344D65] tabular-nums">
+                <span className="font-mono not-italic text-[#E5C3CE] tabular-nums">
                   {OSTROVSKY_BIOGRAPHY.dates}
                 </span>
               </figcaption>
@@ -213,21 +214,21 @@ export function PlaysCatalogView({
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {/* Search Box */}
             <div className="relative lg:col-span-5">
-              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777267]" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#CFAAB6]" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Поиск по названию, персонажу или году..."
                 aria-label="Поиск пьесы"
-                className="w-full rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] py-2.5 pl-10 pr-9 text-sm text-[#30332F] placeholder:text-[#777267]/75 focus:border-[#245B4A] focus:outline-none"
+                className="w-full rounded-md border border-[#D4A5B5]/35 bg-[#1F0C15] py-2.5 pl-10 pr-9 text-sm text-[#F6EAEF] placeholder:text-[#CFAAB6]/65 focus:border-[#E5C3CE] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Очистить поиск"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[#777267] hover:text-[#30332F]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[#CFAAB6] hover:text-[#F6EAEF]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -240,7 +241,7 @@ export function PlaysCatalogView({
                 aria-label="Фильтр по периоду"
                 value={periodFilter}
                 onChange={(e) => setPeriodFilter(e.target.value as PlayPeriodFilter)}
-                className="w-full rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3.5 py-2.5 text-sm text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                className="w-full rounded-md border border-[#D4A5B5]/35 bg-[#1F0C15] px-3.5 py-2.5 text-sm text-[#F6EAEF] focus:border-[#E5C3CE] focus:outline-none"
               >
                 {PERIOD_FILTERS.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -256,7 +257,7 @@ export function PlaysCatalogView({
                 aria-label="Фильтр по конкретному году"
                 value={exactYearFilter}
                 onChange={(e) => setExactYearFilter(e.target.value)}
-                className="w-full rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3.5 py-2.5 text-sm text-[#30332F] focus:border-[#245B4A] focus:outline-none tabular-nums"
+                className="w-full rounded-md border border-[#D4A5B5]/35 bg-[#1F0C15] px-3.5 py-2.5 text-sm text-[#F6EAEF] focus:border-[#E5C3CE] focus:outline-none tabular-nums"
               >
                 <option value="all">Любой год</option>
                 {uniqueYears.map((yr) => (
@@ -272,20 +273,20 @@ export function PlaysCatalogView({
               <button
                 type="button"
                 onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#B69A61]/55 bg-[#F1EBDD] px-3.5 py-2.5 text-xs font-medium text-[#30332F] transition-colors hover:border-[#245B4A]"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#D4A5B5]/40 bg-[#2C131E] px-3.5 py-2.5 text-xs font-medium text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3A1927]"
               >
-                <ArrowDownUp className="h-3.5 w-3.5 text-[#245B4A]" />
+                <ArrowDownUp className="h-3.5 w-3.5 text-[#E5C3CE]" />
                 <span>{sortOrder === 'asc' ? 'Хронология: 1849 ↑' : 'Хронология: 1884 ↓'}</span>
               </button>
             </div>
           </div>
 
           {/* Genre Filter Tabs & Counter */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#B69A61]/30 pt-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#D4A5B5]/25 pt-3.5">
             <div
               role="tablist"
               aria-label="Фильтр по жанрам"
-              className="flex flex-wrap items-center gap-1 rounded-lg border border-[#B69A61]/35 bg-[#F1EBDD] p-1"
+              className="flex flex-wrap items-center gap-1 rounded-lg border border-[#D4A5B5]/30 bg-[#1F0C15] p-1"
             >
               {GENRE_FILTERS.map((g) => {
                 const active = genreFilter === g.id;
@@ -298,8 +299,8 @@ export function PlaysCatalogView({
                     onClick={() => setGenreFilter(g.id)}
                     className={`cursor-pointer rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#245B4A] text-[#F7F3E9]'
-                        : 'text-[#777267] hover:text-[#30332F]'
+                        ? 'bg-[#8B3F59] text-[#F6EAEF]'
+                        : 'text-[#CFAAB6] hover:text-[#F6EAEF]'
                     }`}
                   >
                     {g.label}
@@ -308,10 +309,10 @@ export function PlaysCatalogView({
               })}
             </div>
 
-            <div className="flex items-center gap-3 text-xs text-[#777267] tabular-nums">
+            <div className="flex items-center gap-3 text-xs text-[#CFAAB6] tabular-nums">
               <span>
                 Показано:{' '}
-                <strong className="font-mono text-[#30332F]">{filteredPlays.length}</strong> из{' '}
+                <strong className="font-mono text-[#F6EAEF]">{filteredPlays.length}</strong> из{' '}
                 {OSTROVSKY_PLAYS_LIBRARY.length}
               </span>
               {(genreFilter !== 'Все' ||
@@ -321,7 +322,7 @@ export function PlaysCatalogView({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="cursor-pointer font-medium text-[#8C4E37] underline"
+                  className="cursor-pointer font-medium text-[#E5C3CE] underline"
                 >
                   Сбросить фильтры
                 </button>
@@ -333,15 +334,15 @@ export function PlaysCatalogView({
         {/* Book Cards Grid */}
         {filteredPlays.length === 0 ? (
           <div className="album-card rounded-lg p-12 text-center space-y-3">
-            <p className="font-serif text-3xl text-[#30332F]">Произведения не найдены</p>
-            <p className="text-sm text-[#777267]">
+            <p className="font-serif text-3xl text-[#F6EAEF]">Произведения не найдены</p>
+            <p className="text-sm text-[#CFAAB6]">
               Попробуйте изменить поисковый запрос (название, имя героя или год) либо сбросьте
               фильтры.
             </p>
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-2 inline-flex cursor-pointer items-center rounded-md bg-[#245B4A] px-4 py-2 text-xs font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+              className="mt-2 inline-flex cursor-pointer items-center rounded-md bg-[#8B3F59] px-4 py-2 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
             >
               Показать все {OSTROVSKY_PLAYS_LIBRARY.length} пьес
             </button>

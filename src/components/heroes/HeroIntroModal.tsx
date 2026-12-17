@@ -211,18 +211,18 @@ export function HeroIntroModal({
         className="heroes-modal-sheet relative max-h-[92vh] w-full max-w-[980px] overflow-y-auto rounded-2xl p-5 sm:p-7"
       >
         {/* Top Modal Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#C29F53]/35 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[#D4A5B5]/25 pb-4">
           <div className="space-y-1">
             <p className={`text-xs font-medium uppercase tracking-[0.16em] ${hero.accentInk}`}>
               Знакомство с героем · 5 секунд
             </p>
             <h2
               id="hero-modal-title"
-              className="font-serif text-2xl font-semibold text-[#252A26] sm:text-3xl"
+              className="font-serif text-2xl font-semibold text-[#F6EAEF] sm:text-3xl"
             >
               {hero.name}
             </h2>
-            <p className="text-xs text-[#5B6059]">{hero.role}</p>
+            <p className="text-xs text-[#CFAAB6]">{hero.role}</p>
           </div>
 
           <button
@@ -232,7 +232,7 @@ export function HeroIntroModal({
               stopAndResetVideo();
               onClose();
             }}
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#C29F53]/45 bg-[#FFFDF7] text-[#252A26] transition-colors hover:border-[#873923] hover:text-[#873923]"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[#D4A5B5]/40 bg-[#2C131E] text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3D1A29]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -243,7 +243,7 @@ export function HeroIntroModal({
           {/* Left: Large 5-Second Real Lip-Synced Video Portrait */}
           <div className="space-y-3 lg:col-span-7">
             <div className="heroes-video-frame rounded-2xl p-2.5 sm:p-3">
-              <div className="heroes-video-surface relative aspect-video w-full overflow-hidden rounded-xl border border-[#C29F53]/35">
+              <div className="heroes-video-surface relative aspect-video w-full overflow-hidden rounded-xl border border-[#D4A5B5]/35">
                 <video
                   ref={videoRef}
                   key={hero.videoUrl}
@@ -261,13 +261,13 @@ export function HeroIntroModal({
 
             {/* 5-second Timeline Progress Bar */}
             <div className="space-y-1.5 px-1">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E9DEC7]">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#3D1A29]">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#A9D8E8] via-[#C29F53] to-[#E99A7D] transition-all duration-100"
+                  className="h-full rounded-full bg-gradient-to-r from-[#8B3F59] via-[#D4A5B5] to-[#E5C3CE] transition-all duration-100"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-xs text-[#5B6059] tabular-nums">
+              <div className="flex items-center justify-between text-xs text-[#CFAAB6] tabular-nums">
                 <span>
                   {isPlaying
                     ? 'Герой говорит…'
@@ -275,7 +275,7 @@ export function HeroIntroModal({
                       ? 'Знакомство завершено'
                       : 'Пауза'}
                 </span>
-                <span className="font-mono text-[#1F4E63]">
+                <span className="font-mono text-[#E5C3CE]">
                   {elapsed.toFixed(1)} / {CLIP_DURATION_SECONDS}.0 сек
                 </span>
               </div>
@@ -286,7 +286,7 @@ export function HeroIntroModal({
               <button
                 type="button"
                 onClick={() => void handleTogglePlay()}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#294E3B] px-4 py-2.5 text-xs font-semibold text-[#FFF8E9] transition-colors hover:bg-[#1F4E63] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#8B3F59] px-4 py-2.5 text-xs font-semibold text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] whitespace-nowrap shrink-0"
               >
                 {isPlaying ? (
                   <>
@@ -304,7 +304,7 @@ export function HeroIntroModal({
               <button
                 type="button"
                 onClick={handleReplay}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#C29F53]/55 bg-[#FFFDF7] px-4 py-2.5 text-xs font-medium text-[#252A26] transition-colors hover:border-[#1F4E63] hover:bg-[#A9D8E8]/25 hover:text-[#1F4E63] whitespace-nowrap shrink-0"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#D4A5B5]/40 bg-[#2C131E] px-4 py-2.5 text-xs font-medium text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3A1927] whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-4 w-4" />
                 <span>Повторить</span>
@@ -316,8 +316,8 @@ export function HeroIntroModal({
                 aria-pressed={isMuted}
                 className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   isMuted
-                    ? 'border-[#E99A7D] bg-[#F7D9C4]/50 text-[#873923]'
-                    : 'border-[#A9D8E8]/80 bg-[#A9D8E8]/20 text-[#1F4E63] hover:bg-[#A9D8E8]/35'
+                    ? 'border-[#E1889B]/60 bg-[#4B2133] text-[#F0B8C7]'
+                    : 'border-[#D4A5B5]/45 bg-[#361624] text-[#F6EAEF] hover:bg-[#461E2F]'
                 }`}
               >
                 {isMuted ? (
@@ -335,32 +335,32 @@ export function HeroIntroModal({
             </div>
 
             {autoplayNotice && (
-              <p className="text-xs italic text-[#873923]">{autoplayNotice}</p>
+              <p className="text-xs italic text-[#F0B8C7]">{autoplayNotice}</p>
             )}
           </div>
 
           {/* Right: Short Speech Quote, Character Info & Emotions */}
           <div className="flex flex-col justify-between gap-5 lg:col-span-5">
             <div className="space-y-4">
-              <div className="rounded-xl border border-[#C29F53]/40 bg-[#FFFDF7] p-5 space-y-2">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#5B6059]">
+              <div className="rounded-xl border border-[#D4A5B5]/30 bg-[#2B121D] p-5 space-y-2">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#CFAAB6]">
                   Реплика знакомства
                 </p>
-                <blockquote className="font-serif text-xl italic leading-relaxed text-[#252A26]">
+                <blockquote className="font-serif text-xl italic leading-relaxed text-[#F6EAEF]">
                   «{hero.introSpeech}»
                 </blockquote>
               </div>
 
-              <div className="rounded-xl border border-[#A9BDA0]/55 bg-[#A9BDA0]/14 p-5 space-y-2.5">
-                <p className="text-xs font-medium uppercase tracking-wider text-[#294E3B]">
+              <div className="rounded-xl border border-[#D4A5B5]/30 bg-[#321522] p-5 space-y-2.5">
+                <p className="text-xs font-medium uppercase tracking-wider text-[#E5C3CE]">
                   Характер и мимика героя
                 </p>
-                <ul className="space-y-1.5 text-sm text-[#252A26]">
+                <ul className="space-y-1.5 text-sm text-[#F6EAEF]">
                   {hero.emotions.map((trait) => (
                     <li key={trait} className="flex items-center gap-2">
                       <span
                         aria-hidden="true"
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#C29F53]"
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4A5B5]"
                       />
                       <span>{trait}</span>
                     </li>
@@ -368,15 +368,15 @@ export function HeroIntroModal({
                 </ul>
               </div>
 
-              <p className="text-sm leading-relaxed text-[#5B6059]">{hero.description}</p>
+              <p className="text-sm leading-relaxed text-[#CFAAB6]">{hero.description}</p>
             </div>
 
             {/* Character Switcher inside Modal */}
-            <div className="flex items-center justify-between gap-3 border-t border-[#C29F53]/30 pt-4">
+            <div className="flex items-center justify-between gap-3 border-t border-[#D4A5B5]/25 pt-4">
               <button
                 type="button"
                 onClick={() => handleSwitchHero(prevHero)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C29F53]/50 bg-[#FFFDF7] px-3.5 py-2 text-xs font-medium text-[#252A26] transition-colors hover:border-[#1F4E63] hover:text-[#1F4E63]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D4A5B5]/40 bg-[#2C131E] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3A1927]"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span className="truncate max-w-[120px]">{prevHero.shortTitle}</span>
@@ -385,7 +385,7 @@ export function HeroIntroModal({
               <button
                 type="button"
                 onClick={() => handleSwitchHero(nextHero)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#C29F53]/50 bg-[#FFFDF7] px-3.5 py-2 text-xs font-medium text-[#252A26] transition-colors hover:border-[#1F4E63] hover:text-[#1F4E63]"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#D4A5B5]/40 bg-[#2C131E] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3A1927]"
               >
                 <span className="truncate max-w-[120px]">{nextHero.shortTitle}</span>
                 <ChevronRight className="h-4 w-4" />

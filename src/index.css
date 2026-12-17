@@ -5,33 +5,33 @@
   --font-sans: "Lora", Georgia, serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Requested Summer Kalinov Museum Palette */
-  --color-ivory: #FFF8E9;
-  --color-cream-card: #FFFDF7;
-  --color-cream-soft: #F9F0DB;
-  --color-sky: #A9D8E8;
-  --color-sun: #F4D46B;
-  --color-coral: #E99A7D;
-  --color-sage: #A9BDA0;
-  --color-lavender: #D9C6E8;
+  /* Unified Dark Rose Palette — Deep Dark Rose, Dusty Plum-Rose, Wine-Charcoal, Rose-Silver */
+  --color-ivory: #1a0b12;
+  --color-cream-card: #2c131e;
+  --color-cream-soft: #381826;
+  --color-sky: #9a5d74;
+  --color-sun: #d4a6b5;
+  --color-coral: #d88396;
+  --color-sage: #8f4b63;
+  --color-lavender: #6e3b55;
 
-  /* Accessible Deep Ink Counterparts (WCAG AA compliant) */
-  --color-ink: #252A26;
-  --color-ink-muted: #5B6059;
-  --color-emerald-deep: #294E3B;
-  --color-seafoam: #2A657E;
-  --color-navy-noble: #1F4E63;
-  --color-gold-muted: #C29F53;
-  --color-terracotta: #873923;
-  --color-plum-deep: #51366B;
-  --color-graphite: #252A26;
-  --color-taupe: #5B6059;
+  /* Accessible Rose-Silver & Wine Ink Counterparts */
+  --color-ink: #f6eaef;
+  --color-ink-muted: #cfaab6;
+  --color-emerald-deep: #8b3f59;
+  --color-seafoam: #b97d92;
+  --color-navy-noble: #cfa0b1;
+  --color-gold-muted: #d4a5b5;
+  --color-terracotta: #e1889b;
+  --color-plum-deep: #b87a92;
+  --color-graphite: #f6eaef;
+  --color-taupe: #cfaab6;
 }
 
 @layer base {
   html {
-    background-color: #FFF8E9;
-    color: #252A26;
+    background-color: #1a0b12;
+    color: #f6eaef;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
@@ -40,8 +40,8 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #FFF8E9;
-    color: #252A26;
+    background-color: #1a0b12;
+    color: #f6eaef;
     overflow-x: hidden;
   }
 
@@ -55,7 +55,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Editorial drop cap for opening museum prose */
+/* Editorial drop cap in rose-silver */
 .editorial-dropcap::first-letter {
   font-family: var(--font-serif);
   font-size: 3.45rem;
@@ -64,33 +64,34 @@
   float: left;
   margin-right: 0.65rem;
   margin-top: 0.25rem;
-  color: #294E3B;
+  color: #e5bcc9;
 }
 
-/* Museum paper card with gentle rounded corners and single-level elevation */
+/* Dark-rose museum card with subtle woodgrain & rose-silver hairline */
 .album-card {
-  background-color: #FFFDF7;
-  border: 1px solid rgba(182, 148, 86, 0.34);
-  box-shadow: 0 10px 30px -16px rgba(37, 42, 38, 0.11);
-  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+  background: linear-gradient(155deg, rgba(52, 22, 35, 0.94) 0%, rgba(36, 15, 24, 0.96) 100%);
+  border: 1px solid rgba(212, 165, 181, 0.3);
+  box-shadow: 0 14px 36px -18px rgba(8, 2, 5, 0.72);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .album-card-interactive:hover {
   transform: translateY(-3px);
-  border-color: rgba(42, 101, 126, 0.48);
-  box-shadow: 0 18px 36px -16px rgba(42, 101, 126, 0.18);
+  border-color: rgba(229, 188, 201, 0.58);
+  box-shadow: 0 22px 44px -18px rgba(10, 2, 6, 0.85);
 }
 
-/* Artistic layered mat frame for character & museum portraits */
+/* Layered dark-rose mat frame for portraits & archival imagery */
 .portrait-art-frame {
   position: relative;
   border-radius: 0.875rem;
   padding: 0.5rem;
-  background: linear-gradient(145deg, #FFFDF7 0%, #F7EDD5 100%);
-  border: 1px solid rgba(194, 159, 83, 0.52);
-  box-shadow: 0 14px 32px -18px rgba(37, 42, 38, 0.2);
+  background: linear-gradient(145deg, #3a1927 0%, #240f19 100%);
+  border: 1px solid rgba(212, 165, 181, 0.48);
+  box-shadow: 0 18px 38px -18px rgba(6, 1, 4, 0.8);
 }
 
 .portrait-art-frame::before {
@@ -98,12 +99,35 @@
   position: absolute;
   inset: 5px;
   border-radius: 0.625rem;
-  border: 1px solid rgba(194, 159, 83, 0.26);
+  border: 1px solid rgba(229, 188, 201, 0.22);
   pointer-events: none;
 }
 
 .gold-hairline {
-  border-color: rgba(194, 159, 83, 0.36);
+  border-color: rgba(212, 165, 181, 0.32);
+}
+
+/* Subtle dark-rose woodgrain & archival collage surface */
+.dark-rose-woodgrain {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 234, 0.015) 0px,
+      rgba(255, 224, 234, 0.015) 2px,
+      transparent 2px,
+      transparent 11px
+    ),
+    radial-gradient(ellipse 70% 50% at 18% 8%, rgba(142, 68, 95, 0.22), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 86% 14%, rgba(181, 110, 134, 0.16), transparent 60%);
+}
+
+/* Torn-paper collage divider seam */
+.collage-torn-seam-y {
+  clip-path: polygon(
+    0% 0%, 88% 0%, 96% 4%, 90% 9%, 98% 14%, 91% 20%, 97% 25%, 89% 31%, 96% 37%,
+    90% 43%, 98% 49%, 91% 55%, 97% 61%, 89% 67%, 96% 73%, 90% 79%, 98% 85%,
+    91% 91%, 96% 96%, 89% 100%, 0% 100%
+  );
 }
 
 @keyframes gentleFadeUp {

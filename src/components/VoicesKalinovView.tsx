@@ -76,48 +76,48 @@ export function VoicesKalinovView() {
   };
 
   return (
-    <div className="voices-museum-canvas min-h-screen text-[#252A26]">
+    <div className="voices-museum-canvas min-h-screen text-[#F6EAEF]">
       <div className="mx-auto max-w-[1360px] space-y-12 px-5 py-10 sm:px-6 lg:py-14">
         {/* Top Epigraph + Literary Header */}
         <motion.header
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-2xl border border-[#C29F53]/45 bg-[#FFFDF7] p-7 shadow-xs sm:p-10"
+          className="relative overflow-hidden rounded-2xl border border-[#D4A5B5]/35 bg-[#28111B] p-7 shadow-md sm:p-10"
           style={{
             backgroundImage:
-              'radial-gradient(ellipse 56% 65% at 88% 18%, rgba(244, 212, 107, 0.24), transparent 60%), radial-gradient(ellipse 46% 55% at 14% 86%, rgba(169, 189, 160, 0.28), transparent 58%)',
+              'radial-gradient(ellipse 56% 65% at 88% 18%, rgba(139, 63, 89, 0.28), transparent 60%), radial-gradient(ellipse 46% 55% at 14% 86%, rgba(212, 165, 181, 0.14), transparent 58%)',
           }}
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="space-y-4">
               {/* Top required inscription */}
-              <p className="font-serif text-base italic tracking-wide text-[#873923] sm:text-lg">
+              <p className="font-serif text-base italic tracking-wide text-[#E5C3CE] sm:text-lg">
                 «У каждого героя своя правда. Услышь её».
               </p>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#294E3B]">
-                <span>Музыкальный зал музея «Волжский рассвет»</span>
-                <span aria-hidden="true" className="text-[#C29F53]">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-[#D4A5B5]">
+                <span>Музыкальный зал музея</span>
+                <span aria-hidden="true" className="text-[#D4A5B5]">
                   ·
                 </span>
-                <span className="text-[#6E5010]">Драма А. Н. Островского «Гроза»</span>
+                <span className="text-[#CFAAB6]">Драма А. Н. Островского «Гроза»</span>
               </div>
 
               <div className="space-y-2.5">
-                <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#252A26] sm:text-5xl">
-                  Голоса Калинова
+                <h1 className="font-serif text-4xl font-semibold tracking-tight text-[#F6EAEF] sm:text-5xl">
+                  Голоса Калины и песни героев
                 </h1>
-                <p className="max-w-3xl font-serif text-xl italic text-[#1F4E63] sm:text-2xl">
+                <p className="max-w-3xl font-serif text-xl italic text-[#E5C3CE] sm:text-2xl">
                   Пять героев. Пять судеб. Пять песен, в которых оживает душа каждого персонажа.
                 </p>
               </div>
 
-              <MuseumFlourishDivider accentColor="#C29F53" />
+              <MuseumFlourishDivider accentColor="#D4A5B5" />
             </div>
 
-            <div className="flex items-center gap-3 rounded-xl border border-[#C29F53]/45 bg-[#FFF8E9] px-4 py-3 text-xs text-[#294E3B] shrink-0">
-              <Music2 className="voices-note-float h-4 w-4 text-[#C29F53] shrink-0" />
+            <div className="flex items-center gap-3 rounded-xl border border-[#D4A5B5]/35 bg-[#361624] px-4 py-3 text-xs text-[#F6EAEF] shrink-0">
+              <Music2 className="voices-note-float h-4 w-4 text-[#E5C3CE] shrink-0" />
               <span className="tabular-nums font-medium">
                 5 песен Suno AI · открыто {listenedIds.length} из {VOICES_KALINOV_SONGS.length}
               </span>
@@ -155,7 +155,7 @@ export function VoicesKalinovView() {
                     aria-label={`Открыть карточку ${song.characterName} и прочитать душевные слова`}
                   >
                     <div className="portrait-art-frame overflow-hidden rounded-xl p-1.5">
-                      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#C29F53]/30 bg-[#F4E8D4]">
+                      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border border-[#D4A5B5]/35 bg-[#1B0B12] shadow-inner">
                         <img
                           src={song.portraitUrl}
                           alt={`Портрет героя: ${song.characterName}`}
@@ -166,7 +166,7 @@ export function VoicesKalinovView() {
                         {/* Subtle floating musical note corner ornament */}
                         <span
                           aria-hidden="true"
-                          className={`voices-note-float absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C29F53]/55 ${song.noteBadgeBg} backdrop-blur-xs shadow-xs`}
+                          className={`voices-note-float absolute top-3 right-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D4A5B5]/50 ${song.noteBadgeBg} backdrop-blur-xs shadow-sm`}
                         >
                           <Music className={`h-4 w-4 ${song.accentText}`} />
                         </span>
@@ -180,23 +180,23 @@ export function VoicesKalinovView() {
                   <div className="space-y-3.5">
                     {/* Metadata line (unboxed, typographic separator) */}
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex flex-wrap items-center gap-2 text-[#5B6059]">
+                      <div className="flex flex-wrap items-center gap-2 text-[#CFAAB6]">
                         <span className={`font-mono font-semibold tabular-nums ${song.accentText}`}>
                           {song.orderNumber}
                         </span>
-                        <span aria-hidden="true" className="text-[#C29F53]">
+                        <span aria-hidden="true" className="text-[#D4A5B5]">
                           ·
                         </span>
-                        <span className="font-medium text-[#252A26]">{song.characterName}</span>
+                        <span className="font-medium text-[#F6EAEF]">{song.characterName}</span>
                       </div>
-                      <span className="italic text-[#5B6059]">{song.musicStyleTag}</span>
+                      <span className="italic text-[#CFAAB6]">{song.musicStyleTag}</span>
                     </div>
 
                     <div>
-                      <h2 className="font-serif text-2xl font-semibold leading-snug text-[#252A26] sm:text-[1.7rem]">
+                      <h2 className="font-serif text-2xl font-semibold leading-snug text-[#F6EAEF] sm:text-[1.7rem]">
                         {song.songTitle}
                       </h2>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#5B6059]">
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#CFAAB6]">
                         {song.description}
                       </p>
                     </div>
@@ -204,15 +204,15 @@ export function VoicesKalinovView() {
                     <div className="voices-gold-rule" aria-hidden="true" />
 
                     {/* First-person heartfelt lyrics */}
-                    <blockquote className="font-serif text-[17px] italic leading-relaxed text-[#252A26]">
+                    <blockquote className="font-serif text-[17px] italic leading-relaxed text-[#F6EAEF]">
                       «{song.heartfeltLyrics}»
                     </blockquote>
 
                     {/* Suno AI Link Field Toggle + Embedded Player (only shown when valid link is present) */}
                     <div className="space-y-3 pt-1">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="flex items-center gap-1.5 text-xs font-medium text-[#5B6059]">
-                          <Disc3 className="h-3.5 w-3.5 text-[#C29F53]" />
+                        <span className="flex items-center gap-1.5 text-xs font-medium text-[#CFAAB6]">
+                          <Disc3 className="h-3.5 w-3.5 text-[#E5C3CE]" />
                           <span>
                             {hasValidLink && embedUrl
                               ? 'Встроенный плеер Suno AI'
@@ -225,7 +225,7 @@ export function VoicesKalinovView() {
                           onClick={() =>
                             setEditingLinkId((prev) => (prev === song.id ? null : song.id))
                           }
-                          className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#1F4E63] hover:underline whitespace-nowrap"
+                          className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#E5C3CE] hover:underline whitespace-nowrap"
                         >
                           <Link2 className="h-3 w-3" />
                           <span>{isEditing ? 'Скрыть поле' : 'Ссылка Suno'}</span>
@@ -233,8 +233,8 @@ export function VoicesKalinovView() {
                       </div>
 
                       {isEditing && (
-                        <div className="space-y-2 rounded-xl border border-[#C29F53]/40 bg-[#FFFDF7] p-3">
-                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#5B6059]">
+                        <div className="space-y-2 rounded-xl border border-[#D4A5B5]/35 bg-[#1F0C15] p-3">
+                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#CFAAB6]">
                             <label htmlFor={`suno-link-${song.id}`}>
                               Поле ссылки Suno AI ({song.characterName})
                             </label>
@@ -242,7 +242,7 @@ export function VoicesKalinovView() {
                               <button
                                 type="button"
                                 onClick={() => handleResetUrl(song.id)}
-                                className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#1F4E63] hover:underline"
+                                className="inline-flex cursor-pointer items-center gap-1 font-medium text-[#E5C3CE] hover:underline"
                               >
                                 <RotateCcw className="h-3 w-3" />
                                 <span>Восстановить</span>
@@ -255,13 +255,13 @@ export function VoicesKalinovView() {
                             value={songLinks[song.id]}
                             onChange={(e) => handleChangeUrl(song.id, e.target.value)}
                             placeholder="https://suno.com/s/..."
-                            className="w-full rounded-lg border border-[#C29F53]/40 bg-[#FFF8E9] px-3 py-2 text-xs text-[#252A26] placeholder:text-[#5B6059]/60 focus:border-[#1F4E63] focus:outline-none"
+                            className="w-full rounded-lg border border-[#D4A5B5]/35 bg-[#2B121D] px-3 py-2 text-xs text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#E5C3CE] focus:outline-none"
                           />
                         </div>
                       )}
 
                       {hasValidLink && embedUrl && !isModalActiveForThis && (
-                        <div className="overflow-hidden rounded-xl border border-[#C29F53]/35 bg-[#FFFDF7]">
+                        <div className="overflow-hidden rounded-xl border border-[#D4A5B5]/30 bg-[#1F0C15]">
                           <iframe
                             src={embedUrl}
                             title={`Suno AI плеер — ${song.characterName}: ${song.songTitle}`}
@@ -281,7 +281,7 @@ export function VoicesKalinovView() {
                     <button
                       type="button"
                       onClick={() => handleOpenCard(song)}
-                      className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-[#FFF8E9] shadow-xs transition-colors whitespace-nowrap ${song.buttonBg} ${song.buttonHoverBg}`}
+                      className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-[#F6EAEF] shadow-sm transition-colors whitespace-nowrap ${song.buttonBg} ${song.buttonHoverBg}`}
                     >
                       <Headphones className="h-4 w-4" />
                       <span>Слушать песню</span>
@@ -292,7 +292,7 @@ export function VoicesKalinovView() {
                         href={currentUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#C29F53]/55 bg-[#FFFDF7] px-4 py-2.5 text-xs font-semibold text-[#252A26] transition-colors hover:border-[#1F4E63] hover:bg-[#A9D8E8]/20 hover:text-[#1F4E63] whitespace-nowrap shrink-0"
+                        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#D4A5B5]/40 bg-[#27101A] px-4 py-2.5 text-xs font-semibold text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3A1927] whitespace-nowrap shrink-0"
                       >
                         <span>Открыть в Suno AI</span>
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -309,7 +309,7 @@ export function VoicesKalinovView() {
         <footer className="pt-2 text-center">
           <div className="mx-auto max-w-2xl space-y-4">
             <div className="voices-gold-rule" aria-hidden="true" />
-            <p className="font-serif text-xl italic text-[#294E3B] sm:text-2xl">
+            <p className="font-serif text-xl italic text-[#E5C3CE] sm:text-2xl">
               «Иногда песня рассказывает о человеке больше, чем целая книга».
             </p>
             <div className="voices-gold-rule" aria-hidden="true" />

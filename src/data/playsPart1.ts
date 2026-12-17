@@ -44,7 +44,7 @@ export const PLAYS_PART_1: PlayDetailItem[] = [
       {
         name: 'Катерина Петровна Кабанова',
         role: 'Главная героиня, молодая жена Тихона Кабанова',
-        portraitUrl: '/src/assets/images/portrait_katerina_1797105775076.jpg',
+        portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.24_8df3063d.jpeg',
         characteristics:
           'Натура искренняя, глубоко религиозная и поэтичная, выросшая в атмосфере родительской любви. Не умеет притворяться и лгать, наделена горячим сердцем и обострённым чувством совести.',
         relations:
@@ -57,7 +57,7 @@ export const PLAYS_PART_1: PlayDetailItem[] = [
       {
         name: 'Марфа Игнатьевна Кабанова (Кабаниха)',
         role: 'Богатая купчиха, свекровь Катерины и мать Тихона',
-        portraitUrl: '/src/assets/images/portrait_kabanikha_1797105775181.jpg',
+        portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10_3dd91fbf.jpeg',
         characteristics:
           'Холодная, властная и лицемерно благочестивая ревнительница старинного домостроевского порядка, уверенная, что семья держится только на страхе и полном повиновении.',
         relations:
@@ -70,7 +70,7 @@ export const PLAYS_PART_1: PlayDetailItem[] = [
       {
         name: 'Тихон Иванович Кабанов',
         role: 'Муж Катерины, сын Кабанихи',
-        portraitUrl: '/src/assets/images/portrait_tikhon_1797105778590.jpg',
+        portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.11_a211fe1d.jpeg',
         characteristics:
           'Мягкосердечный, но совершенно сломленный материнской тиранией молодой купец, неспособный на самостоятельный поступок или защиту близкого человека.',
         relations:
@@ -83,7 +83,7 @@ export const PLAYS_PART_1: PlayDetailItem[] = [
       {
         name: 'Борис Григорьевич',
         role: 'Племянник купца Дикого, возлюбленный Катерины',
-        portraitUrl: '/src/assets/images/portrait_boris_1797105776016.jpg',
+        portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10__1__6dc665c3.jpeg',
         characteristics:
           'Образованный москвич из обедневшей дворянско-купеческой семьи, мягкий и культурный, но лишённый внутренней твёрдости и решительности.',
         relations:
@@ -96,7 +96,7 @@ export const PLAYS_PART_1: PlayDetailItem[] = [
       {
         name: 'Савел Прокофьевич Дикой',
         role: 'Именитый калиновский купец, дядя Бориса',
-        portraitUrl: '/src/assets/images/portrait_dikoy_1797105777748.jpg',
+        portraitUrl: '/assets/aistudio/WhatsApp_Image_2026-12-17_at_15.56.10__2__b198c453.jpeg',
         characteristics:
           'Грубый, взбалмошный самодур, привыкший криком и бранью подавлять всех окружающих; при этом суеверен и труслив перед высшей властью и стихией.',
         relations:

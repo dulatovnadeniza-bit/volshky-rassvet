@@ -132,7 +132,7 @@ async function compressImageFile(file: File): Promise<string> {
           resolve(result);
           return;
         }
-        ctx.fillStyle = '#FBF8F1';
+        ctx.fillStyle = '#220E17';
         ctx.fillRect(0, 0, width, height);
         ctx.drawImage(img, 0, 0, width, height);
         resolve(canvas.toDataURL('image/jpeg', 0.82));
@@ -706,12 +706,12 @@ export function PersonalDiaryView({
         {(sharedLoading || sharedError) && (
           <div className="mx-auto max-w-[1360px] px-6 pt-6">
             {sharedLoading && (
-              <div className="rounded-md border border-[#477C78]/40 bg-[#477C78]/10 px-4 py-3 text-sm text-[#245B4A]">
+              <div className="rounded-md border border-[#8E4963]/55 bg-[#28111B] px-4 py-3 text-sm text-[#EAD3DC]">
                 Открываем книгу по опубликованной ссылке…
               </div>
             )}
             {sharedError && (
-              <div className="flex items-center justify-between rounded-md border border-[#B8755B]/50 bg-[#B8755B]/12 px-4 py-3 text-sm text-[#8C4E37]">
+              <div className="flex items-center justify-between rounded-md border border-[#E1889B]/55 bg-[#521A2B]/80 px-4 py-3 text-sm text-[#F4B4C2]">
                 <span>{sharedError}</span>
                 <button
                   type="button"
@@ -731,43 +731,43 @@ export function PersonalDiaryView({
         {/* ================= 1. LANDING MODE ================= */}
         {mode === 'landing' && (
           <div className="space-y-16">
-            {/* Hero section (Lavender & Cream Museum Accent) */}
-            <section className="relative overflow-hidden border-b border-[#D9C6E8]/60 bg-[#FFF8E9]">
+            {/* Hero section (Dark Rose Workshop) */}
+            <section className="relative overflow-hidden border-b border-[#8E4963]/40 bg-[#1A0B12]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(ellipse 62% 58% at 84% 20%, rgba(217, 198, 232, 0.36), transparent 60%), radial-gradient(ellipse 46% 46% at 14% 84%, rgba(244, 212, 107, 0.18), transparent 54%)',
+                    'radial-gradient(ellipse 62% 58% at 84% 20%, rgba(142, 73, 99, 0.28), transparent 60%), radial-gradient(ellipse 46% 46% at 14% 84%, rgba(212, 165, 181, 0.14), transparent 54%)',
                 }}
               />
 
               <div className="relative mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-10 px-6 py-12 lg:grid-cols-12 lg:py-16">
                 <div className="animate-album-reveal space-y-6 lg:col-span-6">
-                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#51366B]">
-                    <span>Лавандовая творческая мастерская</span>
-                    <span aria-hidden="true" className="text-[#C29F53]">
+                  <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#E2B5C4]">
+                    <span>Творческая мастерская «Тёмная роза»</span>
+                    <span aria-hidden="true" className="text-[#8E4963]">
                       ·
                     </span>
-                    <span className="text-[#5B6059]">По мотивам драмы «Гроза»</span>
+                    <span className="text-[#CFAAB6]">По мотивам драмы «Гроза»</span>
                   </div>
 
                   <div className="space-y-2">
-                    <h1 className="font-serif text-5xl font-semibold leading-[1.04] tracking-tight text-[#252A26] sm:text-6xl">
+                    <h1 className="font-serif text-5xl font-semibold leading-[1.04] tracking-tight text-[#F6EAEF] sm:text-6xl">
                       Личный дневник
                     </h1>
-                    <p className="font-serif text-2xl italic text-[#51366B]">
+                    <p className="font-serif text-2xl italic text-[#E2B5C4]">
                       Твоя история начинается здесь…
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3" aria-hidden="true">
-                    <div className="h-px w-16 bg-[#D9C6E8]" />
-                    <div className="h-1.5 w-1.5 rotate-45 border border-[#C29F53]" />
-                    <div className="h-px flex-1 max-w-[160px] bg-[#C29F53]/45" />
+                    <div className="h-px w-16 bg-[#8E4963]" />
+                    <div className="h-1.5 w-1.5 rotate-45 border border-[#D4A5B5]" />
+                    <div className="h-px flex-1 max-w-[160px] bg-[#D4A5B5]/45" />
                   </div>
 
-                  <p className="max-w-[58ch] text-base leading-relaxed text-[#252A26]">
+                  <p className="max-w-[58ch] text-base leading-relaxed text-[#EAD3DC]">
                     Создай собственную книгу по мотивам пьесы «Гроза». Придумай продолжение
                     истории, измени судьбы героев, представь альтернативный финал или расскажи
                     события глазами любимого персонажа.
@@ -777,7 +777,7 @@ export function PersonalDiaryView({
                     <button
                       type="button"
                       onClick={openNewBookSetup}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#51366B] px-6 py-3 text-sm font-medium text-[#FFF8E9] shadow-xs transition-colors hover:bg-[#3F2954] whitespace-nowrap"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#8B3F59] px-6 py-3 text-sm font-medium text-[#F6EAEF] shadow-xs transition-colors hover:bg-[#9E4B67] whitespace-nowrap"
                     >
                       <Feather className="h-4 w-4" />
                       <span>Создать свою книгу</span>
@@ -786,7 +786,7 @@ export function PersonalDiaryView({
                     <button
                       type="button"
                       onClick={() => setMode('library')}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#1F4E63] px-5 py-3 text-sm font-medium text-[#FFF8E9] transition-colors hover:bg-[#173B4B] whitespace-nowrap"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#5E283D] px-5 py-3 text-sm font-medium text-[#F6EAEF] transition-colors hover:bg-[#73324B] whitespace-nowrap"
                     >
                       <Library className="h-4 w-4" />
                       <span>Мои книги ({books.length})</span>
@@ -795,9 +795,9 @@ export function PersonalDiaryView({
                     <button
                       type="button"
                       onClick={() => setMode('examples')}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#D9C6E8] bg-[#FFFDF7] px-5 py-3 text-sm font-medium text-[#252A26] transition-colors hover:border-[#51366B] hover:text-[#51366B] whitespace-nowrap"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#8E4963]/55 bg-[#2B121D] px-5 py-3 text-sm font-medium text-[#F6EAEF] transition-colors hover:border-[#D4A5B5] hover:bg-[#3A1927] whitespace-nowrap"
                     >
-                      <BookOpen className="h-4 w-4 text-[#51366B]" />
+                      <BookOpen className="h-4 w-4 text-[#E2B5C4]" />
                       <span>Посмотреть примеры</span>
                     </button>
                   </div>
@@ -810,12 +810,13 @@ export function PersonalDiaryView({
                         src={DIARY_HERO_ILLUSTRATION_URL}
                         alt="Акварельная иллюстрация: старинная книга в кожаном переплёте, перо, чернильница и этюды Волги"
                         referrerPolicy="no-referrer"
-                        className="aspect-video w-full rounded border border-[#C29F53]/30 object-cover"
+                        style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.92)' }}
+                        className="aspect-video w-full rounded border border-[#8E4963]/45 object-cover"
                       />
                     </div>
-                    <figcaption className="mt-2.5 flex items-center justify-between text-xs italic text-[#5B6059]">
+                    <figcaption className="mt-2.5 flex items-center justify-between text-xs italic text-[#CFAAB6]">
                       <span>Литературный альбом и творческая мастерская читателя</span>
-                      <span className="font-mono not-italic text-[#51366B]">Storybird · XIX век</span>
+                      <span className="font-mono not-italic text-[#E2B5C4]">Storybird · XIX век</span>
                     </figcaption>
                   </figure>
                 </div>
@@ -826,14 +827,14 @@ export function PersonalDiaryView({
             <section className="mx-auto max-w-[1360px] px-6 space-y-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                 <div className="space-y-2">
-                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#777267]">
+                  <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#CFAAB6]">
                     С чего начать книгу
                   </p>
-                  <h2 className="font-serif text-3xl font-semibold text-[#30332F] sm:text-4xl">
+                  <h2 className="font-serif text-3xl font-semibold text-[#F6EAEF] sm:text-4xl">
                     Творческие шаблоны для вдохновения
                   </h2>
                 </div>
-                <p className="max-w-md text-sm leading-relaxed text-[#777267]">
+                <p className="max-w-md text-sm leading-relaxed text-[#CFAAB6]">
                   Выберите готовый замысел — в редакторе вы сможете свободно менять текст, главы,
                   героев и иллюстрации.
                 </p>
@@ -845,27 +846,28 @@ export function PersonalDiaryView({
                     key={tpl.id}
                     className="album-card album-card-interactive flex flex-col overflow-hidden rounded-lg"
                   >
-                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#B69A61]/30 bg-[#F1EBDD]">
+                    <div className="aspect-[16/10] w-full overflow-hidden border-b border-[#8E4963]/35 bg-[#1F0C15]">
                       <img
                         src={tpl.coverUrl}
                         alt={tpl.title}
                         referrerPolicy="no-referrer"
+                        style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.92)' }}
                         className="h-full w-full object-cover"
                       />
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
                       <div className="space-y-2">
-                        <p className="font-mono text-xs text-[#477C78]">{tpl.subtitle}</p>
-                        <h3 className="font-serif text-2xl font-semibold text-[#30332F]">
+                        <p className="font-mono text-xs text-[#E2B5C4]">{tpl.subtitle}</p>
+                        <h3 className="font-serif text-2xl font-semibold text-[#F6EAEF]">
                           {tpl.title}
                         </h3>
-                        <p className="text-sm leading-relaxed text-[#777267]">{tpl.description}</p>
+                        <p className="text-sm leading-relaxed text-[#CFAAB6]">{tpl.description}</p>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => handleStartFromTemplate(tpl)}
-                        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#245B4A] bg-[#FBF8F1] px-4 py-2.5 text-sm font-medium text-[#245B4A] transition-colors hover:bg-[#245B4A] hover:text-[#F7F3E9]"
+                        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#8E4963]/65 bg-[#2B121D] px-4 py-2.5 text-sm font-medium text-[#F6EAEF] transition-colors hover:border-[#D4A5B5] hover:bg-[#8B3F59]"
                       >
                         <Edit3 className="h-4 w-4" />
                         <span>Открыть по шаблону</span>
@@ -875,16 +877,16 @@ export function PersonalDiaryView({
                 ))}
 
                 {/* 6th card: Custom blank book */}
-                <div className="album-card album-card-interactive flex flex-col justify-between rounded-lg bg-[#F1EBDD]/85 p-7">
+                <div className="album-card album-card-interactive flex flex-col justify-between rounded-lg bg-[#28111B] p-7">
                   <div className="space-y-4">
-                    <div className="flex items-center justify-between text-xs text-[#777267]">
-                      <span className="font-mono text-[#B8755B]">Чистый лист</span>
-                      <Sparkles className="h-4 w-4 text-[#B69A61]" />
+                    <div className="flex items-center justify-between text-xs text-[#CFAAB6]">
+                      <span className="font-mono text-[#E2B5C4]">Чистый лист</span>
+                      <Sparkles className="h-4 w-4 text-[#D4A5B5]" />
                     </div>
-                    <h3 className="font-serif text-3xl font-semibold text-[#30332F]">
+                    <h3 className="font-serif text-3xl font-semibold text-[#F6EAEF]">
                       Придумать свою историю с нуля
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#777267]">
+                    <p className="text-sm leading-relaxed text-[#CFAAB6]">
                       Задайте название книги, выберите обложку, персонажей, место действия и создайте
                       любое количество страниц с акварельными иллюстрациями и подсказками ИИ.
                     </p>
@@ -892,7 +894,7 @@ export function PersonalDiaryView({
                   <button
                     type="button"
                     onClick={openNewBookSetup}
-                    className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#245B4A] px-5 py-3 text-sm font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                    className="mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#8B3F59] px-5 py-3 text-sm font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                   >
                     <span>Настроить свою книгу</span>
                     <ArrowRight className="h-4 w-4" />
@@ -906,12 +908,12 @@ export function PersonalDiaryView({
         {/* ================= 2. BOOK CREATION / METADATA SETUP ================= */}
         {mode === 'setup' && (
           <div className="mx-auto max-w-[1060px] px-6 pt-10 space-y-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#B69A61]/35 pb-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#8E4963]/40 pb-5">
               <div className="space-y-1">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#777267]">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#CFAAB6]">
                   {editingMetadataBookId ? 'Настройки книги' : 'Шаг 1 · Замысел книги'}
                 </p>
-                <h1 className="font-serif text-4xl font-semibold text-[#30332F]">
+                <h1 className="font-serif text-4xl font-semibold text-[#F6EAEF]">
                   {editingMetadataBookId
                     ? 'Оформление и параметры книги'
                     : 'Создание собственной книги'}
@@ -921,7 +923,7 @@ export function PersonalDiaryView({
               <button
                 type="button"
                 onClick={() => setMode(editingMetadataBookId ? 'editor' : 'landing')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-4 py-2 text-sm font-medium text-[#30332F] hover:border-[#245B4A]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-4 py-2 text-sm font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Назад</span>
@@ -933,7 +935,7 @@ export function PersonalDiaryView({
               className="album-card rounded-xl p-6 sm:p-8 space-y-8"
             >
               {setupError && (
-                <div className="rounded-md border border-[#B8755B]/60 bg-[#B8755B]/12 px-4 py-3 text-sm text-[#8C4E37]">
+                <div className="rounded-md border border-[#E1889B]/55 bg-[#521A2B]/80 px-4 py-3 text-sm text-[#F4B4C2]">
                   {setupError}
                 </div>
               )}
@@ -941,14 +943,15 @@ export function PersonalDiaryView({
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
                 {/* Left 5 cols: Cover selector */}
                 <div className="space-y-4 lg:col-span-5">
-                  <label className="block text-sm font-semibold text-[#30332F]">
+                  <label className="block text-sm font-semibold text-[#F6EAEF]">
                     Обложка книги
                   </label>
-                  <div className="overflow-hidden rounded-lg border-2 border-[#B69A61]/60 bg-[#F1EBDD] p-2.5">
+                  <div className="overflow-hidden rounded-lg border-2 border-[#8E4963]/60 bg-[#1F0C15] p-2.5">
                     <img
                       src={setupCoverUrl}
                       alt="Выбранная обложка книги"
                       referrerPolicy="no-referrer"
+                      style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.92)' }}
                       className="aspect-[3/4] w-full rounded object-cover"
                     />
                   </div>
@@ -963,8 +966,8 @@ export function PersonalDiaryView({
                           onClick={() => setSetupCoverUrl(cover.imageUrl)}
                           className={`cursor-pointer overflow-hidden rounded border-2 p-0.5 text-left transition-colors ${
                             active
-                              ? 'border-[#245B4A] bg-[#245B4A]/10'
-                              : 'border-[#B69A61]/35 hover:border-[#B69A61]'
+                              ? 'border-[#D4A5B5] bg-[#5E283D]/50'
+                              : 'border-[#8E4963]/40 hover:border-[#D4A5B5]'
                           }`}
                           title={cover.label}
                         >
@@ -972,6 +975,7 @@ export function PersonalDiaryView({
                             src={cover.imageUrl}
                             alt={cover.label}
                             referrerPolicy="no-referrer"
+                            style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.92)' }}
                             className="aspect-[3/4] w-full rounded-xs object-cover"
                           />
                         </button>
@@ -986,18 +990,18 @@ export function PersonalDiaryView({
                         setGalleryTarget('cover');
                         setAiImageError(null);
                       }}
-                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3 py-2 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3 py-2 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                     >
-                      <ImageIcon className="h-3.5 w-3.5 text-[#245B4A]" />
+                      <ImageIcon className="h-3.5 w-3.5 text-[#E2B5C4]" />
                       <span>Из библиотеки (11 тем)</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => coverUploadInputRef.current?.click()}
-                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#B69A61]/55 bg-[#F1EBDD] px-3 py-2 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                      className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#28111B] px-3 py-2 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                     >
-                      <Upload className="h-3.5 w-3.5 text-[#344D65]" />
+                      <Upload className="h-3.5 w-3.5 text-[#E2B5C4]" />
                       <span>Загрузить обложку</span>
                     </button>
                     <input
@@ -1014,7 +1018,7 @@ export function PersonalDiaryView({
                 <div className="space-y-5 lg:col-span-7">
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
-                      <label htmlFor="diary-title" className="block text-sm font-semibold text-[#30332F]">
+                      <label htmlFor="diary-title" className="block text-sm font-semibold text-[#F6EAEF]">
                         Название книги *
                       </label>
                       <input
@@ -1024,12 +1028,12 @@ export function PersonalDiaryView({
                         onChange={(e) => setSetupTitle(e.target.value)}
                         placeholder="Например: Свет над Калиновом"
                         maxLength={160}
-                        className="w-full rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3.5 py-2.5 text-sm text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                        className="w-full rounded-md border border-[#8E4963]/55 bg-[#1F0C15] px-3.5 py-2.5 text-sm text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label htmlFor="diary-author" className="block text-sm font-semibold text-[#30332F]">
+                      <label htmlFor="diary-author" className="block text-sm font-semibold text-[#F6EAEF]">
                         Имя автора
                       </label>
                       <input
@@ -1039,13 +1043,13 @@ export function PersonalDiaryView({
                         onChange={(e) => setSetupAuthor(e.target.value)}
                         placeholder="Ваше имя или псевдоним"
                         maxLength={120}
-                        className="w-full rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3.5 py-2.5 text-sm text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                        className="w-full rounded-md border border-[#8E4963]/55 bg-[#1F0C15] px-3.5 py-2.5 text-sm text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label htmlFor="diary-annotation" className="block text-sm font-semibold text-[#30332F]">
+                    <label htmlFor="diary-annotation" className="block text-sm font-semibold text-[#F6EAEF]">
                       Краткое описание или аннотация
                     </label>
                     <textarea
@@ -1055,22 +1059,22 @@ export function PersonalDiaryView({
                       onChange={(e) => setSetupAnnotation(e.target.value)}
                       placeholder="О чём ваша книга? Какие события или вопросы в ней раскрываются?"
                       maxLength={800}
-                      className="w-full rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3.5 py-2.5 text-sm text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                      className="w-full rounded-md border border-[#8E4963]/55 bg-[#1F0C15] px-3.5 py-2.5 text-sm text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="diary-plot" className="block text-sm font-semibold text-[#30332F]">
+                    <label htmlFor="diary-plot" className="block text-sm font-semibold text-[#F6EAEF]">
                       Выбор сюжета или темы
                     </label>
                     <select
                       id="diary-plot"
                       value={setupPlotChoice}
                       onChange={(e) => setSetupPlotChoice(e.target.value)}
-                      className="w-full rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3.5 py-2.5 text-sm text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                      className="w-full rounded-md border border-[#8E4963]/55 bg-[#1F0C15] px-3.5 py-2.5 text-sm text-[#F6EAEF] focus:border-[#D4A5B5] focus:outline-none"
                     >
                       {PLOT_OPTIONS.map((opt) => (
-                        <option key={opt} value={opt}>
+                        <option key={opt} value={opt} className="bg-[#1F0C15] text-[#F6EAEF]">
                           {opt}
                         </option>
                       ))}
@@ -1082,23 +1086,23 @@ export function PersonalDiaryView({
                         onChange={(e) => setSetupCustomPlot(e.target.value)}
                         placeholder="Опишите ваш собственный замысел истории..."
                         maxLength={200}
-                        className="mt-2 w-full rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3.5 py-2 text-sm text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                        className="mt-2 w-full rounded-md border border-[#8E4963]/55 bg-[#1F0C15] px-3.5 py-2 text-sm text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                       />
                     )}
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="diary-setting" className="block text-sm font-semibold text-[#30332F]">
+                    <label htmlFor="diary-setting" className="block text-sm font-semibold text-[#F6EAEF]">
                       Место действия
                     </label>
                     <select
                       id="diary-setting"
                       value={setupSetting}
                       onChange={(e) => setSetupSetting(e.target.value)}
-                      className="w-full rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3.5 py-2.5 text-sm text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                      className="w-full rounded-md border border-[#8E4963]/55 bg-[#1F0C15] px-3.5 py-2.5 text-sm text-[#F6EAEF] focus:border-[#D4A5B5] focus:outline-none"
                     >
                       {DIARY_SETTINGS.map((st) => (
-                        <option key={st} value={st}>
+                        <option key={st} value={st} className="bg-[#1F0C15] text-[#F6EAEF]">
                           {st}
                         </option>
                       ))}
@@ -1106,7 +1110,7 @@ export function PersonalDiaryView({
                   </div>
 
                   <div className="space-y-2">
-                    <span className="block text-sm font-semibold text-[#30332F]">
+                    <span className="block text-sm font-semibold text-[#F6EAEF]">
                       Персонажи книги (можно выбрать несколько)
                     </span>
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -1119,12 +1123,12 @@ export function PersonalDiaryView({
                             onClick={() => toggleSetupCharacter(char)}
                             className={`flex cursor-pointer items-center justify-between rounded-md border px-3 py-2 text-left text-xs font-medium transition-colors ${
                               checked
-                                ? 'border-[#245B4A] bg-[#245B4A]/10 text-[#245B4A]'
-                                : 'border-[#B69A61]/40 bg-[#FBF8F1] text-[#30332F] hover:border-[#B69A61]'
+                                ? 'border-[#D4A5B5] bg-[#8B3F59]/35 text-[#F6EAEF]'
+                                : 'border-[#8E4963]/45 bg-[#2B121D] text-[#EAD3DC] hover:border-[#D4A5B5]'
                             }`}
                           >
                             <span>{char}</span>
-                            {checked && <Check className="h-3.5 w-3.5 shrink-0" />}
+                            {checked && <Check className="h-3.5 w-3.5 shrink-0 text-[#E2B5C4]" />}
                           </button>
                         );
                       })}
@@ -1137,12 +1141,12 @@ export function PersonalDiaryView({
                         onChange={(e) => setSetupCustomCharacter(e.target.value)}
                         placeholder="Добавить своего героя..."
                         maxLength={80}
-                        className="flex-1 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3 py-1.5 text-xs text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                        className="flex-1 rounded-md border border-[#8E4963]/50 bg-[#1F0C15] px-3 py-1.5 text-xs text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                       />
                       <button
                         type="button"
                         onClick={handleAddCustomCharacter}
-                        className="cursor-pointer rounded-md border border-[#B69A61]/55 bg-[#F1EBDD] px-3 py-1.5 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                        className="cursor-pointer rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                       >
                         Добавить
                       </button>
@@ -1151,17 +1155,17 @@ export function PersonalDiaryView({
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#B69A61]/35 pt-6">
+              <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#8E4963]/40 pt-6">
                 <button
                   type="button"
                   onClick={() => setMode(editingMetadataBookId ? 'editor' : 'landing')}
-                  className="cursor-pointer rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-5 py-2.5 text-sm font-medium text-[#30332F] hover:border-[#245B4A]"
+                  className="cursor-pointer rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-5 py-2.5 text-sm font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                 >
                   Отмена
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#245B4A] px-6 py-2.5 text-sm font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#8B3F59] px-6 py-2.5 text-sm font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                 >
                   <Feather className="h-4 w-4" />
                   <span>
@@ -1177,23 +1181,23 @@ export function PersonalDiaryView({
         {mode === 'editor' && activeBook && activePage && (
           <div className="mx-auto max-w-[1360px] px-4 pt-6 sm:px-6 space-y-6">
             {/* Top Studio Bar */}
-            <div className="rounded-lg border border-[#B69A61]/45 bg-[#F1EBDD] px-4 py-3.5 sm:px-6">
+            <div className="rounded-lg border border-[#8E4963]/50 bg-[#220E17] px-4 py-3.5 sm:px-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
                   <button
                     type="button"
                     onClick={() => setMode('library')}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Мои книги</span>
                   </button>
 
                   <div className="min-w-0">
-                    <h1 className="truncate font-serif text-2xl font-semibold text-[#30332F]">
+                    <h1 className="truncate font-serif text-2xl font-semibold text-[#F6EAEF]">
                       «{activeBook.title}»
                     </h1>
-                    <p className="truncate text-xs text-[#777267]">
+                    <p className="truncate text-xs text-[#CFAAB6]">
                       Автор: {activeBook.author} · {activeBook.pages.length}{' '}
                       {activeBook.pages.length === 1 ? 'страница' : 'страниц'}
                       {saveNotice ? ` · ${saveNotice}` : ' · Автосохранение'}
@@ -1207,8 +1211,8 @@ export function PersonalDiaryView({
                     onClick={() => handleToggleBookStatus(activeBook.id)}
                     className={`cursor-pointer rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                       activeBook.status === 'completed'
-                        ? 'border-[#245B4A] bg-[#245B4A]/12 text-[#245B4A]'
-                        : 'border-[#B69A61]/55 bg-[#FBF8F1] text-[#777267]'
+                        ? 'border-[#D4A5B5] bg-[#8B3F59]/35 text-[#F6EAEF]'
+                        : 'border-[#8E4963]/55 bg-[#2B121D] text-[#CFAAB6]'
                     }`}
                   >
                     Статус: {activeBook.status === 'completed' ? 'Завершена' : 'Черновик'}
@@ -1217,9 +1221,9 @@ export function PersonalDiaryView({
                   <button
                     type="button"
                     onClick={() => openEditBookSetup(activeBook)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                   >
-                    <Settings className="h-3.5 w-3.5 text-[#344D65]" />
+                    <Settings className="h-3.5 w-3.5 text-[#E2B5C4]" />
                     <span>Настройки книги</span>
                   </button>
 
@@ -1228,8 +1232,8 @@ export function PersonalDiaryView({
                     onClick={() => setAiPanelOpen((v) => !v)}
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       aiPanelOpen
-                        ? 'bg-[#B8755B] text-[#F7F3E9]'
-                        : 'border border-[#B8755B] bg-[#B8755B]/12 text-[#8C4E37] hover:bg-[#B8755B] hover:text-[#F7F3E9]'
+                        ? 'bg-[#8B3F59] text-[#F6EAEF]'
+                        : 'border border-[#D4A5B5]/60 bg-[#5E283D]/60 text-[#F6EAEF] hover:bg-[#8B3F59]'
                     }`}
                   >
                     <Wand2 className="h-3.5 w-3.5" />
@@ -1239,7 +1243,7 @@ export function PersonalDiaryView({
                   <button
                     type="button"
                     onClick={handleManualSave}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#245B4A] bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#245B4A] hover:bg-[#245B4A] hover:text-[#F7F3E9]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#E5C3CE] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                   >
                     <Save className="h-3.5 w-3.5" />
                     <span>Сохранить</span>
@@ -1252,7 +1256,7 @@ export function PersonalDiaryView({
                       setReaderIsExternal(false);
                       setReaderAutoPrint(false);
                     }}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#245B4A] px-3.5 py-1.5 text-xs font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B3F59] px-3.5 py-1.5 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>Предпросмотр</span>
@@ -1265,15 +1269,15 @@ export function PersonalDiaryView({
             <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
               {/* Left Sidebar: Pages Structure */}
               <aside className="album-card rounded-lg p-4 space-y-4 lg:col-span-3">
-                <div className="flex items-center justify-between border-b border-[#B69A61]/30 pb-3">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[#30332F]">
-                    <Layers className="h-4 w-4 text-[#245B4A]" />
+                <div className="flex items-center justify-between border-b border-[#8E4963]/35 pb-3">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#F6EAEF]">
+                    <Layers className="h-4 w-4 text-[#E2B5C4]" />
                     <span>Страницы книги</span>
                   </div>
                   <button
                     type="button"
                     onClick={handleAddPage}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded bg-[#245B4A] px-2.5 py-1 text-xs font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded bg-[#8B3F59] px-2.5 py-1 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Добавить</span>
@@ -1288,8 +1292,8 @@ export function PersonalDiaryView({
                         key={page.id}
                         className={`rounded-md border p-2.5 transition-colors ${
                           isCurrent
-                            ? 'border-[#245B4A] bg-[#245B4A]/8'
-                            : 'border-[#B69A61]/35 bg-[#FBF8F1] hover:border-[#B69A61]'
+                            ? 'border-[#D4A5B5] bg-[#5E283D]/55'
+                            : 'border-[#8E4963]/40 bg-[#1F0C15] hover:border-[#D4A5B5]'
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -1298,10 +1302,10 @@ export function PersonalDiaryView({
                             onClick={() => setActivePageIndex(idx)}
                             className="flex-1 cursor-pointer text-left min-w-0"
                           >
-                            <p className="font-mono text-[11px] text-[#477C78]">
+                            <p className="font-mono text-[11px] text-[#E2B5C4]">
                               Страница {idx + 1}
                             </p>
-                            <p className="truncate font-serif text-base font-semibold text-[#30332F]">
+                            <p className="truncate font-serif text-base font-semibold text-[#F6EAEF]">
                               {page.chapterTitle || `Глава ${idx + 1}`}
                             </p>
                           </button>
@@ -1312,7 +1316,7 @@ export function PersonalDiaryView({
                               aria-label="Переместить страницу вверх"
                               disabled={idx === 0}
                               onClick={() => handleMovePage(idx, -1)}
-                              className="cursor-pointer rounded p-1 text-[#777267] hover:bg-[#E9E0CE] hover:text-[#30332F] disabled:opacity-30"
+                              className="cursor-pointer rounded p-1 text-[#CFAAB6] hover:bg-[#3A1927] hover:text-[#F6EAEF] disabled:opacity-30"
                             >
                               <ArrowUp className="h-3.5 w-3.5" />
                             </button>
@@ -1321,7 +1325,7 @@ export function PersonalDiaryView({
                               aria-label="Переместить страницу вниз"
                               disabled={idx === activeBook.pages.length - 1}
                               onClick={() => handleMovePage(idx, 1)}
-                              className="cursor-pointer rounded p-1 text-[#777267] hover:bg-[#E9E0CE] hover:text-[#30332F] disabled:opacity-30"
+                              className="cursor-pointer rounded p-1 text-[#CFAAB6] hover:bg-[#3A1927] hover:text-[#F6EAEF] disabled:opacity-30"
                             >
                               <ArrowDown className="h-3.5 w-3.5" />
                             </button>
@@ -1330,7 +1334,7 @@ export function PersonalDiaryView({
                                 type="button"
                                 aria-label="Удалить страницу"
                                 onClick={() => handleDeletePage(idx)}
-                                className="cursor-pointer rounded p-1 text-[#8C4E37] hover:bg-[#B8755B]/15"
+                                className="cursor-pointer rounded p-1 text-[#F4B4C2] hover:bg-[#521A2B]"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -1347,7 +1351,7 @@ export function PersonalDiaryView({
                   <button
                     type="button"
                     onClick={() => setAiPanelOpen(true)}
-                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#B8755B]/55 bg-[#B8755B]/10 px-3 py-2.5 text-xs font-medium text-[#8C4E37] hover:bg-[#B8755B] hover:text-[#F7F3E9]"
+                    className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md border border-[#D4A5B5]/55 bg-[#5E283D]/55 px-3 py-2.5 text-xs font-medium text-[#F6EAEF] hover:bg-[#8B3F59]"
                   >
                     <Wand2 className="h-3.5 w-3.5" />
                     <span>Открыть помощник ИИ</span>
@@ -1362,19 +1366,19 @@ export function PersonalDiaryView({
                 }`}
               >
                 {/* Page Navigation & Layout Toolbar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#B69A61]/35 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#8E4963]/40 pb-4">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       disabled={activePageIndex === 0}
                       onClick={() => setActivePageIndex((i) => Math.max(0, i - 1))}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#30332F] hover:border-[#245B4A] disabled:opacity-40"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] disabled:opacity-40"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                       <span>Предыдущая страница</span>
                     </button>
 
-                    <span className="font-mono text-xs text-[#777267] px-2 tabular-nums">
+                    <span className="font-mono text-xs text-[#CFAAB6] px-2 tabular-nums">
                       {activePageIndex + 1} / {activeBook.pages.length}
                     </span>
 
@@ -1384,7 +1388,7 @@ export function PersonalDiaryView({
                       onClick={() =>
                         setActivePageIndex((i) => Math.min(activeBook.pages.length - 1, i + 1))
                       }
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3 py-1.5 text-xs font-medium text-[#30332F] hover:border-[#245B4A] disabled:opacity-40"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] disabled:opacity-40"
                     >
                       <span>Следующая страница</span>
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -1394,7 +1398,7 @@ export function PersonalDiaryView({
                   <button
                     type="button"
                     onClick={handleAddPage}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#344D65] px-3.5 py-1.5 text-xs font-medium text-[#F7F3E9] hover:bg-[#283D51]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#5E283D] px-3.5 py-1.5 text-xs font-medium text-[#F6EAEF] hover:bg-[#73324B]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Добавить страницу</span>
@@ -1402,9 +1406,9 @@ export function PersonalDiaryView({
                 </div>
 
                 {/* Layout & Image Size Controls */}
-                <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#B69A61]/30 bg-[#F1EBDD]/70 px-4 py-3">
+                <div className="flex flex-wrap items-center justify-between gap-4 rounded-md border border-[#8E4963]/40 bg-[#1F0C15] px-4 py-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-medium text-[#777267]">Расположение:</span>
+                    <span className="text-xs font-medium text-[#CFAAB6]">Расположение:</span>
                     {LAYOUT_OPTIONS.map((opt) => (
                       <button
                         key={opt.id}
@@ -1414,8 +1418,8 @@ export function PersonalDiaryView({
                         }
                         className={`cursor-pointer rounded px-2.5 py-1 text-xs font-medium transition-colors ${
                           activePage.layout === opt.id
-                            ? 'bg-[#245B4A] text-[#F7F3E9]'
-                            : 'bg-[#FBF8F1] text-[#30332F] hover:bg-[#E9E0CE]'
+                            ? 'bg-[#8B3F59] text-[#F6EAEF]'
+                            : 'bg-[#2B121D] text-[#EAD3DC] hover:bg-[#3A1927]'
                         }`}
                       >
                         {opt.label}
@@ -1425,7 +1429,7 @@ export function PersonalDiaryView({
 
                   {activePage.layout !== 'text-only' && activePage.imageUrl && (
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-medium text-[#777267]">Размер рисунка:</span>
+                      <span className="text-xs font-medium text-[#CFAAB6]">Размер рисунка:</span>
                       {IMAGE_SIZE_OPTIONS.map((sz) => (
                         <button
                           key={sz.id}
@@ -1435,8 +1439,8 @@ export function PersonalDiaryView({
                           }
                           className={`cursor-pointer rounded px-2.5 py-1 text-xs font-medium transition-colors ${
                             activePage.imageSize === sz.id
-                              ? 'bg-[#344D65] text-[#F7F3E9]'
-                              : 'bg-[#FBF8F1] text-[#30332F] hover:bg-[#E9E0CE]'
+                              ? 'bg-[#8B3F59] text-[#F6EAEF]'
+                              : 'bg-[#2B121D] text-[#EAD3DC] hover:bg-[#3A1927]'
                           }`}
                         >
                           {sz.label}
@@ -1450,7 +1454,7 @@ export function PersonalDiaryView({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="chapter-title-input"
-                    className="block text-xs uppercase tracking-wider text-[#777267]"
+                    className="block text-xs uppercase tracking-wider text-[#CFAAB6]"
                   >
                     Заголовок главы или страницы
                   </label>
@@ -1463,7 +1467,7 @@ export function PersonalDiaryView({
                     }
                     placeholder="Например: Глава I. Вечер на берегу Волги"
                     maxLength={160}
-                    className="w-full border-b border-[#B69A61]/50 bg-transparent pb-2 font-serif text-3xl font-semibold text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                    className="w-full border-b border-[#8E4963]/55 bg-transparent pb-2 font-serif text-3xl font-semibold text-[#F6EAEF] placeholder:text-[#CFAAB6]/50 focus:border-[#D4A5B5] focus:outline-none"
                   />
                 </div>
 
@@ -1491,11 +1495,12 @@ export function PersonalDiaryView({
                       }`}
                     >
                       {activePage.imageUrl ? (
-                        <div className="space-y-2 rounded-lg border border-[#B69A61]/45 bg-[#F1EBDD] p-2.5">
+                        <div className="space-y-2 rounded-lg border border-[#8E4963]/50 bg-[#1F0C15] p-2.5">
                           <img
                             src={activePage.imageUrl}
                             alt={activePage.imageCaption || activePage.chapterTitle}
                             referrerPolicy="no-referrer"
+                            style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.92)' }}
                             className={`w-full rounded object-cover ${
                               activePage.layout === 'image-top'
                                 ? activePage.imageSize === 'small'
@@ -1517,7 +1522,7 @@ export function PersonalDiaryView({
                             }
                             placeholder="Подпись к иллюстрации (необязательно)"
                             maxLength={180}
-                            className="w-full rounded border border-[#B69A61]/35 bg-[#FBF8F1] px-2.5 py-1.5 text-xs italic text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                            className="w-full rounded border border-[#8E4963]/45 bg-[#28111B] px-2.5 py-1.5 text-xs italic text-[#EAD3DC] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                           />
                           <div className="flex flex-wrap gap-2 pt-1">
                             <button
@@ -1526,17 +1531,17 @@ export function PersonalDiaryView({
                                 setGalleryTarget('page');
                                 setAiImageError(null);
                               }}
-                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#B69A61]/55 bg-[#FBF8F1] px-2.5 py-1 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#8E4963]/55 bg-[#2B121D] px-2.5 py-1 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                             >
-                              <ImageIcon className="h-3.5 w-3.5 text-[#245B4A]" />
+                              <ImageIcon className="h-3.5 w-3.5 text-[#E2B5C4]" />
                               <span>Сменить рисунок</span>
                             </button>
                             <button
                               type="button"
                               onClick={() => pageUploadInputRef.current?.click()}
-                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#B69A61]/55 bg-[#FBF8F1] px-2.5 py-1 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#8E4963]/55 bg-[#2B121D] px-2.5 py-1 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                             >
-                              <Upload className="h-3.5 w-3.5 text-[#344D65]" />
+                              <Upload className="h-3.5 w-3.5 text-[#E2B5C4]" />
                               <span>Своё фото</span>
                             </button>
                             <button
@@ -1548,7 +1553,7 @@ export function PersonalDiaryView({
                                   imageCaption: undefined,
                                 }))
                               }
-                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#B8755B]/40 px-2.5 py-1 text-xs text-[#8C4E37] hover:bg-[#B8755B]/10"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#E1889B]/45 px-2.5 py-1 text-xs text-[#F4B4C2] hover:bg-[#521A2B]"
                             >
                               <X className="h-3.5 w-3.5" />
                               <span>Убрать</span>
@@ -1556,13 +1561,13 @@ export function PersonalDiaryView({
                           </div>
                         </div>
                       ) : (
-                        <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#B69A61]/55 bg-[#F1EBDD]/55 p-6 text-center space-y-3">
-                          <ImageIcon className="h-8 w-8 text-[#477C78]" />
+                        <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-[#8E4963]/55 bg-[#1F0C15] p-6 text-center space-y-3">
+                          <ImageIcon className="h-8 w-8 text-[#E2B5C4]" />
                           <div className="space-y-1">
-                            <p className="font-serif text-lg font-semibold text-[#30332F]">
+                            <p className="font-serif text-lg font-semibold text-[#F6EAEF]">
                               Иллюстрация для страницы
                             </p>
-                            <p className="text-xs text-[#777267]">
+                            <p className="text-xs text-[#CFAAB6]">
                               Выберите готовую иллюстрацию XIX века из 11 категорий, загрузите своё
                               изображение или создайте ИИ-рисунок.
                             </p>
@@ -1574,7 +1579,7 @@ export function PersonalDiaryView({
                                 setGalleryTarget('page');
                                 setAiImageError(null);
                               }}
-                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#245B4A] px-3.5 py-2 text-xs font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B3F59] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                             >
                               <ImageIcon className="h-3.5 w-3.5" />
                               <span>Выбрать иллюстрацию</span>
@@ -1582,7 +1587,7 @@ export function PersonalDiaryView({
                             <button
                               type="button"
                               onClick={() => pageUploadInputRef.current?.click()}
-                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3.5 py-2 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                              className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                             >
                               <Upload className="h-3.5 w-3.5" />
                               <span>Загрузить фото</span>
@@ -1615,7 +1620,7 @@ export function PersonalDiaryView({
                             : 'md:col-span-7'
                     }`}
                   >
-                    <div className="flex items-center justify-between text-xs text-[#777267]">
+                    <div className="flex items-center justify-between text-xs text-[#CFAAB6]">
                       <span>Текст истории на странице</span>
                       <span className="font-mono tabular-nums">
                         {wordCount} {wordCount === 1 ? 'слово' : 'слов'}
@@ -1629,19 +1634,19 @@ export function PersonalDiaryView({
                       }
                       placeholder="Напишите продолжение пьесы, диалог героев, письмо или размышление от первого лица…"
                       maxLength={12000}
-                      className="w-full rounded-lg border border-[#B69A61]/45 bg-[#FBF8F1] p-4 font-sans text-base leading-[1.8] text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                      className="w-full rounded-lg border border-[#8E4963]/50 bg-[#1F0C15] p-4 font-sans text-base leading-[1.8] text-[#EAD3DC] placeholder:text-[#CFAAB6]/55 focus:border-[#D4A5B5] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 {/* Bottom Quick Actions Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#B69A61]/35 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#8E4963]/40 pt-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       disabled={activePageIndex === 0}
                       onClick={() => setActivePageIndex((i) => Math.max(0, i - 1))}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3.5 py-2 text-xs font-medium text-[#30332F] hover:border-[#245B4A] disabled:opacity-40"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] disabled:opacity-40"
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                       <span>Предыдущая страница</span>
@@ -1652,7 +1657,7 @@ export function PersonalDiaryView({
                       onClick={() =>
                         setActivePageIndex((i) => Math.min(activeBook.pages.length - 1, i + 1))
                       }
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3.5 py-2 text-xs font-medium text-[#30332F] hover:border-[#245B4A] disabled:opacity-40"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] disabled:opacity-40"
                     >
                       <span>Следующая страница</span>
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -1660,7 +1665,7 @@ export function PersonalDiaryView({
                     <button
                       type="button"
                       onClick={handleAddPage}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#344D65] bg-[#FBF8F1] px-3.5 py-2 text-xs font-medium text-[#344D65] hover:bg-[#344D65] hover:text-[#F7F3E9]"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-3.5 py-2 text-xs font-medium text-[#E5C3CE] hover:border-[#D4A5B5] hover:bg-[#5E283D]"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Добавить страницу</span>
@@ -1671,7 +1676,7 @@ export function PersonalDiaryView({
                     <button
                       type="button"
                       onClick={handleManualSave}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#245B4A] bg-[#FBF8F1] px-4 py-2 text-xs font-medium text-[#245B4A] hover:bg-[#245B4A] hover:text-[#F7F3E9]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-4 py-2 text-xs font-medium text-[#E5C3CE] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                     >
                       <Save className="h-3.5 w-3.5" />
                       <span>Сохранить</span>
@@ -1683,7 +1688,7 @@ export function PersonalDiaryView({
                         setReaderIsExternal(false);
                         setReaderAutoPrint(false);
                       }}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#245B4A] px-4 py-2 text-xs font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B3F59] px-4 py-2 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       <span>Предпросмотр</span>
@@ -1695,15 +1700,15 @@ export function PersonalDiaryView({
               {/* Right Panel: AI Author Assistant */}
               {aiPanelOpen && (
                 <aside className="album-card rounded-xl p-5 space-y-5 lg:col-span-4">
-                  <div className="flex items-start justify-between gap-2 border-b border-[#B69A61]/35 pb-3">
+                  <div className="flex items-start justify-between gap-2 border-b border-[#8E4963]/40 pb-3">
                     <div className="space-y-1">
-                      <div className="flex items-center gap-2 text-[#8C4E37]">
+                      <div className="flex items-center gap-2 text-[#E2B5C4]">
                         <Wand2 className="h-4 w-4" />
-                        <h2 className="font-serif text-2xl font-semibold text-[#30332F]">
+                        <h2 className="font-serif text-2xl font-semibold text-[#F6EAEF]">
                           Помощь ИИ
                         </h2>
                       </div>
-                      <p className="text-xs leading-relaxed text-[#777267]">
+                      <p className="text-xs leading-relaxed text-[#CFAAB6]">
                         Наставник предлагает идеи, диалоги и правки, но книга остаётся вашим
                         авторским произведением.
                       </p>
@@ -1712,7 +1717,7 @@ export function PersonalDiaryView({
                       type="button"
                       aria-label="Закрыть панель помощника"
                       onClick={() => setAiPanelOpen(false)}
-                      className="cursor-pointer rounded p-1 text-[#777267] hover:bg-[#E9E0CE]"
+                      className="cursor-pointer rounded p-1 text-[#CFAAB6] hover:bg-[#3A1927] hover:text-[#F6EAEF]"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -1729,22 +1734,22 @@ export function PersonalDiaryView({
                           disabled={Boolean(aiLoadingAction)}
                           onClick={() => void handleAskAiAssistant(item.key)}
                           title={item.hint}
-                          className="cursor-pointer rounded-md border border-[#B69A61]/45 bg-[#FBF8F1] px-3 py-2 text-left transition-colors hover:border-[#245B4A] hover:bg-[#F1EBDD] disabled:opacity-50"
+                          className="cursor-pointer rounded-md border border-[#8E4963]/50 bg-[#2B121D] px-3 py-2 text-left transition-colors hover:border-[#D4A5B5] hover:bg-[#3A1927] disabled:opacity-50"
                         >
-                          <p className="text-xs font-semibold text-[#30332F]">
+                          <p className="text-xs font-semibold text-[#F6EAEF]">
                             {loading ? 'Думаю…' : item.label}
                           </p>
-                          <p className="text-[11px] text-[#777267] line-clamp-1">{item.hint}</p>
+                          <p className="text-[11px] text-[#CFAAB6] line-clamp-1">{item.hint}</p>
                         </button>
                       );
                     })}
                   </div>
 
                   {/* Custom Prompt Input */}
-                  <div className="space-y-2 border-t border-[#B69A61]/30 pt-3">
+                  <div className="space-y-2 border-t border-[#8E4963]/35 pt-3">
                     <label
                       htmlFor="ai-custom-question"
-                      className="block text-xs font-medium text-[#30332F]"
+                      className="block text-xs font-medium text-[#F6EAEF]"
                     >
                       Свой вопрос помощнику
                     </label>
@@ -1762,13 +1767,13 @@ export function PersonalDiaryView({
                         }}
                         placeholder="Как Катерина бы ответила Варваре?"
                         maxLength={500}
-                        className="flex-1 rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] px-3 py-1.5 text-xs text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                        className="flex-1 rounded-md border border-[#8E4963]/55 bg-[#1F0C15] px-3 py-1.5 text-xs text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                       />
                       <button
                         type="button"
                         disabled={Boolean(aiLoadingAction)}
                         onClick={() => void handleAskAiAssistant('custom')}
-                        className="cursor-pointer rounded-md bg-[#245B4A] px-3 py-1.5 text-xs font-medium text-[#F7F3E9] hover:bg-[#1C483B] disabled:opacity-50"
+                        className="cursor-pointer rounded-md bg-[#8B3F59] px-3 py-1.5 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67] disabled:opacity-50"
                       >
                         Спросить
                       </button>
@@ -1776,20 +1781,20 @@ export function PersonalDiaryView({
                   </div>
 
                   {aiError && (
-                    <div className="rounded-md border border-[#B8755B]/55 bg-[#B8755B]/12 px-3 py-2.5 text-xs text-[#8C4E37]">
+                    <div className="rounded-md border border-[#E1889B]/55 bg-[#521A2B]/80 px-3 py-2.5 text-xs text-[#F4B4C2]">
                       {aiError}
                     </div>
                   )}
 
                   {aiSuggestion && (
-                    <div className="space-y-3 rounded-lg border border-[#B69A61]/55 bg-[#F1EBDD]/80 p-4">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#245B4A]">
+                    <div className="space-y-3 rounded-lg border border-[#8E4963]/55 bg-[#1F0C15] p-4">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#E2B5C4]">
                         Совет литературного наставника
                       </p>
-                      <div className="max-h-72 overflow-y-auto whitespace-pre-line text-xs leading-relaxed text-[#30332F]">
+                      <div className="max-h-72 overflow-y-auto whitespace-pre-line text-xs leading-relaxed text-[#EAD3DC]">
                         {aiSuggestion}
                       </div>
-                      <div className="flex flex-wrap gap-2 border-t border-[#B69A61]/30 pt-2.5">
+                      <div className="flex flex-wrap gap-2 border-t border-[#8E4963]/35 pt-2.5">
                         <button
                           type="button"
                           onClick={() =>
@@ -1800,7 +1805,7 @@ export function PersonalDiaryView({
                                 : aiSuggestion,
                             }))
                           }
-                          className="inline-flex cursor-pointer items-center gap-1 rounded bg-[#245B4A] px-2.5 py-1.5 text-[11px] font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded bg-[#8B3F59] px-2.5 py-1.5 text-[11px] font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                         >
                           <Plus className="h-3 w-3" />
                           <span>Вставить на страницу</span>
@@ -1816,7 +1821,7 @@ export function PersonalDiaryView({
                               // ignore clipboard restriction
                             }
                           }}
-                          className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#B69A61]/55 bg-[#FBF8F1] px-2.5 py-1.5 text-[11px] font-medium text-[#30332F] hover:border-[#245B4A]"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#8E4963]/55 bg-[#2B121D] px-2.5 py-1.5 text-[11px] font-medium text-[#F6EAEF] hover:border-[#D4A5B5]"
                         >
                           <Copy className="h-3 w-3" />
                           <span>{copiedAi ? 'Скопировано' : 'Копировать'}</span>
@@ -1833,12 +1838,12 @@ export function PersonalDiaryView({
         {/* ================= 4. MY BOOKS LIBRARY ================= */}
         {mode === 'library' && (
           <div className="mx-auto max-w-[1360px] px-6 pt-10 space-y-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#B69A61]/35 pb-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#8E4963]/40 pb-5">
               <div className="space-y-1">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#777267]">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#CFAAB6]">
                   Личная полка автора
                 </p>
-                <h1 className="font-serif text-4xl font-semibold text-[#30332F]">
+                <h1 className="font-serif text-4xl font-semibold text-[#F6EAEF]">
                   Мои книги ({books.length})
                 </h1>
               </div>
@@ -1847,7 +1852,7 @@ export function PersonalDiaryView({
                 <button
                   type="button"
                   onClick={() => setMode('landing')}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-4 py-2 text-sm font-medium text-[#30332F] hover:border-[#245B4A]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-4 py-2 text-sm font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span>К шаблонам</span>
@@ -1855,7 +1860,7 @@ export function PersonalDiaryView({
                 <button
                   type="button"
                   onClick={openNewBookSetup}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#245B4A] px-5 py-2 text-sm font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#8B3F59] px-5 py-2 text-sm font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Создать книгу</span>
@@ -1864,12 +1869,12 @@ export function PersonalDiaryView({
             </div>
 
             {libraryBanner && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#245B4A]/40 bg-[#245B4A]/10 px-4 py-3 text-xs text-[#245B4A]">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-[#D4A5B5]/45 bg-[#5E283D]/55 px-4 py-3 text-xs text-[#F6EAEF]">
                 <span className="break-all font-medium">{libraryBanner}</span>
                 <button
                   type="button"
                   onClick={() => setLibraryBanner(null)}
-                  className="cursor-pointer underline shrink-0"
+                  className="cursor-pointer underline shrink-0 text-[#E2B5C4]"
                 >
                   Закрыть
                 </button>
@@ -1878,11 +1883,11 @@ export function PersonalDiaryView({
 
             {books.length === 0 ? (
               <div className="album-card rounded-xl p-12 text-center space-y-4">
-                <BookOpen className="mx-auto h-10 w-10 text-[#477C78]" />
-                <h2 className="font-serif text-3xl font-semibold text-[#30332F]">
+                <BookOpen className="mx-auto h-10 w-10 text-[#E2B5C4]" />
+                <h2 className="font-serif text-3xl font-semibold text-[#F6EAEF]">
                   На вашей полке пока нет книг
                 </h2>
-                <p className="mx-auto max-w-md text-sm leading-relaxed text-[#777267]">
+                <p className="mx-auto max-w-md text-sm leading-relaxed text-[#CFAAB6]">
                   Создайте свою первую книгу с чистого листа или выберите один из 5 готовых
                   литературных шаблонов по драме «Гроза».
                 </p>
@@ -1890,14 +1895,14 @@ export function PersonalDiaryView({
                   <button
                     type="button"
                     onClick={openNewBookSetup}
-                    className="cursor-pointer rounded-md bg-[#245B4A] px-5 py-2.5 text-sm font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                    className="cursor-pointer rounded-md bg-[#8B3F59] px-5 py-2.5 text-sm font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                   >
                     Создать свою книгу
                   </button>
                   <button
                     type="button"
                     onClick={() => setMode('landing')}
-                    className="cursor-pointer rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-5 py-2.5 text-sm font-medium text-[#30332F] hover:border-[#245B4A]"
+                    className="cursor-pointer rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-5 py-2.5 text-sm font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                   >
                     Выбрать шаблон
                   </button>
@@ -1910,12 +1915,13 @@ export function PersonalDiaryView({
                     key={book.id}
                     className="album-card flex flex-col overflow-hidden rounded-lg"
                   >
-                    <div className="flex gap-4 border-b border-[#B69A61]/30 bg-[#F1EBDD]/55 p-5">
+                    <div className="flex gap-4 border-b border-[#8E4963]/35 bg-[#1F0C15] p-5">
                       <img
                         src={book.coverUrl}
                         alt={book.title}
                         referrerPolicy="no-referrer"
-                        className="h-32 w-24 shrink-0 rounded border border-[#B69A61]/60 object-cover shadow-xs"
+                        style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.92)' }}
+                        className="h-32 w-24 shrink-0 rounded border border-[#8E4963]/60 object-cover shadow-xs"
                       />
                       <div className="flex flex-1 flex-col justify-between min-w-0">
                         <div className="space-y-1">
@@ -1923,29 +1929,29 @@ export function PersonalDiaryView({
                             <span
                               className={`text-[11px] font-semibold uppercase tracking-wider ${
                                 book.status === 'completed'
-                                  ? 'text-[#245B4A]'
-                                  : 'text-[#8C4E37]'
+                                  ? 'text-[#E5C3CE]'
+                                  : 'text-[#F4B4C2]'
                               }`}
                             >
                               {book.status === 'completed' ? 'Завершена' : 'Черновик'}
                             </span>
-                            <span className="font-mono text-[11px] text-[#777267]">
+                            <span className="font-mono text-[11px] text-[#CFAAB6]">
                               {book.createdAt}
                             </span>
                           </div>
-                          <h2 className="line-clamp-2 font-serif text-2xl font-semibold text-[#30332F]">
+                          <h2 className="line-clamp-2 font-serif text-2xl font-semibold text-[#F6EAEF]">
                             {book.title}
                           </h2>
-                          <p className="truncate text-xs text-[#777267]">Автор: {book.author}</p>
+                          <p className="truncate text-xs text-[#CFAAB6]">Автор: {book.author}</p>
                         </div>
-                        <p className="font-mono text-xs text-[#477C78]">
+                        <p className="font-mono text-xs text-[#E2B5C4]">
                           Страниц: {book.pages.length}
                         </p>
                       </div>
                     </div>
 
                     <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
-                      <p className="line-clamp-3 text-xs leading-relaxed text-[#777267]">
+                      <p className="line-clamp-3 text-xs leading-relaxed text-[#CFAAB6]">
                         {book.annotation || book.plotIdea}
                       </p>
 
@@ -1958,7 +1964,7 @@ export function PersonalDiaryView({
                               setReaderIsExternal(false);
                               setReaderAutoPrint(false);
                             }}
-                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#245B4A] px-3 py-2 text-xs font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#8B3F59] px-3 py-2 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                           >
                             <Eye className="h-3.5 w-3.5" />
                             <span>Читать</span>
@@ -1973,14 +1979,14 @@ export function PersonalDiaryView({
                               setAiError(null);
                               setMode('editor');
                             }}
-                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#245B4A] bg-[#FBF8F1] px-3 py-2 text-xs font-medium text-[#245B4A] hover:bg-[#245B4A] hover:text-[#F7F3E9]"
+                            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-[#8E4963]/60 bg-[#2B121D] px-3 py-2 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#5E283D]"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                             <span>Редактировать</span>
                           </button>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#B69A61]/25 pt-2.5 text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#8E4963]/30 pt-2.5 text-xs">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <button
                               type="button"
@@ -1990,9 +1996,9 @@ export function PersonalDiaryView({
                                 setReaderAutoPrint(true);
                               }}
                               title="Скачать в PDF"
-                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#B69A61]/45 bg-[#FBF8F1] px-2.5 py-1 text-[11px] font-medium text-[#30332F] hover:border-[#245B4A]"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#8E4963]/50 bg-[#2B121D] px-2.5 py-1 text-[11px] font-medium text-[#F6EAEF] hover:border-[#D4A5B5]"
                             >
-                              <Download className="h-3 w-3 text-[#344D65]" />
+                              <Download className="h-3 w-3 text-[#E2B5C4]" />
                               <span>PDF</span>
                             </button>
 
@@ -2000,9 +2006,9 @@ export function PersonalDiaryView({
                               type="button"
                               onClick={() => void handleLibraryShareClick(book)}
                               title="Поделиться ссылкой"
-                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#B69A61]/45 bg-[#FBF8F1] px-2.5 py-1 text-[11px] font-medium text-[#30332F] hover:border-[#245B4A]"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#8E4963]/50 bg-[#2B121D] px-2.5 py-1 text-[11px] font-medium text-[#F6EAEF] hover:border-[#D4A5B5]"
                             >
-                              <Share2 className="h-3 w-3 text-[#245B4A]" />
+                              <Share2 className="h-3 w-3 text-[#E2B5C4]" />
                               <span>Ссылка</span>
                             </button>
 
@@ -2010,7 +2016,7 @@ export function PersonalDiaryView({
                               type="button"
                               onClick={() => handleCloneBookToLibrary(book)}
                               title="Дублировать книгу"
-                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#B69A61]/45 bg-[#FBF8F1] px-2.5 py-1 text-[11px] font-medium text-[#30332F] hover:border-[#245B4A]"
+                              className="inline-flex cursor-pointer items-center gap-1 rounded border border-[#8E4963]/50 bg-[#2B121D] px-2.5 py-1 text-[11px] font-medium text-[#F6EAEF] hover:border-[#D4A5B5]"
                             >
                               <CopyPlus className="h-3 w-3" />
                               <span>Копия</span>
@@ -2025,14 +2031,14 @@ export function PersonalDiaryView({
                                   setBooks((prev) => prev.filter((item) => item.id !== book.id));
                                   setConfirmDeleteId(null);
                                 }}
-                                className="cursor-pointer rounded bg-[#8C4E37] px-2 py-1 text-[11px] font-medium text-[#F7F3E9]"
+                                className="cursor-pointer rounded bg-[#78263C] px-2 py-1 text-[11px] font-medium text-[#F6EAEF] hover:bg-[#8E2F48]"
                               >
                                 Удалить
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
-                                className="cursor-pointer rounded border border-[#B69A61]/50 px-2 py-1 text-[11px] text-[#777267]"
+                                className="cursor-pointer rounded border border-[#8E4963]/55 px-2 py-1 text-[11px] text-[#CFAAB6]"
                               >
                                 Отмена
                               </button>
@@ -2042,7 +2048,7 @@ export function PersonalDiaryView({
                               type="button"
                               aria-label={`Удалить книгу ${book.title}`}
                               onClick={() => setConfirmDeleteId(book.id)}
-                              className="cursor-pointer rounded p-1 text-[#8C4E37] hover:bg-[#B8755B]/15"
+                              className="cursor-pointer rounded p-1 text-[#F4B4C2] hover:bg-[#521A2B]"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -2060,12 +2066,12 @@ export function PersonalDiaryView({
         {/* ================= 5. EXAMPLE BOOKS VIEW ================= */}
         {mode === 'examples' && (
           <div className="mx-auto max-w-[1360px] px-6 pt-10 space-y-8">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#B69A61]/35 pb-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#8E4963]/40 pb-5">
               <div className="space-y-1">
-                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#777267]">
+                <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#CFAAB6]">
                   Образцы литературного творчества
                 </p>
-                <h1 className="font-serif text-4xl font-semibold text-[#30332F]">
+                <h1 className="font-serif text-4xl font-semibold text-[#F6EAEF]">
                   Примеры готовых книг
                 </h1>
               </div>
@@ -2073,7 +2079,7 @@ export function PersonalDiaryView({
               <button
                 type="button"
                 onClick={() => setMode('landing')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-4 py-2 text-sm font-medium text-[#30332F] hover:border-[#245B4A]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#8E4963]/55 bg-[#2B121D] px-4 py-2 text-sm font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <span>Назад к разделу</span>
@@ -2086,22 +2092,23 @@ export function PersonalDiaryView({
                   key={example.id}
                   className="album-card flex flex-col overflow-hidden rounded-xl sm:flex-row"
                 >
-                  <div className="sm:w-48 shrink-0 border-b border-[#B69A61]/30 bg-[#F1EBDD] sm:border-b-0 sm:border-r">
+                  <div className="sm:w-48 shrink-0 border-b border-[#8E4963]/35 bg-[#1F0C15] sm:border-b-0 sm:border-r">
                     <img
                       src={example.coverUrl}
                       alt={example.title}
                       referrerPolicy="no-referrer"
+                      style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.92)' }}
                       className="h-64 w-full object-cover sm:h-full"
                     />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-6 space-y-4">
                     <div className="space-y-2">
-                      <p className="font-mono text-xs text-[#477C78]">{example.plotIdea}</p>
-                      <h2 className="font-serif text-2xl font-semibold text-[#30332F]">
+                      <p className="font-mono text-xs text-[#E2B5C4]">{example.plotIdea}</p>
+                      <h2 className="font-serif text-2xl font-semibold text-[#F6EAEF]">
                         {example.title}
                       </h2>
-                      <p className="text-xs italic text-[#777267]">{example.author}</p>
-                      <p className="text-sm leading-relaxed text-[#777267]">{example.annotation}</p>
+                      <p className="text-xs italic text-[#CFAAB6]">{example.author}</p>
+                      <p className="text-sm leading-relaxed text-[#EAD3DC]">{example.annotation}</p>
                     </div>
 
                     <div className="flex flex-wrap gap-2.5 pt-2">
@@ -2112,7 +2119,7 @@ export function PersonalDiaryView({
                           setReaderIsExternal(true);
                           setReaderAutoPrint(false);
                         }}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#245B4A] px-4 py-2 text-xs font-medium text-[#F7F3E9] hover:bg-[#1C483B]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B3F59] px-4 py-2 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
                       >
                         <BookOpen className="h-3.5 w-3.5" />
                         <span>Читать пример</span>
@@ -2120,9 +2127,9 @@ export function PersonalDiaryView({
                       <button
                         type="button"
                         onClick={() => handleCloneBookToLibrary(example)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/60 bg-[#FBF8F1] px-4 py-2 text-xs font-medium text-[#30332F] hover:border-[#245B4A]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#8E4963]/60 bg-[#2B121D] px-4 py-2 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#3A1927]"
                       >
-                        <CopyPlus className="h-3.5 w-3.5 text-[#245B4A]" />
+                        <CopyPlus className="h-3.5 w-3.5 text-[#E2B5C4]" />
                         <span>Взять за основу</span>
                       </button>
                     </div>
@@ -2139,15 +2146,15 @@ export function PersonalDiaryView({
             role="dialog"
             aria-modal="true"
             aria-label="Библиотека иллюстраций XIX века"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#30332F]/65 p-4 backdrop-blur-xs"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#12070C]/85 p-4 backdrop-blur-xs"
           >
-            <div className="flex max-h-[90vh] w-full max-w-[1100px] flex-col overflow-hidden rounded-xl border border-[#B69A61]/60 bg-[#F7F3E9] shadow-2xl">
-              <div className="flex items-center justify-between gap-4 border-b border-[#B69A61]/35 bg-[#F1EBDD] px-6 py-4">
+            <div className="flex max-h-[90vh] w-full max-w-[1100px] flex-col overflow-hidden rounded-xl border border-[#8E4963]/60 bg-[#220E17] shadow-2xl">
+              <div className="flex items-center justify-between gap-4 border-b border-[#8E4963]/40 bg-[#1A0B12] px-6 py-4">
                 <div>
-                  <h2 className="font-serif text-2xl font-semibold text-[#30332F]">
+                  <h2 className="font-serif text-2xl font-semibold text-[#F6EAEF]">
                     Библиотека иллюстраций XIX века
                   </h2>
-                  <p className="text-xs text-[#777267]">
+                  <p className="text-xs text-[#CFAAB6]">
                     {galleryTarget === 'cover'
                       ? 'Выберите иллюстрацию для обложки вашей книги'
                       : 'Выберите иллюстрацию для текущей страницы, загрузите фото или создайте ИИ-рисунок'}
@@ -2157,7 +2164,7 @@ export function PersonalDiaryView({
                   type="button"
                   aria-label="Закрыть библиотеку иллюстраций"
                   onClick={() => setGalleryTarget(null)}
-                  className="cursor-pointer rounded-md border border-[#B69A61]/50 bg-[#FBF8F1] p-1.5 text-[#30332F]"
+                  className="cursor-pointer rounded-md border border-[#8E4963]/55 bg-[#2B121D] p-1.5 text-[#F6EAEF] hover:border-[#D4A5B5]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -2165,11 +2172,11 @@ export function PersonalDiaryView({
 
               <div className="flex-1 overflow-y-auto p-6 space-y-6">
                 {/* Custom Upload & Optional AI Generation Bar */}
-                <div className="grid grid-cols-1 gap-4 rounded-lg border border-[#B69A61]/40 bg-[#F1EBDD]/65 p-4 lg:grid-cols-12">
+                <div className="grid grid-cols-1 gap-4 rounded-lg border border-[#8E4963]/45 bg-[#1F0C15] p-4 lg:grid-cols-12">
                   <div className="space-y-2 lg:col-span-7">
                     <label
                       htmlFor="ai-illustration-prompt"
-                      className="block text-xs font-semibold text-[#30332F]"
+                      className="block text-xs font-semibold text-[#F6EAEF]"
                     >
                       Создать свою ИИ-иллюстрацию по описанию (необязательно)
                     </label>
@@ -2181,28 +2188,28 @@ export function PersonalDiaryView({
                         onChange={(e) => setAiImagePrompt(e.target.value)}
                         placeholder="Например: деревянный пароход на утренней Волге..."
                         maxLength={180}
-                        className="flex-1 min-w-[200px] rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3 py-2 text-xs text-[#30332F] focus:border-[#245B4A] focus:outline-none"
+                        className="flex-1 min-w-[200px] rounded-md border border-[#8E4963]/55 bg-[#28111B] px-3 py-2 text-xs text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#D4A5B5] focus:outline-none"
                       />
                       <button
                         type="button"
                         disabled={aiImageLoading || !aiImagePrompt.trim()}
                         onClick={() => void handleGenerateAiIllustration()}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#344D65] px-4 py-2 text-xs font-medium text-[#F7F3E9] hover:bg-[#283D51] disabled:opacity-50"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#8B3F59] px-4 py-2 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67] disabled:opacity-50"
                       >
                         <Sparkles className="h-3.5 w-3.5" />
                         <span>{aiImageLoading ? 'Рисую…' : 'Сгенерировать'}</span>
                       </button>
                     </div>
                     {aiImageError && (
-                      <p className="text-xs text-[#8C4E37]">{aiImageError}</p>
+                      <p className="text-xs text-[#F4B4C2]">{aiImageError}</p>
                     )}
                   </div>
 
-                  <div className="flex flex-col justify-between space-y-2 border-t border-[#B69A61]/30 pt-3 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
-                    <p className="text-xs font-semibold text-[#30332F]">
+                  <div className="flex flex-col justify-between space-y-2 border-t border-[#8E4963]/35 pt-3 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
+                    <p className="text-xs font-semibold text-[#F6EAEF]">
                       Загрузить собственное изображение
                     </p>
-                    <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-[#245B4A] bg-[#FBF8F1] px-4 py-2 text-xs font-medium text-[#245B4A] hover:bg-[#245B4A] hover:text-[#F7F3E9]">
+                    <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-[#8E4963]/60 bg-[#2B121D] px-4 py-2 text-xs font-medium text-[#F6EAEF] hover:border-[#D4A5B5] hover:bg-[#5E283D]">
                       <Upload className="h-3.5 w-3.5" />
                       <span>Выбрать файл с устройства</span>
                       <input
@@ -2217,7 +2224,7 @@ export function PersonalDiaryView({
                         }
                       />
                     </label>
-                    {uploadNotice && <p className="text-xs text-[#8C4E37]">{uploadNotice}</p>}
+                    {uploadNotice && <p className="text-xs text-[#F4B4C2]">{uploadNotice}</p>}
                   </div>
                 </div>
 
@@ -2228,8 +2235,8 @@ export function PersonalDiaryView({
                     onClick={() => setGalleryCategory('Все')}
                     className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                       galleryCategory === 'Все'
-                        ? 'bg-[#245B4A] text-[#F7F3E9]'
-                        : 'border border-[#B69A61]/40 bg-[#FBF8F1] text-[#30332F] hover:border-[#245B4A]'
+                        ? 'bg-[#8B3F59] text-[#F6EAEF]'
+                        : 'border border-[#8E4963]/45 bg-[#2B121D] text-[#EAD3DC] hover:border-[#D4A5B5]'
                     }`}
                   >
                     Все ({DIARY_ILLUSTRATION_LIBRARY.length})
@@ -2241,8 +2248,8 @@ export function PersonalDiaryView({
                       onClick={() => setGalleryCategory(cat)}
                       className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                         galleryCategory === cat
-                          ? 'bg-[#245B4A] text-[#F7F3E9]'
-                          : 'border border-[#B69A61]/40 bg-[#FBF8F1] text-[#30332F] hover:border-[#245B4A]'
+                          ? 'bg-[#8B3F59] text-[#F6EAEF]'
+                          : 'border border-[#8E4963]/45 bg-[#2B121D] text-[#EAD3DC] hover:border-[#D4A5B5]'
                       }`}
                     >
                       {cat}
@@ -2271,25 +2278,26 @@ export function PersonalDiaryView({
                       }}
                       className="album-card album-card-interactive group flex cursor-pointer flex-col overflow-hidden rounded-lg text-left"
                     >
-                      <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#B69A61]/30 bg-[#F1EBDD]">
+                      <div className="aspect-[4/3] w-full overflow-hidden border-b border-[#8E4963]/35 bg-[#1F0C15]">
                         <img
                           src={item.imageUrl}
                           alt={item.title}
                           referrerPolicy="no-referrer"
+                          style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.92)' }}
                           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
                       <div className="flex flex-1 flex-col justify-between p-4 space-y-2">
                         <div>
-                          <p className="font-mono text-[11px] text-[#477C78]">{item.category}</p>
-                          <h3 className="font-serif text-lg font-semibold text-[#30332F] group-hover:text-[#245B4A]">
+                          <p className="font-mono text-[11px] text-[#E2B5C4]">{item.category}</p>
+                          <h3 className="font-serif text-lg font-semibold text-[#F6EAEF] group-hover:text-[#E5C3CE]">
                             {item.title}
                           </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-[#777267]">
+                          <p className="mt-1 text-xs leading-relaxed text-[#CFAAB6]">
                             {item.description}
                           </p>
                         </div>
-                        <span className="text-xs font-medium text-[#245B4A]">
+                        <span className="text-xs font-medium text-[#E2B5C4]">
                           {galleryTarget === 'cover' ? 'Выбрать на обложку' : 'Вставить на страницу'}
                         </span>
                       </div>

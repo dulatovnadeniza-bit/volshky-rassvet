@@ -127,7 +127,7 @@ export function VocabularyTreasuryView({
   };
 
   return (
-    <div className="treasury-canvas min-h-screen text-[#252A26]">
+    <div className="treasury-canvas min-h-screen text-[#F6EAEF]">
       <div className="mx-auto max-w-[1360px] space-y-12 px-5 py-10 sm:px-6 lg:py-14">
         {/* 1. Literary Museum Hero Header with Inkwell/Books & Attached Artwork */}
         <motion.header
@@ -139,59 +139,59 @@ export function VocabularyTreasuryView({
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Copy & Museum Progress */}
             <div className="space-y-6 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5B6059]">
-                <span className="text-[#294E3B]">Лексический зал</span>
-                <span aria-hidden="true" className="text-[#C29F53]">
+              <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#CFAAB6]">
+                <span className="text-[#E5C3CE]">Лексический зал</span>
+                <span aria-hidden="true" className="text-[#D4A5B5]">
                   ·
                 </span>
                 <span>Русский язык XIX века</span>
-                <span aria-hidden="true" className="text-[#C29F53]">
+                <span aria-hidden="true" className="text-[#D4A5B5]">
                   ·
                 </span>
-                <span className="text-[#6E5010]">По миру А. Н. Островского</span>
+                <span className="text-[#E2B5C4]">По миру А. Н. Островского</span>
               </div>
 
               <div className="space-y-2.5">
-                <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-[#252A26] sm:text-5xl">
+                <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-[#F6EAEF] sm:text-5xl">
                   Словарная сокровищница
                 </h1>
-                <p className="font-serif text-xl italic text-[#1F4E63] sm:text-2xl">
+                <p className="font-serif text-xl italic text-[#E5C3CE] sm:text-2xl">
                   Открой забытые слова эпохи Островского
                 </p>
               </div>
 
-              <MuseumFlourishDivider accentColor="#C29F53" />
+              <MuseumFlourishDivider accentColor="#D4A5B5" />
 
-              <p className="max-w-2xl text-[15px] leading-relaxed text-[#252A26]">
+              <p className="max-w-2xl text-[15px] leading-relaxed text-[#F6EAEF]/90">
                 Изучайте устаревшую лексику, историзмы, бытовые и духовные понятия
                 XIX столетия: проверяйте точное происхождение слов, сравнивайте их с
                 современными синонимами и находите связь с героями драмы «Гроза».
               </p>
 
               {/* Progress summary line (unboxed, clean tabular numbers) */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#5B6059]">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#CFAAB6]">
                 <span className="font-mono tabular-nums">
-                  В словаре: <strong className="text-[#252A26]">{TREASURY_WORDS.length}</strong> слов
+                  В словаре: <strong className="text-[#F6EAEF]">{TREASURY_WORDS.length}</strong> слов
                 </span>
-                <span aria-hidden="true" className="text-[#C29F53]">
+                <span aria-hidden="true" className="text-[#D4A5B5]">
                   ·
                 </span>
                 <span className="font-mono tabular-nums">
-                  Изучено вами: <strong className="text-[#294E3B]">{studiedSet.size}</strong>
+                  Изучено вами: <strong className="text-[#E5C3CE]">{studiedSet.size}</strong>
                 </span>
-                <span aria-hidden="true" className="text-[#C29F53]">
+                <span aria-hidden="true" className="text-[#D4A5B5]">
                   ·
                 </span>
                 <span className="font-mono tabular-nums">
                   В коллекции:{' '}
-                  <strong className="text-[#6E5010]">{collectionSet.size}</strong>
+                  <strong className="text-[#E2B5C4]">{collectionSet.size}</strong>
                 </span>
                 {progress.treasuryQuizBest && (
                   <>
-                    <span aria-hidden="true" className="text-[#C29F53]">
+                    <span aria-hidden="true" className="text-[#D4A5B5]">
                       ·
                     </span>
-                    <span className="font-mono tabular-nums text-[#1F4E63]">
+                    <span className="font-mono tabular-nums text-[#E5C3CE]">
                       Викторина: {progress.treasuryQuizBest.score}/
                       {progress.treasuryQuizBest.total}
                     </span>
@@ -204,18 +204,18 @@ export function VocabularyTreasuryView({
                 <button
                   type="button"
                   onClick={handleRandomWordOfDay}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg bg-[#294E3B] px-5 py-2.5 text-sm font-medium text-[#FFF8E9] shadow-xs transition-colors hover:bg-[#1F3D2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294E3B] whitespace-nowrap"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg bg-[#8B3F59] px-5 py-2.5 text-sm font-medium text-[#F6EAEF] shadow-sm transition-colors hover:bg-[#9E4B67] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C3CE] whitespace-nowrap"
                 >
-                  <Sparkles className="h-4 w-4 shrink-0 text-[#F4D46B]" />
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#F6EAEF]" />
                   <span>Случайное слово дня</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleJumpToQuiz}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[#C29F53]/70 bg-[#FFFDF7] px-4 py-2.5 text-sm font-medium text-[#252A26] transition-colors hover:border-[#294E3B] hover:text-[#294E3B] whitespace-nowrap"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-[#D4A5B5]/45 bg-[#2C131E] px-4 py-2.5 text-sm font-medium text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3A1927] whitespace-nowrap"
                 >
-                  <HelpCircle className="h-4 w-4 shrink-0 text-[#6E5010]" />
+                  <HelpCircle className="h-4 w-4 shrink-0 text-[#E5C3CE]" />
                   <span>Мини-викторина</span>
                 </button>
 
@@ -225,11 +225,11 @@ export function VocabularyTreasuryView({
                   aria-pressed={onlyCollection}
                   className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
                     onlyCollection
-                      ? 'border-[#294E3B] bg-[#A9BDA0]/30 text-[#294E3B]'
-                      : 'border-[#C29F53]/50 bg-[#FFF8E9] text-[#5B6059] hover:border-[#C29F53] hover:text-[#252A26]'
+                      ? 'border-[#E5C3CE] bg-[#8B3F59]/45 text-[#F6EAEF]'
+                      : 'border-[#D4A5B5]/35 bg-[#230E18] text-[#CFAAB6] hover:border-[#D4A5B5] hover:text-[#F6EAEF]'
                   }`}
                 >
-                  <Bookmark className="h-4 w-4 shrink-0 text-[#C29F53]" />
+                  <Bookmark className="h-4 w-4 shrink-0 text-[#E5C3CE]" />
                   <span>Моя коллекция ({collectionSet.size})</span>
                 </button>
               </div>
@@ -242,6 +242,7 @@ export function VocabularyTreasuryView({
                   src={TREASURY_HERO_IMAGE_URL}
                   alt="Катерина с книгой, чернильницей и пером приглашает изучать русский язык XIX века"
                   className="aspect-[16/11] w-full rounded-lg object-cover object-top"
+                  style={{ filter: 'sepia(0.18) hue-rotate(308deg) saturate(0.9)' }}
                 />
               </div>
 
@@ -249,17 +250,17 @@ export function VocabularyTreasuryView({
               <button
                 type="button"
                 onClick={() => handleOpenWord(wordOfDay)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#C29F53]/45 bg-[#FFFDF7] px-4 py-3 text-left transition-colors hover:border-[#294E3B]"
+                className="flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border border-[#D4A5B5]/35 bg-[#26101A] px-4 py-3 text-left transition-colors hover:border-[#E5C3CE]"
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#6E5010]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#D4A5B5]">
                     Слово дня · {wordOfDay.lexiconType}
                   </p>
-                  <p className="truncate font-serif text-xl font-semibold text-[#252A26]">
+                  <p className="truncate font-serif text-xl font-semibold text-[#F6EAEF]">
                     {wordOfDay.stressedWord}
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#294E3B]">
+                <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#E5C3CE]">
                   <span>Открыть</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
@@ -272,31 +273,31 @@ export function VocabularyTreasuryView({
         <section aria-label="Поиск и фильтрация слов" className="space-y-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 max-w-xl">
-              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6E5010]" />
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#D4A5B5]" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Поиск слова по названию, значению или пьесе…"
                 aria-label="Поиск по словарной сокровищнице"
-                className="h-11 w-full rounded-xl border border-[#C29F53]/55 bg-[#FFFDF7] pr-10 pl-10 text-sm text-[#252A26] placeholder:text-[#8A8D84] focus:border-[#294E3B] focus:outline-none"
+                className="h-11 w-full rounded-xl border border-[#D4A5B5]/35 bg-[#26101A] pr-10 pl-10 text-sm text-[#F6EAEF] placeholder:text-[#CFAAB6]/65 focus:border-[#E5C3CE] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Очистить поиск"
-                  className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#5B6059] hover:text-[#252A26]"
+                  className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#CFAAB6] hover:text-[#F6EAEF]"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-[#5B6059]">
-              <Feather className="h-3.5 w-3.5 text-[#C29F53]" />
+            <div className="flex items-center gap-2 text-xs text-[#CFAAB6]">
+              <Feather className="h-3.5 w-3.5 text-[#D4A5B5]" />
               <span className="font-mono tabular-nums">
-                Показано слов: <strong className="text-[#252A26]">{filteredWords.length}</strong>
+                Показано слов: <strong className="text-[#F6EAEF]">{filteredWords.length}</strong>
               </span>
             </div>
           </div>
@@ -318,8 +319,8 @@ export function VocabularyTreasuryView({
                   onClick={() => setActiveCategory(category)}
                   className={`cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
                     isActive
-                      ? 'border-[#294E3B] bg-[#294E3B] text-[#FFF8E9]'
-                      : 'border-[#C29F53]/40 bg-[#FFFDF7] text-[#5B6059] hover:border-[#C29F53] hover:text-[#252A26]'
+                      ? 'border-[#E5C3CE] bg-[#8B3F59] text-[#F6EAEF]'
+                      : 'border-[#D4A5B5]/30 bg-[#26101A] text-[#CFAAB6] hover:border-[#D4A5B5]/60 hover:text-[#F6EAEF]'
                   }`}
                 >
                   {category}
@@ -332,14 +333,14 @@ export function VocabularyTreasuryView({
         {/* 3. Dictionary Word Cards Grid */}
         <section aria-label="Сетка карточек слов">
           {filteredWords.length === 0 ? (
-            <div className="rounded-2xl border border-[#C29F53]/40 bg-[#FFFDF7] p-10 text-center space-y-3">
-              <BookOpen className="mx-auto h-8 w-8 text-[#C29F53]" />
-              <h2 className="font-serif text-2xl font-semibold text-[#252A26]">
+            <div className="rounded-2xl border border-[#D4A5B5]/30 bg-[#28111B] p-10 text-center space-y-3">
+              <BookOpen className="mx-auto h-8 w-8 text-[#D4A5B5]" />
+              <h2 className="font-serif text-2xl font-semibold text-[#F6EAEF]">
                 {onlyCollection
                   ? 'Ваша коллекция пока пуста'
                   : 'Подходящих слов не найдено'}
               </h2>
-              <p className="mx-auto max-w-md text-sm text-[#5B6059]">
+              <p className="mx-auto max-w-md text-sm text-[#CFAAB6]">
                 {onlyCollection
                   ? 'Откройте любое слово из словаря и нажмите «Добавить в мою коллекцию», чтобы сохранить его здесь.'
                   : 'Попробуйте изменить поисковый запрос или выбрать другую категорию.'}
@@ -351,7 +352,7 @@ export function VocabularyTreasuryView({
                   setActiveCategory('Все');
                   setOnlyCollection(false);
                 }}
-                className="cursor-pointer rounded-lg border border-[#294E3B] bg-[#294E3B] px-4 py-2 text-xs font-medium text-[#FFF8E9] hover:bg-[#1F3D2E]"
+                className="cursor-pointer rounded-lg border border-[#D4A5B5]/45 bg-[#8B3F59] px-4 py-2 text-xs font-medium text-[#F6EAEF] hover:bg-[#9E4B67]"
               >
                 Показать все слова
               </button>
@@ -377,43 +378,43 @@ export function VocabularyTreasuryView({
                           handleOpenWord(item);
                         }
                       }}
-                      className="cursor-pointer space-y-3 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#294E3B]"
+                      className="cursor-pointer space-y-3 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5C3CE]"
                     >
                       {/* Unboxed metadata row */}
-                      <div className="flex items-center justify-between gap-2 text-xs text-[#5B6059]">
-                        <span className="capitalize text-[#6E5010]">
+                      <div className="flex items-center justify-between gap-2 text-xs text-[#CFAAB6]">
+                        <span className="capitalize text-[#E5C3CE]">
                           {item.lexiconType}
                         </span>
                         {item.attestedInPlayText ? (
-                          <span className="text-[#1F4E63]">Из текста «Грозы»</span>
+                          <span className="text-[#D4A5B5]">Из текста «Грозы»</span>
                         ) : (
                           <span>Эпоха XIX века</span>
                         )}
                       </div>
 
                       <div>
-                        <h2 className="font-serif text-3xl font-semibold leading-tight text-[#252A26]">
+                        <h2 className="font-serif text-3xl font-semibold leading-tight text-[#F6EAEF]">
                           {item.stressedWord}
                         </h2>
-                        <p className="mt-0.5 text-xs text-[#294E3B]">
+                        <p className="mt-0.5 text-xs text-[#D4A5B5]">
                           {item.partOfSpeech}
                         </p>
                       </div>
 
-                      <p className="line-clamp-3 text-[14.5px] leading-relaxed text-[#252A26]">
+                      <p className="line-clamp-3 text-[14.5px] leading-relaxed text-[#F6EAEF]/90">
                         {item.definition}
                       </p>
 
-                      <p className="text-xs italic text-[#5B6059]">
+                      <p className="text-xs italic text-[#CFAAB6]">
                         Синонимы: {item.modernSynonyms.slice(0, 3).join(', ')}
                       </p>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#C29F53]/25 pt-3.5">
+                    <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#D4A5B5]/20 pt-3.5">
                       <button
                         type="button"
                         onClick={() => handleOpenWord(item)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#294E3B] transition-colors hover:text-[#1F4E63]"
+                        className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#E5C3CE] transition-colors hover:text-[#F6EAEF]"
                       >
                         <span>
                           {isStudied ? 'Перечитать карточку' : 'Открыть статью'}
@@ -432,8 +433,8 @@ export function VocabularyTreasuryView({
                         aria-pressed={isSaved}
                         className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${
                           isSaved
-                            ? 'border-[#294E3B]/50 bg-[#A9BDA0]/25 text-[#294E3B]'
-                            : 'border-[#C29F53]/40 bg-[#FFF8E9] text-[#5B6059] hover:border-[#C29F53] hover:text-[#252A26]'
+                            ? 'border-[#E5C3CE]/55 bg-[#8B3F59]/45 text-[#F6EAEF]'
+                            : 'border-[#D4A5B5]/30 bg-[#230E18] text-[#CFAAB6] hover:border-[#D4A5B5] hover:text-[#F6EAEF]'
                         }`}
                       >
                         {isSaved ? (

@@ -498,6 +498,8 @@ export function KaterinaAliveView({
     activePcmSourcesRef.current = [];
 
     if (audioRef.current) {
+      audioRef.current.onended = null;
+      audioRef.current.onerror = null;
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
@@ -770,8 +772,11 @@ export function KaterinaAliveView({
                   !audioRef.current!.ended,
               );
             })
-            .catch(() => {
-              setAutoplayBlockedHint(true);
+            .catch((err) => {
+              const isAbort = err instanceof DOMException && err.name === 'AbortError';
+              if (playbackGenRef.current === genId && !isAbort) {
+                setAutoplayBlockedHint(true);
+              }
               cleanup(false);
             });
         } catch {

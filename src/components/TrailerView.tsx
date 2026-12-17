@@ -271,14 +271,14 @@ export function TrailerView({
     duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
 
   return (
-    <div className="relative min-h-[calc(100vh-68px)] overflow-hidden bg-[#FFF8E9] text-[#252A26]">
-      {/* Subtle 19th-century Volga dawn & gold atmospheric wash */}
+    <div className="relative min-h-[calc(100vh-68px)] overflow-hidden bg-[#1A0B12] text-[#F6EAEF]">
+      {/* Dark-rose storm atmospheric wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           backgroundImage:
-            'radial-gradient(ellipse 68% 42% at 15% 6%, rgba(169, 189, 160, 0.28), transparent 62%), radial-gradient(ellipse 58% 38% at 88% 12%, rgba(244, 212, 107, 0.22), transparent 60%), radial-gradient(ellipse 60% 45% at 50% 85%, rgba(169, 216, 232, 0.22), transparent 65%)',
+            'radial-gradient(ellipse 68% 42% at 15% 6%, rgba(139, 63, 89, 0.25), transparent 62%), radial-gradient(ellipse 58% 38% at 88% 12%, rgba(212, 165, 181, 0.14), transparent 60%), radial-gradient(ellipse 60% 45% at 50% 85%, rgba(110, 59, 85, 0.2), transparent 65%)',
         }}
       />
 
@@ -288,30 +288,30 @@ export function TrailerView({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-4 border-b border-[#C29F53]/35 pb-8"
+          className="space-y-4 border-b border-[#D4A5B5]/25 pb-8"
         >
-          <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5B6059]">
-            <span className="text-[#294E3B]">Финальный эпизод</span>
-            <span aria-hidden="true" className="text-[#C29F53]">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#CFAAB6]">
+            <span className="text-[#E5C3CE]">Финальный эпизод</span>
+            <span aria-hidden="true" className="text-[#D4A5B5]">
               ·
             </span>
             <span>А. Н. Островский «Гроза»</span>
-            <span aria-hidden="true" className="text-[#C29F53]">
+            <span aria-hidden="true" className="text-[#D4A5B5]">
               ·
             </span>
-            <span className="text-[#6E5010]">Калинов · Берег Волги</span>
+            <span className="text-[#E2B5C4]">Калинов · Берег Волги</span>
           </div>
 
           <div className="space-y-2">
-            <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#252A26] sm:text-5xl">
+            <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#F6EAEF] sm:text-5xl">
               Трейлер постановки «Гроза»
             </h1>
-            <p className="font-serif text-xl italic text-[#1F4E63] sm:text-2xl">
+            <p className="font-serif text-xl italic text-[#E5C3CE] sm:text-2xl">
               Финал драмы: берег Волги, надвигающаяся буря и голос человеческой души
             </p>
           </div>
 
-          <MuseumFlourishDivider accentColor="#C29F53" />
+          <MuseumFlourishDivider accentColor="#D4A5B5" />
         </motion.header>
 
         {/* 2. Main Finale Video Player */}
@@ -323,13 +323,13 @@ export function TrailerView({
           transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-4"
         >
-          <div className="rounded-2xl border border-[#C29F53]/45 bg-[#FFFDF7] p-2.5 shadow-[0_22px_52px_-26px_rgba(37,42,38,0.28)] sm:p-4">
+          <div className="rounded-2xl border border-[#D4A5B5]/35 bg-[#28111B] p-2.5 shadow-[0_22px_52px_-26px_rgba(8,2,5,0.8)] sm:p-4">
             <div
               ref={playerFrameRef}
               className={
                 isFullscreen
-                  ? 'fixed inset-0 z-[9999] flex h-[100vh] w-[100vw] items-center justify-center bg-[#0B1218]'
-                  : 'relative aspect-video w-full overflow-hidden rounded-xl bg-[#10181D]'
+                  ? 'fixed inset-0 z-[9999] flex h-[100vh] w-[100vw] items-center justify-center bg-[#12060B]'
+                  : 'relative aspect-video w-full overflow-hidden rounded-xl bg-[#14070D]'
               }
             >
               {!videoError ? (
@@ -364,22 +364,22 @@ export function TrailerView({
                       type="button"
                       onClick={togglePlayPause}
                       aria-label="Воспроизвести финальный трейлер"
-                      className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-[#10181D]/28 transition-colors hover:bg-[#10181D]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29F53]"
+                      className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-[#14070D]/32 transition-colors hover:bg-[#14070D]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C3CE]"
                     >
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#F4D46B]/80 bg-[#294E3B]/92 text-[#FFF8E9] shadow-[0_14px_34px_rgba(0,0,0,0.42)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 sm:h-20 sm:w-20">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#E5C3CE]/80 bg-[#8B3F59]/90 text-[#F6EAEF] shadow-[0_14px_34px_rgba(0,0,0,0.45)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 sm:h-20 sm:w-20">
                         <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" />
                       </span>
                     </button>
                   )}
 
                   {/* Custom Museum Player Control Bar */}
-                  <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#0B1218]/92 via-[#0B1218]/68 to-transparent px-3 pt-10 pb-3 sm:px-5 sm:pb-4">
+                  <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#12060B]/95 via-[#1A0B12]/72 to-transparent px-3 pt-10 pb-3 sm:px-5 sm:pb-4">
                     <div className="space-y-2.5">
                       {/* Scrubber */}
                       <div className="relative flex items-center">
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
                           <div
-                            className="h-full rounded-full bg-[#C29F53] transition-[width] duration-100"
+                            className="h-full rounded-full bg-[#D4A5B5] transition-[width] duration-100"
                             style={{ width: `${progressPercent}%` }}
                           />
                         </div>
@@ -396,13 +396,13 @@ export function TrailerView({
                       </div>
 
                       {/* Buttons Row */}
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#FFF8E9]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#F6EAEF]">
                         <div className="flex items-center gap-2 sm:gap-3">
                           <button
                             type="button"
                             onClick={togglePlayPause}
                             aria-label={isPlaying ? 'Поставить на паузу' : 'Воспроизвести'}
-                            className="inline-flex h-10 min-w-[40px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#C29F53]/60 bg-[#294E3B]/90 px-3.5 text-xs font-medium text-[#FFF8E9] transition-colors hover:bg-[#335F48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4D46B] whitespace-nowrap"
+                            className="inline-flex h-10 min-w-[40px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#D4A5B5]/55 bg-[#8B3F59]/90 px-3.5 text-xs font-medium text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C3CE] whitespace-nowrap"
                           >
                             {isPlaying ? (
                               <>
@@ -421,7 +421,7 @@ export function TrailerView({
                             type="button"
                             onClick={toggleMute}
                             aria-label={isMuted ? 'Включить звук' : 'Выключить звук'}
-                            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 text-[#FFF8E9] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4D46B]"
+                            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[#D4A5B5]/30 bg-white/10 text-[#F6EAEF] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C3CE]"
                           >
                             {isMuted ? (
                               <VolumeX className="h-4 w-4" />
@@ -430,7 +430,7 @@ export function TrailerView({
                             )}
                           </button>
 
-                          <span className="font-mono text-xs text-[#E5DEC9] tabular-nums">
+                          <span className="font-mono text-xs text-[#E5C3CE] tabular-nums">
                             {formatClock(currentTime)} / {formatClock(duration || 25)}
                           </span>
                         </div>
@@ -443,16 +443,16 @@ export function TrailerView({
                               ? 'Выйти из полноэкранного режима'
                               : 'Открыть в полноэкранном режиме'
                           }
-                          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#C29F53]/55 bg-[#121D24]/85 px-3.5 text-xs font-medium text-[#FFF8E9] transition-colors hover:border-[#F4D46B] hover:bg-[#1A2A34] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4D46B] whitespace-nowrap"
+                          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#D4A5B5]/45 bg-[#2C131E]/85 px-3.5 text-xs font-medium text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3A1927] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C3CE] whitespace-nowrap"
                         >
                           {isFullscreen ? (
                             <>
-                              <Minimize2 className="h-4 w-4 text-[#F4D46B]" />
+                              <Minimize2 className="h-4 w-4 text-[#E5C3CE]" />
                               <span>Свернуть</span>
                             </>
                           ) : (
                             <>
-                              <Maximize2 className="h-4 w-4 text-[#F4D46B]" />
+                              <Maximize2 className="h-4 w-4 text-[#E5C3CE]" />
                               <span>На весь экран</span>
                             </>
                           )}
@@ -462,11 +462,11 @@ export function TrailerView({
                   </div>
                 </>
               ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#152028] p-6 text-center text-[#FFF8E9]">
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#1E0C14] p-6 text-center text-[#F6EAEF]">
                   <p className="font-serif text-2xl font-semibold">
                     Видеофайл временно недоступен
                   </p>
-                  <p className="max-w-lg text-sm leading-relaxed text-[#CBD3DC]">
+                  <p className="max-w-lg text-sm leading-relaxed text-[#CFAAB6]">
                     {videoError}
                   </p>
                 </div>
@@ -474,9 +474,9 @@ export function TrailerView({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#5B6059]">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#CFAAB6]">
             <span>Постановка по драме А. Н. Островского · Финал на берегу Волги</span>
-            <span className="text-[#6E5010]">
+            <span className="text-[#E5C3CE]">
               Нажмите на экран или кнопку «Смотреть», чтобы начать просмотр
             </span>
           </div>
@@ -489,31 +489,31 @@ export function TrailerView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="grid grid-cols-1 items-center gap-8 border-t border-[#C29F53]/30 pt-12 lg:grid-cols-12 lg:gap-10"
+          className="grid grid-cols-1 items-center gap-8 border-t border-[#D4A5B5]/25 pt-12 lg:grid-cols-12 lg:gap-10"
         >
           <div className="space-y-5 lg:col-span-7">
             <div className="space-y-2">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#294E3B]">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#E5C3CE]">
                 Описание финальной сцены
               </p>
               <h2
                 id="finale-scene-heading"
-                className="font-serif text-3xl font-semibold leading-tight text-[#252A26] sm:text-4xl"
+                className="font-serif text-3xl font-semibold leading-tight text-[#F6EAEF] sm:text-4xl"
               >
                 Последняя сцена: когда гроза становится символом судьбы
               </h2>
             </div>
 
-            <MuseumFlourishDivider accentColor="#294E3B" />
+            <MuseumFlourishDivider accentColor="#D4A5B5" />
 
-            <div className="space-y-4 text-[16px] leading-[1.72] text-[#252A26]">
+            <div className="space-y-4 text-[16px] leading-[1.72] text-[#F6EAEF]">
               <p className="editorial-dropcap">
                 В финальном эпизоде на берегу Волги встречаются Катерина, Борис, Тихон и
                 Кабаниха. Над Калиновом сгущаются тучи, усиливается ветер. Катерина
                 произносит слова о свободе, Борис зовёт её, Тихон просит прощения, а
                 Кабаниха молчит и опускает глаза.
               </p>
-              <p className="text-[#454A44]">
+              <p className="text-[#CFAAB6]">
                 Камера постепенно отдаляется, оставляя героев на фоне Волги и
                 надвигающейся грозы.
               </p>
@@ -526,9 +526,10 @@ export function TrailerView({
                 src={VOLGA_CLOUDS_IMAGE_URL}
                 alt="Широкая Волга под облачным небом близ старинного города Калинова"
                 className="aspect-[4/3] w-full rounded-lg object-cover"
+                style={{ filter: 'sepia(0.2) hue-rotate(305deg) saturate(0.9)' }}
               />
             </div>
-            <figcaption className="mt-3 text-center text-xs italic text-[#5B6059]">
+            <figcaption className="mt-3 text-center text-xs italic text-[#CFAAB6]">
               Волжский простор и сгущающиеся облака над старинным Калиновом
             </figcaption>
           </figure>
@@ -541,30 +542,31 @@ export function TrailerView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-8 border-t border-[#C29F53]/30 pt-12"
+          className="space-y-8 border-t border-[#D4A5B5]/25 pt-12"
         >
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl space-y-2.5">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#6E5010]">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#E2B5C4]">
                 Литературный анализ
               </p>
               <h2
                 id="ostrovsky-meaning-heading"
-                className="font-serif text-3xl font-semibold leading-tight text-[#252A26] sm:text-4xl"
+                className="font-serif text-3xl font-semibold leading-tight text-[#F6EAEF] sm:text-4xl"
               >
                 Что хотел передать Островский?
               </h2>
-              <p className="text-[15px] leading-relaxed text-[#5B6059]">
+              <p className="text-[15px] leading-relaxed text-[#CFAAB6]">
                 В финальной мизансцене каждое слово, жест и природный образ несут глубокий
                 художественный смысл русской классики XIX века.
               </p>
             </div>
 
-            <div className="hidden overflow-hidden rounded-xl border border-[#C29F53]/40 bg-[#FFFDF7] p-1.5 shadow-xs sm:block lg:w-72 shrink-0">
+            <div className="hidden overflow-hidden rounded-xl border border-[#D4A5B5]/35 bg-[#28111B] p-1.5 shadow-sm sm:block lg:w-72 shrink-0">
               <img
                 src={KALINOV_PANORAMA_IMAGE_URL}
                 alt="Панорама старинного волжского города Калинова"
                 className="h-24 w-full rounded-lg object-cover"
+                style={{ filter: 'sepia(0.2) hue-rotate(305deg) saturate(0.9)' }}
               />
             </div>
           </div>
@@ -573,10 +575,10 @@ export function TrailerView({
             {OSTROVSKY_SYMBOLS.map((item, idx) => {
               const accentClass =
                 item.accentTone === 'emerald'
-                  ? 'text-[#294E3B]'
+                  ? 'text-[#E5C3CE]'
                   : item.accentTone === 'seafoam'
-                    ? 'text-[#1F4E63]'
-                    : 'text-[#6E5010]';
+                    ? 'text-[#E2B5C4]'
+                    : 'text-[#F0B8C7]';
 
               return (
                 <article
@@ -585,15 +587,15 @@ export function TrailerView({
                     idx === 4 ? 'md:col-span-2 lg:col-span-1' : ''
                   }`}
                 >
-                  <div className="mb-3 flex items-baseline gap-2.5 border-b border-[#C29F53]/25 pb-2.5">
-                    <span className="font-mono text-xs font-medium text-[#C29F53] tabular-nums">
+                  <div className="mb-3 flex items-baseline gap-2.5 border-b border-[#D4A5B5]/20 pb-2.5">
+                    <span className="font-mono text-xs font-medium text-[#D4A5B5] tabular-nums">
                       {item.order}
                     </span>
                     <h3 className={`font-serif text-2xl font-semibold ${accentClass}`}>
                       {item.subject}
                     </h3>
                   </div>
-                  <p className="text-[15px] leading-relaxed text-[#252A26]">
+                  <p className="text-[15px] leading-relaxed text-[#F6EAEF]/90">
                     {item.meaning}
                   </p>
                 </article>
@@ -609,7 +611,7 @@ export function TrailerView({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-2xl border border-[#C29F53]/45 bg-[#FFFDF7] p-7 shadow-[0_18px_46px_-26px_rgba(37,42,38,0.22)] sm:p-10"
+          className="relative overflow-hidden rounded-2xl border border-[#D4A5B5]/35 bg-[#28111B] p-7 shadow-lg sm:p-10"
         >
           {/* Atmospheric watercolor background layer */}
           <div
@@ -620,25 +622,26 @@ export function TrailerView({
               src={WATERCOLOR_VOLGA_IMAGE_URL}
               alt=""
               className="h-full w-full object-cover"
+              style={{ filter: 'sepia(0.25) hue-rotate(305deg) saturate(0.85)' }}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF7] via-[#FFFDF7]/65 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#28111B] via-[#28111B]/70 to-transparent" />
           </div>
 
           <div className="relative max-w-3xl space-y-6">
             <div className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#294E3B]">
-                <Feather className="h-3.5 w-3.5 text-[#C29F53]" />
+              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#E5C3CE]">
+                <Feather className="h-3.5 w-3.5 text-[#D4A5B5]" />
                 <span>Эпилог просмотра</span>
               </div>
               <h2
                 id="feel-finale-heading"
-                className="font-serif text-3xl font-semibold leading-tight text-[#252A26] sm:text-4xl"
+                className="font-serif text-3xl font-semibold leading-tight text-[#F6EAEF] sm:text-4xl"
               >
                 Почувствуй финал
               </h2>
             </div>
 
-            <blockquote className="font-serif text-xl italic leading-[1.6] text-[#1F4E63] sm:text-2xl">
+            <blockquote className="font-serif text-xl italic leading-[1.6] text-[#E5C3CE] sm:text-2xl">
               «Финал „Грозы“ — это не просто завершение истории Катерины. Это напоминание о
               том, как важно слышать друг друга, уважать чувства человека и не превращать
               любовь в контроль. Иногда самое страшное — не сама гроза, а равнодушие
@@ -650,9 +653,9 @@ export function TrailerView({
               <button
                 type="button"
                 onClick={handleReplayFinale}
-                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg bg-[#294E3B] px-5 py-3 text-sm font-medium text-[#FFF8E9] shadow-xs transition-colors hover:bg-[#1F3D2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294E3B] whitespace-nowrap"
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg bg-[#8B3F59] px-5 py-3 text-sm font-medium text-[#F6EAEF] shadow-sm transition-colors hover:bg-[#9E4B67] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C3CE] whitespace-nowrap"
               >
-                <RotateCcw className="h-4 w-4 shrink-0 text-[#F4D46B]" />
+                <RotateCcw className="h-4 w-4 shrink-0 text-[#F6EAEF]" />
                 <span>Пересмотреть финал</span>
               </button>
 
@@ -660,13 +663,13 @@ export function TrailerView({
                 type="button"
                 onClick={handleToggleDiscussion}
                 aria-expanded={discussionOpen}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border px-5 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29F53] whitespace-nowrap ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border px-5 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C3CE] whitespace-nowrap ${
                   discussionOpen
-                    ? 'border-[#294E3B] bg-[#A9BDA0]/25 text-[#294E3B]'
-                    : 'border-[#C29F53]/70 bg-[#FFF8E9] text-[#252A26] hover:border-[#294E3B] hover:bg-[#F9F0DB]'
+                    ? 'border-[#E5C3CE] bg-[#8B3F59]/35 text-[#F6EAEF]'
+                    : 'border-[#D4A5B5]/45 bg-[#230E18] text-[#F6EAEF] hover:border-[#E5C3CE] hover:bg-[#3A1927]'
                 }`}
               >
-                <MessageCircle className="h-4 w-4 shrink-0 text-[#6E5010]" />
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#D4A5B5]" />
                 <span>Обсудить сцену</span>
               </button>
             </div>
@@ -683,12 +686,12 @@ export function TrailerView({
                 transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 className="relative overflow-hidden"
               >
-                <div className="mt-8 border-t border-[#C29F53]/35 pt-7">
+                <div className="mt-8 border-t border-[#D4A5B5]/25 pt-7">
                   <div className="mb-5 space-y-1">
-                    <h3 className="font-serif text-2xl font-semibold text-[#252A26]">
+                    <h3 className="font-serif text-2xl font-semibold text-[#F6EAEF]">
                       Вопросы для размышления
                     </h3>
-                    <p className="text-sm text-[#5B6059]">
+                    <p className="text-sm text-[#CFAAB6]">
                       Выберите вопрос, чтобы осмыслить мотивы героев и записать собственную
                       мысль.
                     </p>
@@ -706,14 +709,14 @@ export function TrailerView({
                               aria-pressed={isSelected}
                               className={`flex w-full cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-colors ${
                                 isSelected
-                                  ? 'border-[#294E3B]/55 bg-[#F9F0DB]/85'
-                                  : 'border-[#C29F53]/30 bg-[#FFF8E9]/65 hover:border-[#C29F53]/65 hover:bg-[#F9F0DB]/50'
+                                  ? 'border-[#E5C3CE]/65 bg-[#3A1927]'
+                                  : 'border-[#D4A5B5]/25 bg-[#230E18]/75 hover:border-[#D4A5B5]/55 hover:bg-[#321522]'
                               }`}
                             >
-                              <span className="font-mono text-sm font-semibold text-[#6E5010] tabular-nums">
+                              <span className="font-mono text-sm font-semibold text-[#E5C3CE] tabular-nums">
                                 {item.id}.
                               </span>
-                              <span className="font-serif text-lg font-semibold leading-snug text-[#252A26]">
+                              <span className="font-serif text-lg font-semibold leading-snug text-[#F6EAEF]">
                                 {item.question}
                               </span>
                             </button>
@@ -722,15 +725,15 @@ export function TrailerView({
                       })}
                     </ol>
 
-                    <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#C29F53]/35 bg-[#FFF8E9] p-5 lg:col-span-5">
+                    <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#D4A5B5]/30 bg-[#1F0C15] p-5 lg:col-span-5">
                       <div className="space-y-2.5">
-                        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#294E3B]">
+                        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#E5C3CE]">
                           Вопрос {activeQuestion.id} · Размышление
                         </p>
-                        <p className="font-serif text-xl font-semibold leading-snug text-[#252A26]">
+                        <p className="font-serif text-xl font-semibold leading-snug text-[#F6EAEF]">
                           {activeQuestion.question}
                         </p>
-                        <p className="text-sm leading-relaxed text-[#5B6059]">
+                        <p className="text-sm leading-relaxed text-[#CFAAB6]">
                           {activeQuestion.guidingNote}
                         </p>
                       </div>
@@ -738,7 +741,7 @@ export function TrailerView({
                       <div className="space-y-1.5">
                         <label
                           htmlFor={`reflection-note-${activeQuestion.id}`}
-                          className="block text-xs font-medium text-[#6E5010]"
+                          className="block text-xs font-medium text-[#E2B5C4]"
                         >
                           Ваша заметка по сцене
                         </label>
@@ -753,7 +756,7 @@ export function TrailerView({
                             }))
                           }
                           placeholder="Сформулируйте ответ своими словами…"
-                          className="w-full resize-none rounded-lg border border-[#C29F53]/45 bg-[#FFFDF7] px-3.5 py-2.5 text-sm leading-relaxed text-[#252A26] placeholder:text-[#8A8D84] focus:border-[#294E3B] focus:outline-none"
+                          className="w-full resize-none rounded-lg border border-[#D4A5B5]/35 bg-[#2B121D] px-3.5 py-2.5 text-sm leading-relaxed text-[#F6EAEF] placeholder:text-[#CFAAB6]/60 focus:border-[#E5C3CE] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -765,25 +768,25 @@ export function TrailerView({
         </motion.section>
 
         {/* Quiet Museum Continuation Strip */}
-        <footer className="flex flex-col items-start justify-between gap-4 border-t border-[#C29F53]/30 pt-7 text-sm sm:flex-row sm:items-center">
-          <div className="flex items-center gap-2.5 text-[#5B6059]">
-            <BookOpen className="h-4 w-4 text-[#294E3B]" />
+        <footer className="flex flex-col items-start justify-between gap-4 border-t border-[#D4A5B5]/25 pt-7 text-sm sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2.5 text-[#CFAAB6]">
+            <BookOpen className="h-4 w-4 text-[#E5C3CE]" />
             <span>Продолжить знакомство с драмой А. Н. Островского «Гроза»</span>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={onCreateMiniBookFromStorm}
-              className="cursor-pointer rounded-lg border border-[#C29F53]/55 bg-[#FFFDF7] px-4 py-2 text-xs font-semibold text-[#252A26] transition-colors hover:border-[#294E3B] hover:text-[#294E3B] whitespace-nowrap"
+              className="cursor-pointer rounded-lg border border-[#D4A5B5]/45 bg-[#2C131E] px-4 py-2 text-xs font-semibold text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#3A1927] whitespace-nowrap"
             >
               Создать свою мини-книгу →
             </button>
             <button
               type="button"
               onClick={() => onNavigate('katerina')}
-              className="cursor-pointer rounded-lg border border-[#294E3B]/35 bg-[#A9BDA0]/20 px-4 py-2 text-xs font-semibold text-[#294E3B] transition-colors hover:bg-[#A9BDA0]/35 whitespace-nowrap"
+              className="cursor-pointer rounded-lg border border-[#D4A5B5]/40 bg-[#8B3F59]/35 px-4 py-2 text-xs font-semibold text-[#F6EAEF] transition-colors hover:bg-[#8B3F59]/60 whitespace-nowrap"
             >
-              Эфир с Катериной
+              Эфир Катерины прямой эфир
             </button>
           </div>
         </footer>

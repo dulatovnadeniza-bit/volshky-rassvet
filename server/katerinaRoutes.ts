@@ -5,7 +5,7 @@ import express, { type NextFunction, type Request, type Response, type Router } 
 import multer from 'multer';
 import JSZip from 'jszip';
 import WebSocket from 'ws';
-import { GoogleGenAI, Type, type Content } from '@google/genai';
+import { type GoogleGenAI } from '@google/genai';
 import {
   buildKaterinaFallbackReply,
   inferEmotionAndAtmosphere,
@@ -19,6 +19,7 @@ export interface KaterinaRoutesDeps {
   getGeminiClient: () => GoogleGenAI;
   getTtsGeminiClient: () => GoogleGenAI;
   getModelName: () => string;
+  getFastModelName?: () => string;
 }
 
 const DEFAULT_PRIMARY_VIDEO_URL =
@@ -592,22 +593,29 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
   >();
   const ttsCache = new Map<string, { audioBase64: string; mimeType: string }>();
   let chatCooldownUntil = 0;
+  let transcribeCooldownUntil = 0;
+  const resolveFastModel = () =>
+    deps.getFastModelName ? deps.getFastModelName() : 'gemini-3.5-flash-lite';
 
   function parseQuotaCooldownMs(error: unknown): number {
     const raw = error instanceof Error ? error.message : String(error ?? '');
     const isQuotaOrKey =
-      /RESOURCE_EXHAUSTED|429|quota|PERMISSION_DENIED|API_KEY_INVALID|GEMINI_API_KEY|403|401/i.test(
+      /RESOURCE_EXHAUSTED|429|quota|too_many_requests|PERMISSION_DENIED|API_KEY_INVALID|GEMINI_API_KEY|403|401/i.test(
         raw,
       );
-    if (!isQuotaOrKey) return 2 * 60 * 1000;
+    // Transient timeouts or network glitches must NOT lock out future requests for minutes
+    if (!isQuotaOrKey) return 0;
     const match = raw.match(/retryDelay["']?\s*:\s*["']?(\d+)s/i);
     if (match && match[1]) {
       const secs = Number(match[1]);
       if (Number.isFinite(secs) && secs > 0) {
-        return Math.min(secs * 1000, 60 * 60 * 1000);
+        return Math.min(secs * 1000, 15 * 60 * 1000);
       }
     }
-    return 15 * 60 * 1000;
+    if (/free_tier.*per_day|per day limit/i.test(raw)) {
+      return 10 * 60 * 1000;
+    }
+    return 30 * 1000;
   }
 
   router.post('/chat', async (req: Request, res: Response) => {
@@ -666,41 +674,54 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
     })}, ${now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}.`;
 
     try {
-      const contents: Content[] = recentMessages.map((m) => ({
-        role: m.role === 'assistant' ? 'model' : 'user',
-        parts: [{ text: m.content.trim().slice(0, 2000) }],
-      }));
+      const historyLines = recentMessages
+        .slice(0, -1)
+        .map(
+          (m) =>
+            `${m.role === 'assistant' ? 'Катерина' : 'Собеседник'}: ${m.content.trim().slice(0, 600)}`,
+        )
+        .join('\n');
 
+      const promptInput = historyLines
+        ? `Контекст диалога:\n${historyLines}\n\nВопрос собеседника: ${lastUserMessage.slice(0, 1200)}`
+        : lastUserMessage.slice(0, 1200);
+
+      const fastModel = resolveFastModel();
       const ai = deps.getGeminiClient();
-      const response = await ai.models.generateContent({
-        model: deps.getModelName(),
-        contents,
-        config: {
-          systemInstruction: `${KATERINA_SYSTEM_INSTRUCTION}\n\n${dateContext}`,
-          responseMimeType: 'application/json',
-          responseSchema: {
-            type: Type.OBJECT,
+      const interaction = await ai.interactions.create({
+        model: fastModel,
+        input: promptInput,
+        system_instruction: `${KATERINA_SYSTEM_INSTRUCTION}\n\n${dateContext}`,
+        generation_config: {
+          thinking_level: fastModel.includes('flash-lite') ? 'minimal' : 'low',
+        },
+        store: false,
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
             properties: {
               reply: {
-                type: Type.STRING,
+                type: 'string',
                 description:
                   'Прямой, точный и искренний ответ Катерины от первого лица строго на русском языке (1–3 коротких предложения).',
               },
               emotion: {
-                type: Type.STRING,
+                type: 'string',
                 description:
                   'Эмоция ответа: строго одно из значений calm, sorrow, hope, fear, tenderness.',
               },
               atmosphere: {
-                type: Type.STRING,
+                type: 'string',
                 description: 'Атмосфера кадра: строго "calm" или "storm".',
               },
               hasMore: {
-                type: Type.BOOLEAN,
+                type: 'boolean',
                 description: 'True, если тему можно раскрыть глубже в следующем вопросе.',
               },
               suggestedFollowUp: {
-                type: Type.STRING,
+                type: 'string',
                 description:
                   'Короткое предложение продолжить диалог (4–6 слов), если hasMore равно true.',
               },
@@ -710,7 +731,10 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
         },
       });
 
-      const rawJson = response.text?.trim();
+      const rawJson = (interaction.output_text ?? '')
+        .trim()
+        .replace(/^```json\s*/i, '')
+        .replace(/```\s*$/, '');
       if (!rawJson) {
         throw new Error('Empty Gemini reply');
       }
@@ -755,7 +779,12 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
 
       res.json(payload);
     } catch (error) {
-      chatCooldownUntil = Date.now() + parseQuotaCooldownMs(error);
+      const formatted = formatGeminiError(error, 'Katerina chat error');
+      console.error('[katerina/chat]', formatted.status, formatted.message);
+      const cooldownMs = parseQuotaCooldownMs(error);
+      if (cooldownMs > 0) {
+        chatCooldownUntil = Date.now() + cooldownMs;
+      }
       const fallback = buildKaterinaFallbackReply(lastUserMessage);
       res.json({
         ...fallback,
@@ -868,24 +897,32 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
       : `${lastUserMessage.slice(0, 1200)}`;
 
     try {
+      const fastModel = resolveFastModel();
       const ai = deps.getGeminiClient();
-      const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('CHAT_STREAM_TIMEOUT')), 4500),
-      );
+      let timeoutId: ReturnType<typeof setTimeout> | null = null;
+      const timeoutPromise = new Promise<never>((_, reject) => {
+        timeoutId = setTimeout(() => reject(new Error('CHAT_STREAM_TIMEOUT')), 15000);
+      });
+
       const stream = await Promise.race([
         ai.interactions.create({
-          model: deps.getModelName(),
+          model: fastModel,
           input: promptInput,
           system_instruction: `${KATERINA_SYSTEM_INSTRUCTION}\n\n${dateContext}\nОтвечай обычным живым текстом без markdown, списков и кавычек вокруг всего ответа.`,
           generation_config: {
-            thinking_level: 'low',
+            thinking_level: fastModel.includes('flash-lite') ? 'minimal' : 'low',
           },
           ...(needsLiveSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
           stream: true,
           store: false,
         }),
         timeoutPromise,
-      ]);
+      ]).finally(() => {
+        if (timeoutId) {
+          clearTimeout(timeoutId);
+          timeoutId = null;
+        }
+      });
 
       let fullReply = '';
       for await (const event of stream) {
@@ -931,7 +968,12 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
       });
       res.end();
     } catch (error) {
-      chatCooldownUntil = Date.now() + parseQuotaCooldownMs(error);
+      const formatted = formatGeminiError(error, 'Katerina chat-stream error');
+      console.error('[katerina/chat-stream]', formatted.status, formatted.message);
+      const cooldownMs = parseQuotaCooldownMs(error);
+      if (cooldownMs > 0) {
+        chatCooldownUntil = Date.now() + cooldownMs;
+      }
       streamFallback();
     }
   });
@@ -1038,7 +1080,7 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
         return;
       }
 
-      if (Date.now() < chatCooldownUntil) {
+      if (Date.now() < transcribeCooldownUntil) {
         res.status(503).json({
           error: 'Голосовая расшифровка временно недоступна, попробуйте ввести вопрос текстом.',
         });
@@ -1069,9 +1111,17 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
         const text = interaction.output_text?.trim() || '';
         res.json({ text });
       } catch (error) {
-        chatCooldownUntil = Date.now() + parseQuotaCooldownMs(error);
-        res.status(503).json({
-          error: 'Не удалось распознать аудиозапись. Попробуйте говорить ближе к микрофону или напишите текстом.',
+        const formatted = formatGeminiError(error, 'Не удалось распознать аудиозапись.');
+        console.error('[katerina/transcribe]', formatted.status, formatted.message);
+        const cooldownMs = parseQuotaCooldownMs(error);
+        if (cooldownMs > 0) {
+          transcribeCooldownUntil = Date.now() + cooldownMs;
+        }
+        res.status(formatted.status === 429 || formatted.status === 403 ? formatted.status : 503).json({
+          error:
+            formatted.status === 429 || formatted.status === 403
+              ? formatted.message
+              : 'Не удалось распознать аудиозапись. Попробуйте говорить ближе к микрофону или напишите текстом.',
         });
       }
     });

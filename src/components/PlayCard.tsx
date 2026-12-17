@@ -17,7 +17,7 @@ export function PlayCard({ play, isViewed, onOpenDetail }: PlayCardProps) {
       <button
         type="button"
         onClick={() => onOpenDetail(play)}
-        className="relative aspect-[3/4] w-full cursor-pointer overflow-hidden border-b border-[#B69A61]/30 bg-[#F1EBDD] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#245B4A]"
+        className="relative aspect-[3/4] w-full cursor-pointer overflow-hidden border-b border-[#D4A5B5]/25 bg-[#230E18] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C3CE]"
       >
         {!imgFailed ? (
           <img
@@ -26,12 +26,13 @@ export function PlayCard({ play, isViewed, onOpenDetail }: PlayCardProps) {
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            style={{ filter: 'sepia(0.16) hue-rotate(308deg) saturate(0.92) brightness(0.94)' }}
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F1EBDD] to-[#E9E0CE] p-6 text-center">
-            <BookOpen className="mb-2 h-8 w-8 text-[#245B4A]" />
-            <p className="font-serif text-xl font-semibold text-[#30332F]">«{play.title}»</p>
-            <p className="mt-1 text-xs text-[#777267]">{play.year}</p>
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#341624] to-[#230E18] p-6 text-center">
+            <BookOpen className="mb-2 h-8 w-8 text-[#E5C3CE]" />
+            <p className="font-serif text-xl font-semibold text-[#F6EAEF]">«{play.title}»</p>
+            <p className="mt-1 text-xs text-[#CFAAB6]">{play.year}</p>
           </div>
         )}
       </button>
@@ -40,23 +41,23 @@ export function PlayCard({ play, isViewed, onOpenDetail }: PlayCardProps) {
       <div className="flex flex-1 flex-col justify-between p-5 space-y-4">
         <div className="space-y-2">
           {/* Unboxed clean metadata line */}
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#777267]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#CFAAB6]">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-mono font-medium text-[#344D65] tabular-nums">
+              <span className="font-mono font-medium text-[#E5C3CE] tabular-nums">
                 {play.year}
               </span>
-              <span aria-hidden="true" className="text-[#B69A61]">
+              <span aria-hidden="true" className="text-[#D4A5B5]/60">
                 ·
               </span>
               <span>{play.genreFilter}</span>
-              <span aria-hidden="true" className="text-[#B69A61]">
+              <span aria-hidden="true" className="text-[#D4A5B5]/60">
                 ·
               </span>
               <span>{play.actsLabel}</span>
             </div>
 
             {isViewed && (
-              <span className="inline-flex items-center gap-1 text-xs font-medium text-[#245B4A]">
+              <span className="inline-flex items-center gap-1 text-xs font-medium text-[#E5C3CE]">
                 <Check className="h-3.5 w-3.5" />
                 <span>Изучено</span>
               </span>
@@ -68,24 +69,24 @@ export function PlayCard({ play, isViewed, onOpenDetail }: PlayCardProps) {
             onClick={() => onOpenDetail(play)}
             className="block cursor-pointer text-left"
           >
-            <h2 className="font-serif text-2xl font-semibold leading-snug text-[#30332F] transition-colors group-hover:text-[#245B4A]">
+            <h2 className="font-serif text-2xl font-semibold leading-snug text-[#F6EAEF] transition-colors group-hover:text-[#E5C3CE]">
               «{play.title}»
             </h2>
           </button>
 
-          <p className="text-xs font-medium text-[#477C78]">А. Н. Островский</p>
+          <p className="text-xs font-medium text-[#D4A5B5]">А. Н. Островский</p>
 
-          <p className="line-clamp-3 text-xs leading-relaxed text-[#777267]">
+          <p className="line-clamp-3 text-xs leading-relaxed text-[#CFAAB6]">
             {play.shortAnnotation}
           </p>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-[#B69A61]/30 pt-3.5">
+        <div className="flex flex-wrap items-center gap-2 border-t border-[#D4A5B5]/25 pt-3.5">
           <button
             type="button"
             onClick={() => onOpenDetail(play)}
-            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#245B4A] px-3.5 py-2 text-xs font-medium text-[#F7F3E9] transition-colors hover:bg-[#1C483B] whitespace-nowrap"
+            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md bg-[#8B3F59] px-3.5 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:bg-[#9E4B67] whitespace-nowrap"
           >
             <span>Подробнее</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -95,10 +96,10 @@ export function PlayCard({ play, isViewed, onOpenDetail }: PlayCardProps) {
             href={play.wikipediaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#B69A61]/55 bg-[#FBF8F1] px-3 py-2 text-xs font-medium text-[#30332F] transition-colors hover:border-[#245B4A] hover:text-[#245B4A] whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 rounded-md border border-[#D4A5B5]/40 bg-[#27101A] px-3 py-2 text-xs font-medium text-[#F6EAEF] transition-colors hover:border-[#E5C3CE] hover:bg-[#381826] whitespace-nowrap"
           >
             <span>Читать в Википедии</span>
-            <ExternalLink className="h-3 w-3 text-[#477C78]" />
+            <ExternalLink className="h-3 w-3 text-[#D4A5B5]" />
           </a>
         </div>
       </div>
