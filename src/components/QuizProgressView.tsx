@@ -6,6 +6,7 @@ import {
   SECTION_ILLUSTRATIONS,
   SPEECH_EXERCISES,
 } from '../data/ostrovskyData';
+import { ALIVE_HEROES_LIST } from '../data/heroesData';
 import type { UserProgress } from '../utils/progress';
 
 interface QuizProgressViewProps {
@@ -105,13 +106,16 @@ export function QuizProgressView({
         </div>
 
         <div className="album-card rounded-2xl border-[#E99A7D]/55 bg-gradient-to-br from-[#E99A7D]/16 to-[#FFFDF7] p-5 space-y-1.5">
-          <p className="text-xs text-[#5B6059]">Ожившая Катерина</p>
+          <p className="text-xs text-[#5B6059]">Ожившие герои и Катерина</p>
           <p className="font-mono text-2xl font-medium text-[#873923] tabular-nums">
-            {progress.charactersChatted.includes('katerina') ? '1 / 1' : '0 / 1'}
+            {
+              ALIVE_HEROES_LIST.filter((hero) =>
+                progress.charactersChatted.includes(hero.id),
+              ).length
+            }{' '}
+            / {ALIVE_HEROES_LIST.length}
           </p>
-          <p className="text-xs text-[#5B6059]">
-            {progress.charactersChatted.includes('katerina') ? 'беседа состоялась' : 'ждёт вопроса'}
-          </p>
+          <p className="text-xs text-[#5B6059]">героев открыто в музее</p>
         </div>
 
         <div className="album-card rounded-2xl border-[#F4D46B]/60 bg-gradient-to-br from-[#F4D46B]/18 to-[#FFFDF7] p-5 space-y-1.5">

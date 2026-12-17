@@ -6,6 +6,9 @@ import { SpeechAnalysisView } from './components/SpeechAnalysisView';
 import { ItemRecognitionView } from './components/ItemRecognitionView';
 import { QuizProgressView } from './components/QuizProgressView';
 import { KaterinaAliveView } from './components/KaterinaAliveView';
+import { HeroesGalleryView } from './components/HeroesGalleryView';
+import { VoicesKalinovView } from './components/VoicesKalinovView';
+import { VocabularyTreasuryView } from './components/VocabularyTreasuryView';
 import { PersonalDiaryView } from './components/PersonalDiaryView';
 import { TrailerView } from './components/TrailerView';
 import {
@@ -143,11 +146,46 @@ export default function App() {
     setProgress(fresh);
   };
 
+  const handleToggleTreasuryCollection = useCallback((wordId: string) => {
+    setProgress((prev) => {
+      const exists = prev.treasuryCollection.includes(wordId);
+      const nextCollection = exists
+        ? prev.treasuryCollection.filter((id) => id !== wordId)
+        : [...prev.treasuryCollection, wordId];
+      return { ...prev, treasuryCollection: nextCollection };
+    });
+  }, []);
+
+  const handleMarkTreasuryStudied = useCallback((wordId: string) => {
+    setProgress((prev) => {
+      if (prev.treasuryStudied.includes(wordId)) return prev;
+      return { ...prev, treasuryStudied: [...prev.treasuryStudied, wordId] };
+    });
+  }, []);
+
+  const handleSaveTreasuryQuizResult = useCallback((score: number, total: number) => {
+    setProgress((prev) => {
+      const prevBest = prev.treasuryQuizBest;
+      const shouldUpdate =
+        !prevBest ||
+        score > prevBest.score ||
+        (score === prevBest.score && total !== prevBest.total);
+      if (!shouldUpdate) return prev;
+      return { ...prev, treasuryQuizBest: { score, total } };
+    });
+  }, []);
+
+  const isDarkLive = activeSection === 'katerina';
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#FFF8E9] text-[#252A26]">
+    <div
+      className={`flex min-h-screen flex-col transition-colors duration-200 ${
+        isDarkLive ? 'bg-[#090A0E] text-white' : 'bg-[#FFF8E9] text-[#252A26]'
+      }`}
+    >
       <TopBar activeSection={activeSection} onNavigate={handleNavigate} />
 
-      <main className="flex-1">
+      <main className="flex-1 flex flex-col">
         {activeSection === 'home' && (
           <HomeView onNavigate={handleNavigate} progress={progress} />
         )}
@@ -155,6 +193,18 @@ export default function App() {
           <TrailerView
             onCreateMiniBookFromStorm={handleCreateMiniBookFromStorm}
             onNavigate={handleNavigate}
+          />
+        )}
+        {activeSection === 'heroes' && (
+          <HeroesGalleryView onCharacterChatted={handleCharacterChatted} />
+        )}
+        {activeSection === 'voices' && <VoicesKalinovView />}
+        {activeSection === 'treasury' && (
+          <VocabularyTreasuryView
+            progress={progress}
+            onToggleCollection={handleToggleTreasuryCollection}
+            onMarkStudied={handleMarkTreasuryStudied}
+            onSaveQuizResult={handleSaveTreasuryQuizResult}
           />
         )}
         {activeSection === 'katerina' && (
@@ -199,38 +249,60 @@ export default function App() {
         )}
       </main>
 
-      <footer className="no-print border-t border-[#C29F53]/35 bg-[#F9F0DB]/85">
-        <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-5 px-6 py-9 text-xs text-[#5B6059] lg:flex-row lg:items-center">
-          <div className="space-y-1">
-            <p className="font-serif text-xl font-semibold text-[#252A26]">
-              Волжский рассвет · Литературный музей
-            </p>
-            <p>
-              Современный интерактивный музей по творчеству А. Н. Островского и драме «Гроза»
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <button
-              type="button"
-              onClick={() => handleNavigate('home')}
-              className="cursor-pointer transition-colors hover:text-[#1F4E63]"
-            >
-              Литературный музей
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('plays')}
-              className="cursor-pointer transition-colors hover:text-[#294E3B]"
-            >
-              Пьесы Островского
-            </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('katerina')}
-              className="cursor-pointer transition-colors hover:text-[#873923]"
-            >
-              Ожившая Катерина
-            </button>
+      {!isDarkLive && (
+        <footer className="no-print border-t border-[#C29F53]/35 bg-[#F9F0DB]/85">
+          <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-5 px-6 py-9 text-xs text-[#5B6059] lg:flex-row lg:items-center">
+            <div className="space-y-1">
+              <p className="font-serif text-xl font-semibold text-[#252A26]">
+                Волжский рассвет · Литературный музей
+              </p>
+              <p>
+                Современный интерактивный музей по творчеству А. Н. Островского и драме «Гроза»
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <button
+                type="button"
+                onClick={() => handleNavigate('home')}
+                className="cursor-pointer transition-colors hover:text-[#1F4E63]"
+              >
+                Литературный музей
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('plays')}
+                className="cursor-pointer transition-colors hover:text-[#294E3B]"
+              >
+                Пьесы Островского
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('heroes')}
+                className="cursor-pointer transition-colors hover:text-[#294E3B]"
+              >
+                Ожившие герои
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('voices')}
+                className="cursor-pointer transition-colors hover:text-[#6E5010]"
+              >
+                Голоса Калинова
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('treasury')}
+                className="cursor-pointer transition-colors hover:text-[#294E3B]"
+              >
+                Словарная сокровищница
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('katerina')}
+                className="cursor-pointer transition-colors hover:text-[#873923]"
+              >
+                Эфир с Катериной
+              </button>
             <button
               type="button"
               onClick={() => handleNavigate('items')}
@@ -259,16 +331,17 @@ export default function App() {
             >
               Игры и тест
             </button>
-            <button
-              type="button"
-              onClick={() => handleNavigate('trailer')}
-              className="cursor-pointer transition-colors hover:text-[#252A26]"
-            >
-              Трейлер проекта
-            </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('trailer')}
+                className="cursor-pointer transition-colors hover:text-[#252A26]"
+              >
+                Трейлер проекта
+              </button>
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      )}
     </div>
   );
 }

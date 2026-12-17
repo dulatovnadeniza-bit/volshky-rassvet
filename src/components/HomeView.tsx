@@ -6,6 +6,7 @@ import {
   Feather,
   Film,
   Gamepad2,
+  Music2,
   Pause,
   Play,
   Sparkles,
@@ -185,6 +186,14 @@ export function HomeView({ onNavigate, progress }: HomeViewProps) {
 
               <button
                 type="button"
+                onClick={() => onNavigate('heroes')}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#F4D46B] bg-[#F4D46B]/30 px-4 py-3 text-sm font-medium text-[#6E5010] transition-colors hover:bg-[#F4D46B]/50 whitespace-nowrap shrink-0"
+              >
+                <span>Ожившие герои</span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => onNavigate('katerina')}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#E99A7D] bg-[#E99A7D]/25 px-4 py-3 text-sm font-medium text-[#873923] transition-colors hover:bg-[#E99A7D]/45 whitespace-nowrap shrink-0"
               >
@@ -248,11 +257,11 @@ export function HomeView({ onNavigate, progress }: HomeViewProps) {
 
           <div className="rounded-xl border border-[#E99A7D]/65 bg-gradient-to-br from-[#FFFDF7] to-[#E99A7D]/25 p-5 space-y-1">
             <p className="font-mono text-2xl font-semibold text-[#873923] tabular-nums">
-              1 героиня
+              5 героев
             </p>
-            <p className="text-sm font-semibold text-[#252A26]">Ожившая Катерина</p>
+            <p className="text-sm font-semibold text-[#252A26]">Ожившие герои и Катерина</p>
             <p className="text-xs leading-relaxed text-[#5B6059]">
-              Живой портрет героини «Грозы» с диалогом от первого лица, голосом и мимикой.
+              Говорящие 5-секундные видеопортреты героев «Грозы» и живой диалог с Катериной.
             </p>
           </div>
 
@@ -330,16 +339,16 @@ export function HomeView({ onNavigate, progress }: HomeViewProps) {
             </div>
           </button>
 
-          {/* 2. Ожившая Катерина — Персиково-коралловый (#E99A7D / #F7D9C4) */}
+          {/* 2. Ожившие герои — Персиково-коралловый (#E99A7D / #F7D9C4) */}
           <button
             type="button"
-            onClick={() => onNavigate('katerina')}
+            onClick={() => onNavigate('heroes')}
             className="album-card album-card-interactive group flex cursor-pointer flex-col overflow-hidden rounded-2xl border-[#E99A7D]/70 text-left"
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-[#E99A7D]/40 bg-[#F7D9C4]/35">
               <img
-                src="/src/assets/images/portrait_katerina_1797105775076.jpg"
-                alt="Портрет Катерины Кабановой из драмы «Гроза»"
+                src={SECTION_ILLUSTRATIONS.heroes}
+                alt="Акварельная галерея героев драмы «Гроза»"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
               />
@@ -347,18 +356,18 @@ export function HomeView({ onNavigate, progress }: HomeViewProps) {
             <div className="flex flex-1 flex-col justify-between bg-gradient-to-b from-[#FFFDF7] to-[#F7D9C4]/35 p-6 space-y-4">
               <div className="space-y-2">
                 <p className="font-mono text-xs font-medium text-[#873923]">
-                  Зал II · Живой портрет «Грозы»
+                  Зал II · Галерея персонажей «Грозы»
                 </p>
                 <h3 className="font-serif text-2xl font-semibold text-[#252A26] group-hover:text-[#873923]">
-                  Ожившая Катерина
+                  Ожившие герои
                 </h3>
                 <p className="text-sm leading-relaxed text-[#5B6059]">
-                  Побеседуйте с главной героиней «Грозы» напрямую: короткие искренние ответы,
-                  женский голос, живая мимика, эмоции и синхронизация губ.
+                  Пять главных героев Калинова — Катерина, Кабаниха, Тихон, Борис и Дикой — с
+                  живыми 5-секундными видеомонологами знакомства.
                 </p>
               </div>
               <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#873923]">
-                <span>Поговорить с Катериной</span>
+                <span>Познакомиться с героями</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </span>
             </div>
@@ -540,14 +549,14 @@ export function HomeView({ onNavigate, progress }: HomeViewProps) {
             <div className="space-y-3">
               <div className="flex items-center gap-2 font-mono text-xs text-[#F4D46B]">
                 <Film className="h-4 w-4" />
-                <span>Кинозал музея · 01:14</span>
+                <span>Кинозал музея · 02:13</span>
               </div>
               <h3 className="font-serif text-3xl font-semibold text-[#FFF8E9] group-hover:text-[#F4D46B]">
-                Трейлер проекта: Голос Катерины
+                Трейлер постановки «Гроза»
               </h3>
               <p className="text-sm leading-relaxed text-[#D0DBE6]">
-                Прощальный монолог героини с разбором трёх ключевых цитат для школьников и
-                быстрым переходом к созданию мини-книги.
+                Атмосферный трейлер по драме А. Н. Островского: жизнь Калинова, гнёт Кабанихи,
+                тайное свидание и роковая гроза.
               </p>
             </div>
             <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#F4D46B]">
@@ -556,6 +565,31 @@ export function HomeView({ onNavigate, progress }: HomeViewProps) {
             </span>
           </button>
         </div>
+
+        {/* Musical Hall Card: Голоса Калинова */}
+        <button
+          type="button"
+          onClick={() => onNavigate('voices')}
+          className="album-card album-card-interactive group flex w-full cursor-pointer flex-col justify-between gap-5 rounded-2xl border-[#C29F53]/65 bg-gradient-to-r from-[#FFFDF7] via-[#FFF8E9] to-[#A9BDA0]/24 p-7 text-left md:flex-row md:items-center"
+        >
+          <div className="max-w-3xl space-y-2.5">
+            <div className="flex items-center gap-2 font-mono text-xs font-medium text-[#294E3B]">
+              <Music2 className="h-4 w-4 text-[#C29F53]" />
+              <span>Музыкальный зал · 5 песен героев «Грозы» · Suno AI</span>
+            </div>
+            <h3 className="font-serif text-3xl font-semibold text-[#252A26] group-hover:text-[#294E3B]">
+              Голоса Калинова
+            </h3>
+            <p className="text-sm leading-relaxed text-[#5B6059]">
+              Пять героев, пять судеб и пять песен Катерины, Бориса, Кабанихи, Тихона и Дикого
+              с душевными словами от первого лица и встроенными плеерами Suno AI.
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-2 text-sm font-semibold text-[#294E3B] whitespace-nowrap shrink-0">
+            <span>Слушать «Голоса Калинова»</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </button>
       </section>
 
       {/* Литературный музей — Theater & Manuscript Editorial Spread */}

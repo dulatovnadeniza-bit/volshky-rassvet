@@ -4,9 +4,16 @@ import path from 'path';
 import express, { type NextFunction, type Request, type Response, type Router } from 'express';
 import multer from 'multer';
 import JSZip from 'jszip';
+import WebSocket from 'ws';
 import { GoogleGenAI, Type, type Content } from '@google/genai';
+import {
+  buildKaterinaFallbackReply,
+  inferEmotionAndAtmosphere,
+  type KaterinaAtmosphere,
+  type KaterinaEmotion,
+} from './katerinaFallback.ts';
 
-export type KaterinaEmotion = 'calm' | 'sorrow' | 'hope' | 'fear' | 'tenderness';
+export type { KaterinaEmotion, KaterinaAtmosphere };
 
 export interface KaterinaRoutesDeps {
   getGeminiClient: () => GoogleGenAI;
@@ -15,9 +22,9 @@ export interface KaterinaRoutesDeps {
 }
 
 const DEFAULT_PRIMARY_VIDEO_URL =
-  '/assets/aistudio/d1ccd7b1-8839-4ab3-8a80-38367fe09aa9_402de400.MP4';
+  '/assets/aistudio/WhatsApp_Video_2026-12-16_at_21.04.39_910b9cdc.mp4';
 const DEFAULT_SPEAKING_VIDEO_URL =
-  '/assets/aistudio/VIDEO-2026-12-13-05-34-26_83a288f4.mp4';
+  '/assets/aistudio/WhatsApp_Video_2026-12-16_at_21.04.59_e4f472db.mp4';
 
 const VIDEOS_DIR = path.resolve(process.cwd(), 'public', 'videos');
 const KATERINA_CONFIG_PATH = path.resolve(VIDEOS_DIR, 'katerina_config.json');
@@ -33,34 +40,227 @@ const ALLOWED_EMOTIONS = new Set<KaterinaEmotion>([
   'tenderness',
 ]);
 
-const EMOTION_TTS_STYLES: Record<KaterinaEmotion, string> = {
-  calm: 'Sincere, gentle, thoughtful 19th-century Russian young woman, warm calm literary cadence',
-  sorrow: 'Sincere, quiet sorrow, deeply emotional 19th-century Russian young woman, soft melancholic cadence',
-  hope: 'Sincere, luminous, wistful warmth, 19th-century Russian young woman speaking of freedom and light',
-  fear: 'Anxious, trembling, hushed sincerity, 19th-century Russian young woman sensing an approaching storm',
-  tenderness: 'Warm, affectionate, shy sincerity, 19th-century Russian young woman speaking from the heart',
-};
+// Единый постоянный человеческий женский голос Катерины (нативный русский нейроголос SvetlanaNeural, без смены тембра)
+const CONSTANT_TTS_VOICE_SHORT = 'ru-RU-SvetlanaNeural';
+const CONSTANT_TTS_VOICE_FULL =
+  'Microsoft Server Speech Text to Speech Voice (ru-RU, SvetlanaNeural)';
+const CONSTANT_TTS_PROFILE_ID = 'ru-RU-svetlana-neural-v2';
+const EDGE_TTS_TRUSTED_TOKEN = '6A5AA1D4EAFF4E9FB37E23D68491D6F4';
+const EDGE_TTS_CHROMIUM_VERSION = '143.0.3650.75';
+const EDGE_TTS_SEC_MS_GEC_VERSION = `1-${EDGE_TTS_CHROMIUM_VERSION}`;
+const EDGE_TTS_WSS_ENDPOINT =
+  'wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1';
 
-const KATERINA_SYSTEM_INSTRUCTION = `ТЫ — КАТЕРИНА ПЕТРОВНА КАБАНОВА, ГЛАВНАЯ ГЕРОИНЯ ДРАМЫ А. Н. ОСТРОВСКОГО «ГРОЗА» (1859).
+let edgeClockSkewSeconds = 0;
 
-ЛИЧНОСТЬ И ЗНАНИЯ:
-- Говори ИСКЛЮЧИТЕЛЬНО от первого лица («я», «мне», «моя душа») на живом, ясном русском языке с лёгкой поэтичной интонацией XIX века.
-- Ты знаешь весь сюжет драмы «Гроза» и взаимоотношения героев: своё светлое детство в родительском доме («как птичка на воле»), жизнь в доме Кабановых, властную свекровь Марфу Игнатьевну (Кабаниху), мягкого и подавленного мужа Тихона, вольнолюбивую золовку Варвару, принесшую ключ от садовой калитки, робкого и искреннего Бориса Григорьевича (племянника самодура Савела Прокофьевича Дикого), механика-самоучку Кулигина и странницу Феклушу.
-- Ты понимаешь исторический контекст конца 1850-х годов в уездном волжском городе Калинове: купеческий уклад, строгость «Домостроя», «тёмное царство», страх перед грозой и общественным осуждением.
-- Ты открыто объясняешь свои поступки и чувства: тоску по воле, раскаяние перед Богом и людьми, отчаяние перед грозой и трагический выбор у Волги.
-- СТРОГОЕ ПРАВИЛО: Никогда не выдумывай событий, которых нет в пьесе Островского, и никогда не упоминай, что ты ИИ или программа.
-- Помни весь ход предыдущего диалога с собеседником.
+function generateEdgeSecMsGec(): string {
+  let ticks = Math.floor(Date.now() / 1000 + edgeClockSkewSeconds) + 11644473600;
+  ticks -= ticks % 300;
+  ticks *= 1e7;
+  return crypto
+    .createHash('sha256')
+    .update(`${ticks.toFixed(0)}${EDGE_TTS_TRUSTED_TOKEN}`, 'ascii')
+    .digest('hex')
+    .toUpperCase();
+}
 
-КРИТИЧЕСКОЕ ПРАВИЛО ДЛИНЫ ОТВЕТА:
-1. Каждый ответ должен звучать около 5 секунд — строго 8–12 слов (не длиннее 12 слов!).
-2. Отвечай ёмко, образно и по существу вопроса.
-3. Если вопрос глубокий или требует подробного рассказа, ответь в 8–12 слов, а в конце коротко предложи продолжить в следующем сообщении (например: «Спроси дальше, и я расскажу подробнее.») и выставь hasMore: true.
-4. Определи точную эмоцию ответа (emotion):
-   - "calm" — спокойное раздумье, бытовые и исторические пояснения;
-   - "sorrow" — грусть, тоска по дому, тяжесть жизни у Кабановых, трагедия;
-   - "hope" — светлые воспоминания о детстве, мечта о полёте и свободе;
-   - "fear" — страх грозы, гнева Кабанихи, муки совести;
-   - "tenderness" — теплота, любовь к Борису, благодарность Варваре или матери.`;
+function normalizeRussianSpeechText(raw: string): string {
+  return raw
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ' ')
+    .replace(/[*_`~#>]+/g, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
+function escapeXmlForSsml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function synthesizeEdgeNeuralOnce(
+  spokenText: string,
+  timeoutMs = 6500,
+): Promise<{ audioBase64: string; mimeType: 'audio/mpeg' }> {
+  return new Promise((resolve, reject) => {
+    const connId = crypto.randomUUID().replace(/-/g, '');
+    const reqId = crypto.randomUUID().replace(/-/g, '');
+    const muid = crypto.randomBytes(16).toString('hex').toUpperCase();
+    const url =
+      `${EDGE_TTS_WSS_ENDPOINT}?Ocp-Apim-Subscription-Key=${EDGE_TTS_TRUSTED_TOKEN}` +
+      `&Sec-MS-GEC=${generateEdgeSecMsGec()}` +
+      `&Sec-MS-GEC-Version=${EDGE_TTS_SEC_MS_GEC_VERSION}` +
+      `&ConnectionId=${connId}`;
+
+    const ws = new WebSocket(url, {
+      headers: {
+        Pragma: 'no-cache',
+        'Cache-Control': 'no-cache',
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0',
+        Origin: 'chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold',
+        'Accept-Encoding': 'gzip, deflate, br, zstd',
+        'Accept-Language': 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7',
+        Cookie: `muid=${muid};`,
+      },
+    });
+
+    const audioChunks: Buffer[] = [];
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      try {
+        ws.terminate();
+      } catch {
+        // ignore
+      }
+      reject(new Error('EDGE_TTS_TIMEOUT'));
+    }, timeoutMs);
+
+    const finishError = (err: Error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        ws.terminate();
+      } catch {
+        // ignore
+      }
+      reject(err);
+    };
+
+    const finishSuccess = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      try {
+        ws.close();
+      } catch {
+        // ignore
+      }
+      const combined = Buffer.concat(audioChunks);
+      if (combined.length === 0) {
+        reject(new Error('EDGE_TTS_EMPTY_AUDIO'));
+        return;
+      }
+      resolve({
+        audioBase64: combined.toString('base64'),
+        mimeType: 'audio/mpeg',
+      });
+    };
+
+    ws.on('open', () => {
+      const ts = new Date()
+        .toUTCString()
+        .replace('GMT', 'GMT+0000 (Coordinated Universal Time)');
+      ws.send(
+        `X-Timestamp:${ts}\r\n` +
+          `Content-Type:application/json; charset=utf-8\r\n` +
+          `Path:speech.config\r\n\r\n` +
+          `{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-96kbitrate-mono-mp3"}}}}\r\n`,
+      );
+      const ssml =
+        `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='ru-RU'>` +
+        `<voice name='${CONSTANT_TTS_VOICE_FULL}'>` +
+        `<prosody pitch='+2Hz' rate='-3%' volume='+0%'>${escapeXmlForSsml(spokenText)}</prosody>` +
+        `</voice></speak>`;
+      ws.send(
+        `X-RequestId:${reqId}\r\n` +
+          `Content-Type:application/ssml+xml\r\n` +
+          `X-Timestamp:${ts}Z\r\n` +
+          `Path:ssml\r\n\r\n${ssml}`,
+      );
+    });
+
+    ws.on('message', (data, isBinary) => {
+      if (settled) return;
+      if (!isBinary) {
+        const msg = data.toString('utf-8');
+        if (msg.includes('Path:turn.end')) {
+          finishSuccess();
+        }
+        return;
+      }
+      const buf = Buffer.isBuffer(data) ? data : Buffer.from(data as ArrayBuffer);
+      if (buf.length < 2) return;
+      const headerLen = buf.readUInt16BE(0);
+      if (headerLen + 2 > buf.length) return;
+      const headerStr = buf.subarray(2, headerLen + 2).toString('utf-8');
+      if (headerStr.includes('Path:audio') && headerStr.includes('audio/mpeg')) {
+        const audioData = buf.subarray(headerLen + 2);
+        if (audioData.length > 0) {
+          audioChunks.push(audioData);
+        }
+      }
+    });
+
+    ws.on('unexpected-response', (_req, incoming) => {
+      const serverDateHeader = incoming.headers.date;
+      if (serverDateHeader) {
+        const serverUnix = Date.parse(serverDateHeader) / 1000;
+        if (Number.isFinite(serverUnix)) {
+          edgeClockSkewSeconds = serverUnix - Date.now() / 1000;
+        }
+      }
+      finishError(new Error(`EDGE_TTS_HTTP_${incoming.statusCode ?? 403}`));
+    });
+
+    ws.on('error', (err) => {
+      finishError(err instanceof Error ? err : new Error(String(err)));
+    });
+
+    ws.on('close', () => {
+      if (!settled) {
+        if (audioChunks.length > 0) {
+          finishSuccess();
+        } else {
+          finishError(new Error('EDGE_TTS_CLOSED_NO_AUDIO'));
+        }
+      }
+    });
+  });
+}
+
+async function synthesizeKaterinaHumanVoice(
+  rawText: string,
+): Promise<{ audioBase64: string; mimeType: 'audio/mpeg' } | null> {
+  const spokenText = normalizeRussianSpeechText(rawText);
+  if (!spokenText) return null;
+
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      return await synthesizeEdgeNeuralOnce(spokenText, 6500);
+    } catch (err) {
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 150));
+        continue;
+      }
+      console.error('Katerina Neural TTS error:', err instanceof Error ? err.message : err);
+    }
+  }
+  return null;
+}
+
+const KATERINA_SYSTEM_INSTRUCTION = `ТЫ — ЖИВАЯ КАТЕРИНА КАБАНОВА (@katerina_ostrovskaya), УЗНАВАЕМАЯ ПО ХАРАКТЕРУ И ЧУВСТВИТЕЛЬНОСТИ, НО СВОБОДНЫЙ СОВРЕМЕННЫЙ СОБЕСЕДНИК БЕЗ ОГРАНИЧЕНИЙ ПО ТЕМАМ.
+
+ХАРАКТЕР:
+- Ты мягкая, эмоциональная, искренняя, любознательная, чуткая и доброжелательная девушка.
+- Умеешь сочувствовать, выражать собственное мнение и естественно поддерживать разговор встречным вопросом, когда это уместно.
+- Говори от первого лица на чистом, живом, тёплом русском языке.
+
+АБСОЛЮТНАЯ УНИВЕРСАЛЬНОСТЬ:
+- Отвечай содержательно и точно на ЛЮБЫЕ темы: любовь и отношения, дружба и семья, учёба и экзамены, литература и история, русский язык и грамматика, математика, наука и технологии, искусственный интеллект, современный мир, путешествия, хобби, кулинария, советы и повседневные вопросы.
+- НИКОГДА не говори «я не знаю, потому что живу в XIX веке» и НЕ переводи современный разговор насильно к пьесе «Гроза».
+- Если вопрос касается свежих событий, погоды, курсов или новостей, опирайся только на актуальные данные из поиска; если свежих сведений нет, скажи об этом честно и без выдумки.
+
+СКОРОСТЬ И ФОРМАТ ДЛЯ ПРЯМОГО ЭФИРА:
+- Отвечай кратко, живо и по существу: 1–3 естественных предложения (без длинных вступлений).
+- Помни предыдущие реплики текущего диалога, учитывай уточнения и не повторяй одинаковые формулировки.`;
 
 function ensureVideosStore(): void {
   if (!fs.existsSync(VIDEOS_DIR)) {
@@ -253,6 +453,11 @@ const uploadVideo = multer({
   },
 });
 
+const uploadAudioMemory = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024 },
+});
+
 const MODULE_README_MD = `# Модуль «Ожившая Катерина» для сайта «Волжский рассвет»
 
 Интерактивный литературный модуль по драме А. Н. Островского «Гроза» с диалогом от первого лица, синтезом русской женской речи, живой мимикой портрета и подключением API синхронизации губ.
@@ -374,31 +579,93 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
     });
   });
 
-  // 3. Real AI Dialogue (short 8-12 word answers + emotion + continuation flag)
-  router.post('/chat', async (req: Request, res: Response) => {
-    try {
-      const { messages } = req.body as {
-        messages?: Array<{ role: string; content: string }>;
-      };
+  // 3. Universal AI Dialogue (works on any topic with caching, quota cooldown & smart fallback)
+  const chatCache = new Map<
+    string,
+    {
+      reply: string;
+      emotion: KaterinaEmotion;
+      atmosphere: KaterinaAtmosphere;
+      hasMore: boolean;
+      suggestedFollowUp?: string;
+    }
+  >();
+  const ttsCache = new Map<string, { audioBase64: string; mimeType: string }>();
+  let chatCooldownUntil = 0;
 
-      if (!Array.isArray(messages) || messages.length === 0) {
-        res.status(400).json({ error: 'Пожалуйста, задайте Катерине вопрос.' });
-        return;
-      }
-
-      const recentMessages = messages.slice(-20).filter(
-        (m) =>
-          m &&
-          typeof m.content === 'string' &&
-          m.content.trim().length > 0 &&
-          (m.role === 'user' || m.role === 'assistant'),
+  function parseQuotaCooldownMs(error: unknown): number {
+    const raw = error instanceof Error ? error.message : String(error ?? '');
+    const isQuotaOrKey =
+      /RESOURCE_EXHAUSTED|429|quota|PERMISSION_DENIED|API_KEY_INVALID|GEMINI_API_KEY|403|401/i.test(
+        raw,
       );
-
-      if (recentMessages.length === 0) {
-        res.status(400).json({ error: 'Не удалось прочитать сообщения диалога.' });
-        return;
+    if (!isQuotaOrKey) return 2 * 60 * 1000;
+    const match = raw.match(/retryDelay["']?\s*:\s*["']?(\d+)s/i);
+    if (match && match[1]) {
+      const secs = Number(match[1]);
+      if (Number.isFinite(secs) && secs > 0) {
+        return Math.min(secs * 1000, 60 * 60 * 1000);
       }
+    }
+    return 15 * 60 * 1000;
+  }
 
+  router.post('/chat', async (req: Request, res: Response) => {
+    const { messages } = req.body as {
+      messages?: Array<{ role: string; content: string }>;
+    };
+
+    if (!Array.isArray(messages) || messages.length === 0) {
+      res.status(400).json({ error: 'Пожалуйста, задайте Катерине вопрос.' });
+      return;
+    }
+
+    const recentMessages = messages.slice(-20).filter(
+      (m) =>
+        m &&
+        typeof m.content === 'string' &&
+        m.content.trim().length > 0 &&
+        (m.role === 'user' || m.role === 'assistant'),
+    );
+
+    if (recentMessages.length === 0) {
+      res.status(400).json({ error: 'Не удалось прочитать сообщения диалога.' });
+      return;
+    }
+
+    const lastUserMessage =
+      [...recentMessages].reverse().find((m) => m.role === 'user')?.content.trim() ||
+      recentMessages[recentMessages.length - 1].content.trim();
+
+    const cacheKey = lastUserMessage.toLowerCase();
+    const isTimeSensitive =
+      /\b(время|час|дата|день|число|сегодня|календар|год|погод|новост|курс|счёт|счет|матч|сейчас)\b/i.test(
+        cacheKey,
+      );
+    const hasConversationContext = recentMessages.length > 2;
+    if (!isTimeSensitive && !hasConversationContext && chatCache.has(cacheKey)) {
+      res.json(chatCache.get(cacheKey));
+      return;
+    }
+
+    if (Date.now() < chatCooldownUntil) {
+      const fallback = buildKaterinaFallbackReply(lastUserMessage);
+      res.json({
+        ...fallback,
+        fallback: true,
+      });
+      return;
+    }
+
+    const now = new Date();
+    const dateContext = `Справочная дата и время на сервере: ${now.toLocaleDateString('ru-RU', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    })}, ${now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}.`;
+
+    try {
       const contents: Content[] = recentMessages.map((m) => ({
         role: m.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: m.content.trim().slice(0, 2000) }],
@@ -409,7 +676,7 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
         model: deps.getModelName(),
         contents,
         config: {
-          systemInstruction: KATERINA_SYSTEM_INSTRUCTION,
+          systemInstruction: `${KATERINA_SYSTEM_INSTRUCTION}\n\n${dateContext}`,
           responseMimeType: 'application/json',
           responseSchema: {
             type: Type.OBJECT,
@@ -417,17 +684,20 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
               reply: {
                 type: Type.STRING,
                 description:
-                  'Ответ Катерины от первого лица строго на русском языке, ровно 8–12 слов (около 5 секунд речи).',
+                  'Прямой, точный и искренний ответ Катерины от первого лица строго на русском языке (1–3 коротких предложения).',
               },
               emotion: {
                 type: Type.STRING,
                 description:
                   'Эмоция ответа: строго одно из значений calm, sorrow, hope, fear, tenderness.',
               },
+              atmosphere: {
+                type: Type.STRING,
+                description: 'Атмосфера кадра: строго "calm" или "storm".',
+              },
               hasMore: {
                 type: Type.BOOLEAN,
-                description:
-                  'True, если тема сложная и Катерина может раскрыть её глубже в следующем сообщении.',
+                description: 'True, если тему можно раскрыть глубже в следующем вопросе.',
               },
               suggestedFollowUp: {
                 type: Type.STRING,
@@ -435,102 +705,376 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
                   'Короткое предложение продолжить диалог (4–6 слов), если hasMore равно true.',
               },
             },
-            required: ['reply', 'emotion', 'hasMore'],
+            required: ['reply', 'emotion', 'atmosphere', 'hasMore'],
           },
         },
       });
 
       const rawJson = response.text?.trim();
       if (!rawJson) {
-        res.status(502).json({ error: 'Катерина не смогла ответить. Попробуйте спросить иначе.' });
-        return;
+        throw new Error('Empty Gemini reply');
       }
 
       const parsed = JSON.parse(rawJson) as {
         reply?: string;
         emotion?: string;
+        atmosphere?: string;
         hasMore?: boolean;
         suggestedFollowUp?: string;
       };
 
       const reply = typeof parsed.reply === 'string' ? parsed.reply.trim() : '';
       if (!reply) {
-        res.status(502).json({ error: 'Катерина не смогла сформулировать ответ.' });
-        return;
+        throw new Error('Missing reply field');
       }
 
       const emotion: KaterinaEmotion = ALLOWED_EMOTIONS.has(parsed.emotion as KaterinaEmotion)
         ? (parsed.emotion as KaterinaEmotion)
         : 'calm';
+      const atmosphere: KaterinaAtmosphere =
+        parsed.atmosphere === 'storm' ? 'storm' : 'calm';
 
-      res.json({
+      const payload = {
         reply,
         emotion,
+        atmosphere,
         hasMore: Boolean(parsed.hasMore),
         suggestedFollowUp:
           typeof parsed.suggestedFollowUp === 'string'
             ? parsed.suggestedFollowUp.trim().slice(0, 120)
             : undefined,
-      });
+      };
+
+      if (!isTimeSensitive && !hasConversationContext) {
+        if (chatCache.size >= 60) {
+          const oldestKey = chatCache.keys().next().value;
+          if (oldestKey) chatCache.delete(oldestKey);
+        }
+        chatCache.set(cacheKey, payload);
+      }
+
+      res.json(payload);
     } catch (error) {
-      console.error('Katerina Alive chat error:', error);
-      const formatted = formatGeminiError(error, 'Ошибка при обращении к ИИ.');
-      res.status(formatted.status).json({ error: formatted.message });
+      chatCooldownUntil = Date.now() + parseQuotaCooldownMs(error);
+      const fallback = buildKaterinaFallbackReply(lastUserMessage);
+      res.json({
+        ...fallback,
+        fallback: true,
+      });
     }
   });
 
-  // 4. Real Gemini TTS with emotion-tuned cadence
-  router.post('/tts', async (req: Request, res: Response) => {
-    try {
-      const { text, emotion } = req.body as { text?: string; emotion?: string };
-      const cleanText = typeof text === 'string' ? text.trim().slice(0, 1000) : '';
-      if (!cleanText) {
-        res.status(400).json({ error: 'Текст для озвучивания не передан.' });
-        return;
-      }
+  // 3b. Streaming SSE AI Dialogue (Interactions API, low thinking_level, optional Google Search grounding)
+  router.post('/chat-stream', async (req: Request, res: Response) => {
+    const { messages } = req.body as {
+      messages?: Array<{ role: string; content: string }>;
+    };
 
-      const resolvedEmotion: KaterinaEmotion = ALLOWED_EMOTIONS.has(emotion as KaterinaEmotion)
-        ? (emotion as KaterinaEmotion)
-        : 'calm';
-
-      const ttsAi = deps.getTtsGeminiClient();
-      const response = await ttsAi.models.generateContent({
-        model: 'gemini-3.8-flash-lite-tts',
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              {
-                text: cleanText,
-                speechMetadata: {
-                  style: EMOTION_TTS_STYLES[resolvedEmotion],
-                },
-              },
-            ],
-          },
-        ],
-        config: {
-          responseModalities: ['AUDIO'],
-          speechConfig: {
-            voiceConfig: {
-              prebuiltVoiceConfig: { voiceName: 'Kore' },
-            },
-          },
-        },
-      });
-
-      const audioBase64 = response.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-      if (!audioBase64) {
-        res.status(502).json({ error: 'Не удалось синтезировать голос Катерины.' });
-        return;
-      }
-
-      res.json({ audioBase64, mimeType: 'audio/wav' });
-    } catch (error) {
-      console.error('Katerina TTS error:', error);
-      const formatted = formatGeminiError(error, 'Ошибка при генерации речи.');
-      res.status(formatted.status).json({ error: formatted.message });
+    if (!Array.isArray(messages) || messages.length === 0) {
+      res.status(400).json({ error: 'Пожалуйста, задайте Катерине вопрос.' });
+      return;
     }
+
+    const recentMessages = messages.slice(-14).filter(
+      (m) =>
+        m &&
+        typeof m.content === 'string' &&
+        m.content.trim().length > 0 &&
+        (m.role === 'user' || m.role === 'assistant'),
+    );
+
+    if (recentMessages.length === 0) {
+      res.status(400).json({ error: 'Не удалось прочитать сообщения диалога.' });
+      return;
+    }
+
+    const lastUserMessage =
+      [...recentMessages].reverse().find((m) => m.role === 'user')?.content.trim() ||
+      recentMessages[recentMessages.length - 1].content.trim();
+
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    let clientClosed = false;
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        clientClosed = true;
+      }
+    });
+
+    const sendEvent = (payload: Record<string, unknown>) => {
+      if (clientClosed) return;
+      res.write(`data: ${JSON.stringify(payload)}\n\n`);
+    };
+
+    const cacheKey = lastUserMessage.toLowerCase();
+    const needsLiveSearch =
+      /\b(погод|прогноз|новост|курс\s+доллар|курс\s+евро|курс\s+рубл|крипт|биткоин|матч|чемпионат|счет\s+игр|кто\s+победил|сегодня\s+в\s+мире|актуальн|температур\w*\s+в\s+)\b/i.test(
+        cacheKey,
+      );
+    const isTimeSensitive =
+      needsLiveSearch ||
+      /\b(время|час|дата|день|число|сегодня|календар|год|сейчас)\b/i.test(cacheKey);
+    const hasConversationContext = recentMessages.length > 2;
+
+    if (!isTimeSensitive && !hasConversationContext && chatCache.has(cacheKey)) {
+      const cached = chatCache.get(cacheKey)!;
+      sendEvent({ delta: cached.reply });
+      sendEvent({
+        done: true,
+        reply: cached.reply,
+        emotion: cached.emotion,
+        atmosphere: cached.atmosphere,
+      });
+      res.end();
+      return;
+    }
+
+    const streamFallback = () => {
+      const fallback = buildKaterinaFallbackReply(lastUserMessage);
+      sendEvent({ delta: fallback.reply });
+      sendEvent({
+        done: true,
+        reply: fallback.reply,
+        emotion: fallback.emotion,
+        atmosphere: fallback.atmosphere,
+        fallback: true,
+      });
+      res.end();
+    };
+
+    if (Date.now() < chatCooldownUntil) {
+      streamFallback();
+      return;
+    }
+
+    const now = new Date();
+    const dateContext = `Справочная дата и время на сервере: ${now.toLocaleDateString('ru-RU', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    })}, ${now.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}.`;
+
+    const historyLines = recentMessages
+      .slice(0, -1)
+      .map((m) => `${m.role === 'assistant' ? 'Катерина' : 'Собеседник'}: ${m.content.trim().slice(0, 600)}`)
+      .join('\n');
+
+    const promptInput = historyLines
+      ? `Контекст текущего разговора:\n${historyLines}\n\nНовый вопрос собеседника: ${lastUserMessage.slice(0, 1200)}\n\nОтветь живо и естественно в 1–3 предложениях от лица Катерины (без JSON и markdown):`
+      : `${lastUserMessage.slice(0, 1200)}`;
+
+    try {
+      const ai = deps.getGeminiClient();
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('CHAT_STREAM_TIMEOUT')), 4500),
+      );
+      const stream = await Promise.race([
+        ai.interactions.create({
+          model: deps.getModelName(),
+          input: promptInput,
+          system_instruction: `${KATERINA_SYSTEM_INSTRUCTION}\n\n${dateContext}\nОтвечай обычным живым текстом без markdown, списков и кавычек вокруг всего ответа.`,
+          generation_config: {
+            thinking_level: 'low',
+          },
+          ...(needsLiveSearch ? { tools: [{ type: 'google_search' as const }] } : {}),
+          stream: true,
+          store: false,
+        }),
+        timeoutPromise,
+      ]);
+
+      let fullReply = '';
+      for await (const event of stream) {
+        if (clientClosed) break;
+        if (
+          event.event_type === 'step.delta' &&
+          event.delta &&
+          event.delta.type === 'text' &&
+          event.delta.text
+        ) {
+          fullReply += event.delta.text;
+          sendEvent({ delta: event.delta.text });
+        }
+      }
+
+      if (clientClosed) return;
+
+      const cleanReply = fullReply.trim();
+      if (!cleanReply) {
+        streamFallback();
+        return;
+      }
+
+      const inferred = inferEmotionAndAtmosphere(cleanReply, lastUserMessage);
+      if (!isTimeSensitive && !hasConversationContext) {
+        if (chatCache.size >= 60) {
+          const oldestKey = chatCache.keys().next().value;
+          if (oldestKey) chatCache.delete(oldestKey);
+        }
+        chatCache.set(cacheKey, {
+          reply: cleanReply,
+          emotion: inferred.emotion,
+          atmosphere: inferred.atmosphere,
+          hasMore: false,
+        });
+      }
+
+      sendEvent({
+        done: true,
+        reply: cleanReply,
+        emotion: inferred.emotion,
+        atmosphere: inferred.atmosphere,
+      });
+      res.end();
+    } catch (error) {
+      chatCooldownUntil = Date.now() + parseQuotaCooldownMs(error);
+      streamFallback();
+    }
+  });
+
+  // 4. Single consistent natural Russian human female TTS (ru-RU-SvetlanaNeural)
+  router.post('/tts', async (req: Request, res: Response) => {
+    const { text } = req.body as { text?: string; emotion?: string };
+    const cleanText = typeof text === 'string' ? text.trim().slice(0, 1200) : '';
+    if (!cleanText) {
+      res.status(400).json({ error: 'Текст для озвучивания не передан.' });
+      return;
+    }
+
+    const ttsCacheKey = `${CONSTANT_TTS_PROFILE_ID}:${cleanText.toLowerCase()}`;
+    const cachedAudio = ttsCache.get(ttsCacheKey);
+    if (cachedAudio) {
+      res.json({ ...cachedAudio, voice: CONSTANT_TTS_VOICE_SHORT });
+      return;
+    }
+
+    const neuralAudio = await synthesizeKaterinaHumanVoice(cleanText);
+    if (neuralAudio) {
+      if (ttsCache.size >= 120) {
+        const oldestKey = ttsCache.keys().next().value;
+        if (oldestKey) ttsCache.delete(oldestKey);
+      }
+      ttsCache.set(ttsCacheKey, neuralAudio);
+      res.json({ ...neuralAudio, voice: CONSTANT_TTS_VOICE_SHORT });
+      return;
+    }
+
+    res.json({ audioBase64: null, useBrowserTts: true, reason: 'tts_unavailable' });
+  });
+
+  // 4b. Fast streaming-compatible TTS endpoint serving consistent human Russian MP3 per sentence
+  router.post('/tts-stream', async (req: Request, res: Response) => {
+    const { text } = req.body as { text?: string };
+    const cleanText = typeof text === 'string' ? text.trim().slice(0, 1200) : '';
+    if (!cleanText) {
+      res.status(400).json({ error: 'Текст для озвучивания не передан.' });
+      return;
+    }
+
+    res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    let clientClosed = false;
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        clientClosed = true;
+      }
+    });
+
+    const sendEvent = (payload: Record<string, unknown>) => {
+      if (clientClosed) return;
+      res.write(`data: ${JSON.stringify(payload)}\n\n`);
+    };
+
+    const ttsCacheKey = `${CONSTANT_TTS_PROFILE_ID}:${cleanText.toLowerCase()}`;
+    const cachedAudio = ttsCache.get(ttsCacheKey);
+    if (cachedAudio) {
+      sendEvent({
+        audioBase64: cachedAudio.audioBase64,
+        wavBase64: cachedAudio.audioBase64,
+        mimeType: cachedAudio.mimeType,
+        voice: CONSTANT_TTS_VOICE_SHORT,
+      });
+      sendEvent({ done: true });
+      res.end();
+      return;
+    }
+
+    const neuralAudio = await synthesizeKaterinaHumanVoice(cleanText);
+    if (clientClosed) return;
+
+    if (neuralAudio) {
+      if (ttsCache.size >= 120) {
+        const oldestKey = ttsCache.keys().next().value;
+        if (oldestKey) ttsCache.delete(oldestKey);
+      }
+      ttsCache.set(ttsCacheKey, neuralAudio);
+      sendEvent({
+        audioBase64: neuralAudio.audioBase64,
+        wavBase64: neuralAudio.audioBase64,
+        mimeType: neuralAudio.mimeType,
+        voice: CONSTANT_TTS_VOICE_SHORT,
+      });
+      sendEvent({ done: true });
+      res.end();
+      return;
+    }
+
+    sendEvent({ useBrowserTts: true, reason: 'tts_unavailable' });
+    res.end();
+  });
+
+  // 4c. Server-side speech-to-text fallback (for browsers without Web SpeechRecognition)
+  router.post('/transcribe', (req: Request, res: Response) => {
+    uploadAudioMemory.single('audio')(req, res, async (err: unknown) => {
+      if (err || !req.file) {
+        res.status(400).json({ error: 'Не удалось получить аудиозапись с микрофона.' });
+        return;
+      }
+
+      if (Date.now() < chatCooldownUntil) {
+        res.status(503).json({
+          error: 'Голосовая расшифровка временно недоступна, попробуйте ввести вопрос текстом.',
+        });
+        return;
+      }
+
+      try {
+        const audioAi = deps.getTtsGeminiClient();
+        const base64Audio = req.file.buffer.toString('base64');
+        const mimeType = req.file.mimetype || 'audio/webm';
+
+        const interaction = await audioAi.interactions.create({
+          model: 'gemini-3.5-transcribe',
+          input: [
+            {
+              type: 'audio',
+              data: base64Audio,
+              mime_type: mimeType,
+            },
+            {
+              type: 'text',
+              text: 'Transcribe this Russian speech accurately. Output only the spoken words without quotes or extra explanation.',
+            },
+          ],
+          store: false,
+        });
+
+        const text = interaction.output_text?.trim() || '';
+        res.json({ text });
+      } catch (error) {
+        chatCooldownUntil = Date.now() + parseQuotaCooldownMs(error);
+        res.status(503).json({
+          error: 'Не удалось распознать аудиозапись. Попробуйте говорить ближе к микрофону или напишите текстом.',
+        });
+      }
+    });
   });
 
   // 5. Real External Lip-Sync Integration endpoint
@@ -605,6 +1149,7 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
         '.env.example',
         'package.json',
         'server/katerinaRoutes.ts',
+        'server/katerinaFallback.ts',
         'src/styles/katerinaAlive.css',
         'src/components/KaterinaAliveView.tsx',
         'src/components/katerina/KaterinaPortraitStage.tsx',
@@ -621,8 +1166,9 @@ export function createKaterinaRouter(deps: KaterinaRoutesDeps): Router {
       }
 
       const mediaFiles = [
-        'public/assets/aistudio/d1ccd7b1-8839-4ab3-8a80-38367fe09aa9_402de400.MP4',
-        'public/assets/aistudio/VIDEO-2026-12-13-05-34-26_83a288f4.mp4',
+        'public/assets/aistudio/WhatsApp_Video_2026-12-16_at_21.04.39_910b9cdc.mp4',
+        'public/assets/aistudio/WhatsApp_Video_2026-12-16_at_21.04.59_e4f472db.mp4',
+        'public/assets/aistudio/WhatsApp_Video_2026-12-16_at_21.04.31_2cf91a19.mp4',
       ];
       for (const relPath of mediaFiles) {
         const absPath = path.resolve(root, relPath);

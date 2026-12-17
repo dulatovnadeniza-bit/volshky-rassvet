@@ -4,7 +4,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { GoogleGenAI, Type } from '@google/genai';
-import { createKaterinaRouter } from './server/katerinaRoutes';
+import { createKaterinaRouter } from './server/katerinaRoutes.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
 

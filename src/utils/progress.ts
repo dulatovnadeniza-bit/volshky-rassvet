@@ -5,6 +5,9 @@ export interface UserProgress {
   itemsAnalyzed: number;
   quizAnswers: Record<string, number>;
   quizFinished: boolean;
+  treasuryCollection: string[];
+  treasuryStudied: string[];
+  treasuryQuizBest: { score: number; total: number } | null;
 }
 
 const STORAGE_KEY = 'volga_dawn_progress_v1';
@@ -16,6 +19,9 @@ export const DEFAULT_PROGRESS: UserProgress = {
   itemsAnalyzed: 0,
   quizAnswers: {},
   quizFinished: false,
+  treasuryCollection: [],
+  treasuryStudied: [],
+  treasuryQuizBest: null,
 };
 
 export function loadProgress(): UserProgress {
@@ -23,6 +29,17 @@ export function loadProgress(): UserProgress {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<UserProgress>;
+    const quizBest =
+      parsed.treasuryQuizBest &&
+      typeof parsed.treasuryQuizBest === 'object' &&
+      typeof parsed.treasuryQuizBest.score === 'number' &&
+      typeof parsed.treasuryQuizBest.total === 'number'
+        ? {
+            score: parsed.treasuryQuizBest.score,
+            total: parsed.treasuryQuizBest.total,
+          }
+        : null;
+
     return {
       playsViewed: Array.isArray(parsed.playsViewed) ? parsed.playsViewed : [],
       charactersChatted: Array.isArray(parsed.charactersChatted) ? parsed.charactersChatted : [],
@@ -34,6 +51,13 @@ export function loadProgress(): UserProgress {
       quizAnswers:
         parsed.quizAnswers && typeof parsed.quizAnswers === 'object' ? parsed.quizAnswers : {},
       quizFinished: Boolean(parsed.quizFinished),
+      treasuryCollection: Array.isArray(parsed.treasuryCollection)
+        ? parsed.treasuryCollection
+        : [],
+      treasuryStudied: Array.isArray(parsed.treasuryStudied)
+        ? parsed.treasuryStudied
+        : [],
+      treasuryQuizBest: quizBest,
     };
   } catch {
     return DEFAULT_PROGRESS;

@@ -1,65 +1,111 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { motion } from 'motion/react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
-  AlertCircle,
-  ArrowRight,
   BookOpen,
-  Film,
-  FolderOpen,
-  Link2,
+  Feather,
+  Maximize2,
+  MessageCircle,
+  Minimize2,
+  Pause,
   Play,
   RotateCcw,
-  Upload,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
+import { MuseumFlourishDivider } from './MuseumDecorations';
 import type { AppSection } from './TopBar';
 
-export const DEFAULT_TRAILER_VIDEO_URL =
-  '/assets/aistudio/WhatsApp_Video_2026-12-13_at_04.29.25_5a8edc71.mp4';
+export const TRAILER_VIDEO_URL =
+  '/assets/aistudio/WhatsApp_Video_2026-12-16_at_22.48.42_f5457fcd.mp4';
 
-interface TrailerQuoteItem {
-  id: 'grave' | 'nature' | 'rupture';
-  orderLabel: string;
-  emotionLabel: string;
-  timeSec: number;
-  timeLabel: string;
-  quote: string;
-  thesis: string;
-  analysis: string;
+const VOLGA_CLOUDS_IMAGE_URL =
+  '/src/assets/images/hero_volga_dawn_1797105774362.jpg';
+const KALINOV_PANORAMA_IMAGE_URL =
+  '/src/assets/images/hero_kalinov_summer_volga_1797119463437.jpg';
+const WATERCOLOR_VOLGA_IMAGE_URL =
+  '/src/assets/images/watercolor_volga_dawn_hero_1797109088787.jpg';
+
+interface LiterarySymbolItem {
+  id: string;
+  order: string;
+  subject: string;
+  meaning: string;
+  accentTone: 'emerald' | 'gold' | 'seafoam';
 }
 
-const TRAILER_QUOTES: TrailerQuoteItem[] = [
+const OSTROVSKY_SYMBOLS: LiterarySymbolItem[] = [
   {
-    id: 'grave',
-    orderLabel: '01',
-    emotionLabel: 'Отчаяние и точка невозврата',
-    timeSec: 10,
-    timeLabel: '0:10',
-    quote: '«Мне что домой, что в могилу — всё равно»',
-    thesis: 'Точка невозврата и невыносимость жизни в доме Кабанихи.',
-    analysis:
-      'После признания и общественного позора купеческий дом окончательно теряет для Катерины смысл убежища. Покорное возвращение под постоянный надзор и упрёки Кабанихи героиня ощущает как духовную смерть, поэтому грань между прежней неволей и гибелью стирается.',
+    id: 'storm',
+    order: '01',
+    subject: 'Гроза',
+    meaning:
+      'Символ страха, напряжения, внутреннего конфликта и надвигающихся перемен.',
+    accentTone: 'seafoam',
   },
   {
-    id: 'nature',
-    orderLabel: '02',
-    emotionLabel: 'Светлая печаль и жажда покоя',
-    timeSec: 38,
-    timeLabel: '0:38',
-    quote: '«Весной на ней травка вырастает мягкая…»',
-    thesis: 'Светлая поэтичная мечта Катерины о покое и единении с природой.',
-    analysis:
-      'Даже на пороге трагического решения речь героини наполнена живыми, нежными образами: тёплое солнце, дождь, мягкая трава, пение птиц и расцветающие цветы. Катерина тянется не к мраку, а к естественной гармонии, чистоте и тишине вольного мира.',
+    id: 'volga',
+    order: '02',
+    subject: 'Волга',
+    meaning:
+      'Символ свободы, широкого мира и стремления вырваться из ограничений.',
+    accentTone: 'emerald',
   },
   {
-    id: 'rupture',
-    orderLabel: '03',
-    emotionLabel: 'Внутренний бунт и отрешение',
-    timeSec: 63,
-    timeLabel: '1:03',
-    quote: '«И дом мне противен, и стены мне противны…»',
-    thesis: 'Окончательный разрыв героини с «тёмным царством».',
-    analysis:
-      'Троекратный повтор слова «противен» передаёт предельное отторжение фальшивого уклада Калинова, где внешнее благочестие прикрывает жестокость. Катерина отвергает лицемерное существование («ходят, говорят…») и отказывается притворяться ради выживания.',
+    id: 'katerina',
+    order: '03',
+    subject: 'Катерина',
+    meaning:
+      'Образ человека, который стремится к искренности и свободе, но сталкивается с жестокими общественными правилами.',
+    accentTone: 'gold',
+  },
+  {
+    id: 'kabanikha',
+    order: '04',
+    subject: 'Молчание Кабанихи',
+    meaning:
+      'Знак столкновения с последствиями собственной власти.',
+    accentTone: 'gold',
+  },
+  {
+    id: 'tikhon-boris',
+    order: '05',
+    subject: 'Боль Тихона и Бориса',
+    meaning:
+      'Отражение запоздалого осознания того, что Катерине не хватало поддержки.',
+    accentTone: 'emerald',
+  },
+];
+
+interface ReflectionQuestionItem {
+  id: number;
+  question: string;
+  guidingNote: string;
+}
+
+const REFLECTION_QUESTIONS: ReflectionQuestionItem[] = [
+  {
+    id: 1,
+    question: 'Почему Катерина так стремилась к свободе?',
+    guidingNote:
+      'Подумайте о разнице между её светлым детством и жизнью в доме Кабановых, где каждое чувство подавлялось страхом.',
+  },
+  {
+    id: 2,
+    question: 'Кто из героев мог поддержать её?',
+    guidingNote:
+      'Оцените поступки Тихона, Бориса, Варвары и Кулигина: почему каждый из них не решился защитить Катерину вовремя?',
+  },
+  {
+    id: 3,
+    question: 'Что символизирует гроза в финале?',
+    guidingNote:
+      'Сопоставьте природную стихию над Волгой с душевной бурей героини и тревогой всего города Калинова.',
+  },
+  {
+    id: 4,
+    question: 'Изменилось ли отношение к Кабанихе после этой сцены?',
+    guidingNote:
+      'Обратите внимание на её молчание и опущенные глаза: что происходит с безграничной властью перед лицом трагедии?',
   },
 ];
 
@@ -81,207 +127,219 @@ export function TrailerView({
   onNavigate,
 }: TrailerViewProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const objectUrlRef = useRef<string | null>(null);
-
-  const [videoSrc, setVideoSrc] = useState<string>(DEFAULT_TRAILER_VIDEO_URL);
-  const [sourceKind, setSourceKind] = useState<'default' | 'upload' | 'path'>('default');
-  const [sourceName, setSourceName] = useState<string>('Фрагмент сцены: Монолог Катерины');
-  const [pathInput, setPathInput] = useState<string>('');
-  const [loaderOpen, setLoaderOpen] = useState<boolean>(false);
+  const playerSectionRef = useRef<HTMLElement | null>(null);
+  const playerFrameRef = useRef<HTMLDivElement | null>(null);
+  const discussionRef = useRef<HTMLDivElement | null>(null);
 
   const [videoError, setVideoError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState<number>(0);
   const [duration, setDuration] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
-  const [activeQuoteId, setActiveQuoteId] = useState<TrailerQuoteItem['id']>('grave');
+  const [discussionOpen, setDiscussionOpen] = useState<boolean>(false);
+  const [selectedQuestionId, setSelectedQuestionId] = useState<number>(1);
+  const [notesByQuestion, setNotesByQuestion] = useState<Record<number, string>>({});
 
-  useEffect(() => {
-    return () => {
-      if (objectUrlRef.current) {
-        URL.revokeObjectURL(objectUrlRef.current);
-        objectUrlRef.current = null;
-      }
-    };
-  }, []);
-
-  const currentPlaybackQuoteId = (() => {
-    if (sourceKind !== 'default') return null;
-    if (currentTime >= 56) return 'rupture';
-    if (currentTime >= 25) return 'nature';
-    if (currentTime >= 5) return 'grave';
-    return null;
-  })();
-
-  const handleSelectQuote = (item: TrailerQuoteItem) => {
-    setActiveQuoteId(item.id);
+  const togglePlayPause = useCallback(() => {
     const video = videoRef.current;
     if (!video || videoError) return;
+    if (video.paused || video.ended) {
+      if (video.ended) {
+        video.currentTime = 0;
+      }
+      void video.play().catch(() => {
+        setVideoError('Не удалось запустить воспроизведение видео.');
+      });
+    } else {
+      video.pause();
+    }
+  }, [videoError]);
 
-    if (sourceKind === 'default' || (duration > 0 && item.timeSec < duration)) {
+  const toggleMute = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+  }, []);
+
+  const enterFullscreen = useCallback(() => {
+    setIsFullscreen(true);
+    const el = playerFrameRef.current;
+    if (el && el.requestFullscreen && !document.fullscreenElement) {
       try {
-        video.currentTime = item.timeSec;
-        void video.play().catch(() => {
-          // User gesture restrictions handled gracefully; timecode is still updated
+        void el.requestFullscreen().catch(() => {
+          // Graceful fixed-viewport fullscreen fallback when embedded frame restricts native API
         });
       } catch {
-        // Ignore seek errors on unready media
+        // Ignore native restriction
       }
     }
+  }, []);
+
+  const exitFullscreen = useCallback(() => {
+    setIsFullscreen(false);
+    if (document.fullscreenElement) {
+      try {
+        void document.exitFullscreen().catch(() => {
+          // Ignore exitFullscreen errors
+        });
+      } catch {
+        // Ignore
+      }
+    }
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    if (isFullscreen) {
+      exitFullscreen();
+    } else {
+      enterFullscreen();
+    }
+  }, [enterFullscreen, exitFullscreen, isFullscreen]);
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      if (!document.fullscreenElement) {
+        setIsFullscreen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && isFullscreen) {
+        exitFullscreen();
+      }
+    };
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [exitFullscreen, isFullscreen]);
+
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isFullscreen]);
+
+  const handleSeek = (nextTime: number) => {
+    const video = videoRef.current;
+    if (!video || !Number.isFinite(nextTime)) return;
+    video.currentTime = nextTime;
+    setCurrentTime(nextTime);
   };
 
-  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith('video/')) {
-      setVideoError('Пожалуйста, выберите видеофайл (MP4, WebM или MOV).');
-      return;
+  const handleReplayFinale = () => {
+    const video = videoRef.current;
+    playerSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (!video || videoError) return;
+    try {
+      video.currentTime = 0;
+      video.muted = false;
+      setIsMuted(false);
+      void video.play().catch(() => {
+        // Ignore autoplay restriction if triggered unexpectedly
+      });
+    } catch {
+      // Ignore media error
     }
-
-    if (objectUrlRef.current) {
-      URL.revokeObjectURL(objectUrlRef.current);
-      objectUrlRef.current = null;
-    }
-
-    const previewUrl = URL.createObjectURL(file);
-    objectUrlRef.current = previewUrl;
-    setVideoError(null);
-    setVideoSrc(previewUrl);
-    setSourceKind('upload');
-    setSourceName(file.name);
-    setCurrentTime(0);
-    setDuration(0);
-    setIsPlaying(false);
-    event.target.value = '';
   };
 
-  const handleApplyPath = (event: FormEvent) => {
-    event.preventDefault();
-    const trimmed = pathInput.trim();
-    if (!trimmed) {
-      setVideoError('Укажите путь к локальному файлу или корректный адрес видео.');
-      return;
-    }
-    if (!/^(\/|https?:\/\/|blob:)/i.test(trimmed)) {
-      setVideoError(
-        'Путь должен начинаться с «/» (например, /assets/video.mp4) или «https://».',
-      );
-      return;
-    }
-
-    if (objectUrlRef.current) {
-      URL.revokeObjectURL(objectUrlRef.current);
-      objectUrlRef.current = null;
-    }
-
-    setVideoError(null);
-    setVideoSrc(trimmed);
-    setSourceKind('path');
-    setSourceName(trimmed);
-    setCurrentTime(0);
-    setDuration(0);
-    setIsPlaying(false);
+  const handleToggleDiscussion = () => {
+    setDiscussionOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        window.setTimeout(() => {
+          discussionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 120);
+      }
+      return next;
+    });
   };
 
-  const handleResetToDefault = () => {
-    if (objectUrlRef.current) {
-      URL.revokeObjectURL(objectUrlRef.current);
-      objectUrlRef.current = null;
-    }
-    setVideoError(null);
-    setVideoSrc(DEFAULT_TRAILER_VIDEO_URL);
-    setSourceKind('default');
-    setSourceName('Фрагмент сцены: Монолог Катерины');
-    setPathInput('');
-    setCurrentTime(0);
-    setDuration(0);
-    setIsPlaying(false);
-  };
-
-  const activeQuote =
-    TRAILER_QUOTES.find((q) => q.id === activeQuoteId) ?? TRAILER_QUOTES[0];
+  const activeQuestion =
+    REFLECTION_QUESTIONS.find((q) => q.id === selectedQuestionId) ??
+    REFLECTION_QUESTIONS[0];
+  const progressPercent =
+    duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
 
   return (
-    <div className="relative min-h-[calc(100vh-68px)] overflow-hidden bg-gradient-to-b from-[#090F19] via-[#0E1624] to-[#0B111C] text-[#EFECE4]">
-      {/* Subtle nocturnal atmospheric highlights */}
+    <div className="relative min-h-[calc(100vh-68px)] overflow-hidden bg-[#FFF8E9] text-[#252A26]">
+      {/* Subtle 19th-century Volga dawn & gold atmospheric wash */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            'radial-gradient(ellipse 70% 45% at 24% 12%, rgba(71, 124, 120, 0.16), transparent 60%), radial-gradient(ellipse 55% 40% at 82% 24%, rgba(182, 154, 97, 0.10), transparent 62%)',
+          backgroundImage:
+            'radial-gradient(ellipse 68% 42% at 15% 6%, rgba(169, 189, 160, 0.28), transparent 62%), radial-gradient(ellipse 58% 38% at 88% 12%, rgba(244, 212, 107, 0.22), transparent 60%), radial-gradient(ellipse 60% 45% at 50% 85%, rgba(169, 216, 232, 0.22), transparent 65%)',
         }}
       />
 
-      <div className="relative mx-auto max-w-[1360px] space-y-10 px-6 py-10 lg:py-14">
-        {/* Page Header */}
+      <div className="relative mx-auto max-w-[1200px] space-y-14 px-5 py-10 sm:px-6 lg:py-14">
+        {/* 1. Literary Museum Header */}
         <motion.header
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-5 border-b border-[#B69A61]/25 pb-8"
+          className="space-y-4 border-b border-[#C29F53]/35 pb-8"
         >
-          <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#98A6B3]">
-            <span>Трейлер проекта</span>
-            <span aria-hidden="true" className="text-[#B69A61]">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-[#5B6059]">
+            <span className="text-[#294E3B]">Финальный эпизод</span>
+            <span aria-hidden="true" className="text-[#C29F53]">
               ·
             </span>
             <span>А. Н. Островский «Гроза»</span>
-            <span aria-hidden="true" className="text-[#B69A61]">
+            <span aria-hidden="true" className="text-[#C29F53]">
               ·
             </span>
-            <span>Действие V, явление IV</span>
+            <span className="text-[#6E5010]">Калинов · Берег Волги</span>
           </div>
 
-          <div className="space-y-2.5">
-            <h1 className="font-serif text-4xl font-semibold leading-[1.06] tracking-[0.01em] text-[#F7F3E9] sm:text-5xl lg:text-[3.35rem]">
-              Трейлер проекта: Голос Катерины
+          <div className="space-y-2">
+            <h1 className="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#252A26] sm:text-5xl">
+              Трейлер постановки «Гроза»
             </h1>
-            <p className="font-serif text-xl italic text-[#9DC2BE] sm:text-2xl">
-              Трейлер к драме А. Н. Островского «Гроза»: Монолог Катерины
+            <p className="font-serif text-xl italic text-[#1F4E63] sm:text-2xl">
+              Финал драмы: берег Волги, надвигающаяся буря и голос человеческой души
             </p>
           </div>
 
-          <div className="flex items-center gap-3" aria-hidden="true">
-            <div className="h-px w-16 bg-[#B69A61]/65" />
-            <div className="h-1.5 w-1.5 rotate-45 border border-[#B69A61]" />
-            <div className="h-px max-w-[200px] flex-1 bg-[#B69A61]/30" />
-          </div>
-
-          <p className="max-w-4xl text-[15px] leading-relaxed tracking-[0.01em] text-[#CBD3DC] sm:text-base">
-            В этом ключевом фрагменте разворачивается внутренняя трагедия главной героини,
-            оказавшейся на грани отчаяния между жестокими законами «тёмного царства»
-            Калинова и жаждой внутренней свободы. В полумраке ночной сцены Катерина
-            произносит свой прощальный монолог: для неё возвращение в ненавистный дом
-            равносильно гибели, а единственным утешением кажется покой среди живой
-            природы — под тёплым солнцем, травой и пением птиц. Эта сцена передаёт
-            главную эмоциональную вершину пьесы и помогает глубже прочувствовать выбор
-            героини перед надвигающейся грозой.
-          </p>
+          <MuseumFlourishDivider accentColor="#C29F53" />
         </motion.header>
 
-        {/* Main 2-column stage: Cinema Player + Scene Card (left) & Interactive Quotes Deck (right) */}
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-          {/* Left 7 columns: Hero Video Player + "О чём эта сцена" */}
-          <motion.section
-            aria-label="Видеоплеер трейлера и описание сцены"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-6 lg:col-span-7"
-          >
-            {/* Cinema Frame */}
-            <div className="rounded-xl border border-[#B69A61]/35 bg-[#070B12] p-3 shadow-[0_24px_64px_-20px_rgba(71,124,120,0.28),0_0_42px_-16px_rgba(182,154,97,0.18)] sm:p-4">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#B69A61]/20 bg-[#04070C] sm:aspect-video">
-                {!videoError ? (
+        {/* 2. Main Finale Video Player */}
+        <motion.section
+          ref={playerSectionRef}
+          aria-label="Видеоплеер финальной сцены постановки Гроза"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-4"
+        >
+          <div className="rounded-2xl border border-[#C29F53]/45 bg-[#FFFDF7] p-2.5 shadow-[0_22px_52px_-26px_rgba(37,42,38,0.28)] sm:p-4">
+            <div
+              ref={playerFrameRef}
+              className={
+                isFullscreen
+                  ? 'fixed inset-0 z-[9999] flex h-[100vh] w-[100vw] items-center justify-center bg-[#0B1218]'
+                  : 'relative aspect-video w-full overflow-hidden rounded-xl bg-[#10181D]'
+              }
+            >
+              {!videoError ? (
+                <>
                   <video
                     ref={videoRef}
-                    src={videoSrc}
-                    controls
+                    src={TRAILER_VIDEO_URL}
                     playsInline
                     preload="metadata"
+                    onClick={togglePlayPause}
                     onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
                     onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
                     onPlay={() => setIsPlaying(true)}
@@ -290,272 +348,445 @@ export function TrailerView({
                     onError={() => {
                       setIsPlaying(false);
                       setVideoError(
-                        'Не удалось загрузить видеофайл по указанному источнику. Проверьте путь или загрузите видео с устройства.',
+                        'Не удалось загрузить финальное видео. Проверьте наличие файла /assets/aistudio/WhatsApp_Video_2026-12-16_at_22.48.42_f5457fcd.mp4.',
                       );
                     }}
-                    className="h-full w-full object-contain"
+                    className={
+                      isFullscreen
+                        ? 'h-full w-full cursor-pointer object-contain'
+                        : 'h-full w-full cursor-pointer object-cover'
+                    }
                   />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-4 bg-gradient-to-b from-[#0D1523] to-[#070B12] p-6 text-center">
-                    <AlertCircle className="h-9 w-9 text-[#D99B78]" />
-                    <div className="max-w-md space-y-1.5">
-                      <p className="font-serif text-xl font-semibold text-[#F7F3E9]">
-                        Видеофайл не воспроизводится
-                      </p>
-                      <p className="text-sm leading-relaxed text-[#A7B3C0]">{videoError}</p>
-                    </div>
+
+                  {/* Center Play overlay when paused */}
+                  {!isPlaying && (
                     <button
                       type="button"
-                      onClick={handleResetToDefault}
-                      className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-[#B69A61]/55 bg-[#152033] px-4 py-2 text-sm font-medium text-[#F7F3E9] transition-colors hover:bg-[#1E2D45]"
+                      onClick={togglePlayPause}
+                      aria-label="Воспроизвести финальный трейлер"
+                      className="group absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-[#10181D]/28 transition-colors hover:bg-[#10181D]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29F53]"
                     >
-                      <RotateCcw className="h-4 w-4 text-[#B69A61]" />
-                      <span>Вернуть видео проекта</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* Player footer strip & source switch */}
-              <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs text-[#9AA6B4]">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <Film className="h-4 w-4 shrink-0 text-[#B69A61]" />
-                  <span className="truncate font-medium text-[#E5E0D5]" title={sourceName}>
-                    {sourceName}
-                  </span>
-                  <span aria-hidden="true" className="text-[#B69A61]">
-                    ·
-                  </span>
-                  <span className="font-mono tabular-nums text-[#9DC2BE] shrink-0">
-                    {formatClock(currentTime)} / {formatClock(duration || 74)}
-                  </span>
-                  <span aria-hidden="true" className="hidden sm:inline text-[#B69A61]">
-                    ·
-                  </span>
-                  <span className="hidden sm:inline text-[#9AA6B4] shrink-0">
-                    {isPlaying ? 'Идёт воспроизведение' : 'Готово к просмотру'}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {sourceKind !== 'default' && (
-                    <button
-                      type="button"
-                      onClick={handleResetToDefault}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#E5E0D5] transition-colors hover:bg-white/10 whitespace-nowrap shrink-0"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5 text-[#B69A61]" />
-                      <span>Видео проекта</span>
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full border border-[#F4D46B]/80 bg-[#294E3B]/92 text-[#FFF8E9] shadow-[0_14px_34px_rgba(0,0,0,0.42)] backdrop-blur-sm transition-transform duration-200 group-hover:scale-105 sm:h-20 sm:w-20">
+                        <Play className="ml-1 h-7 w-7 fill-current sm:h-8 sm:w-8" />
+                      </span>
                     </button>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => setLoaderOpen((prev) => !prev)}
-                    aria-expanded={loaderOpen}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#B69A61]/45 bg-[#131D2D] px-3 py-1.5 text-xs font-medium text-[#EFECE4] transition-colors hover:border-[#B69A61] hover:bg-[#19263A] whitespace-nowrap shrink-0"
-                  >
-                    <FolderOpen className="h-3.5 w-3.5 text-[#B69A61]" />
-                    <span>{loaderOpen ? 'Скрыть подключение' : 'Подключить своё видео'}</span>
-                  </button>
-                </div>
-              </div>
+                  {/* Custom Museum Player Control Bar */}
+                  <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#0B1218]/92 via-[#0B1218]/68 to-transparent px-3 pt-10 pb-3 sm:px-5 sm:pb-4">
+                    <div className="space-y-2.5">
+                      {/* Scrubber */}
+                      <div className="relative flex items-center">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/25">
+                          <div
+                            className="h-full rounded-full bg-[#C29F53] transition-[width] duration-100"
+                            style={{ width: `${progressPercent}%` }}
+                          />
+                        </div>
+                        <input
+                          type="range"
+                          min={0}
+                          max={duration || 25}
+                          step={0.1}
+                          value={currentTime}
+                          onChange={(e) => handleSeek(Number(e.target.value))}
+                          aria-label="Перемотка видео"
+                          className="absolute inset-0 h-5 w-full cursor-pointer opacity-0"
+                        />
+                      </div>
 
-              {/* Local file upload & custom path bar */}
-              {loaderOpen && (
-                <div className="mt-3 space-y-3 rounded-lg border border-[#B69A61]/25 bg-[#0D1522] p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="space-y-0.5">
-                      <p className="text-xs font-semibold text-[#F7F3E9]">
-                        Локальный видеофайл или путь к записи
-                      </p>
-                      <p className="text-xs text-[#98A6B3]">
-                        Откройте видео с устройства для предпросмотра в браузере или укажите путь к файлу.
-                      </p>
+                      {/* Buttons Row */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#FFF8E9]">
+                        <div className="flex items-center gap-2 sm:gap-3">
+                          <button
+                            type="button"
+                            onClick={togglePlayPause}
+                            aria-label={isPlaying ? 'Поставить на паузу' : 'Воспроизвести'}
+                            className="inline-flex h-10 min-w-[40px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#C29F53]/60 bg-[#294E3B]/90 px-3.5 text-xs font-medium text-[#FFF8E9] transition-colors hover:bg-[#335F48] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4D46B] whitespace-nowrap"
+                          >
+                            {isPlaying ? (
+                              <>
+                                <Pause className="h-4 w-4 shrink-0" />
+                                <span>Пауза</span>
+                              </>
+                            ) : (
+                              <>
+                                <Play className="h-4 w-4 shrink-0 fill-current" />
+                                <span>Смотреть</span>
+                              </>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={toggleMute}
+                            aria-label={isMuted ? 'Включить звук' : 'Выключить звук'}
+                            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-white/20 bg-white/10 text-[#FFF8E9] transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4D46B]"
+                          >
+                            {isMuted ? (
+                              <VolumeX className="h-4 w-4" />
+                            ) : (
+                              <Volume2 className="h-4 w-4" />
+                            )}
+                          </button>
+
+                          <span className="font-mono text-xs text-[#E5DEC9] tabular-nums">
+                            {formatClock(currentTime)} / {formatClock(duration || 25)}
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={toggleFullscreen}
+                          aria-label={
+                            isFullscreen
+                              ? 'Выйти из полноэкранного режима'
+                              : 'Открыть в полноэкранном режиме'
+                          }
+                          className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-[#C29F53]/55 bg-[#121D24]/85 px-3.5 text-xs font-medium text-[#FFF8E9] transition-colors hover:border-[#F4D46B] hover:bg-[#1A2A34] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4D46B] whitespace-nowrap"
+                        >
+                          {isFullscreen ? (
+                            <>
+                              <Minimize2 className="h-4 w-4 text-[#F4D46B]" />
+                              <span>Свернуть</span>
+                            </>
+                          ) : (
+                            <>
+                              <Maximize2 className="h-4 w-4 text-[#F4D46B]" />
+                              <span>На весь экран</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
                     </div>
-
-                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#245B4A] px-3.5 py-2 text-xs font-medium text-[#F7F3E9] transition-colors hover:bg-[#1C483B] whitespace-nowrap shrink-0">
-                      <Upload className="h-3.5 w-3.5" />
-                      <span>Выбрать видеофайл</span>
-                      <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="video/*"
-                        onChange={handleFileChange}
-                        className="sr-only"
-                      />
-                    </label>
                   </div>
-
-                  <form
-                    onSubmit={handleApplyPath}
-                    className="flex flex-col gap-2 sm:flex-row sm:items-center"
-                  >
-                    <div className="relative flex-1">
-                      <Link2 className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#7E8C9B]" />
-                      <input
-                        type="text"
-                        value={pathInput}
-                        onChange={(e) => setPathInput(e.target.value)}
-                        placeholder="Например: /assets/aistudio/katerina_monologue.mp4"
-                        aria-label="Путь к локальному видеофайлу или URL"
-                        className="w-full rounded-md border border-white/15 bg-[#070B12] py-2 pl-9 pr-3 text-xs text-[#F7F3E9] placeholder:text-[#6E7C8B] focus:border-[#B69A61] focus:outline-none"
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      className="cursor-pointer rounded-md border border-[#B69A61]/55 bg-[#172336] px-4 py-2 text-xs font-medium text-[#F7F3E9] transition-colors hover:bg-[#1F2F48] whitespace-nowrap shrink-0"
-                    >
-                      Подключить путь
-                    </button>
-                  </form>
+                </>
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#152028] p-6 text-center text-[#FFF8E9]">
+                  <p className="font-serif text-2xl font-semibold">
+                    Видеофайл временно недоступен
+                  </p>
+                  <p className="max-w-lg text-sm leading-relaxed text-[#CBD3DC]">
+                    {videoError}
+                  </p>
                 </div>
               )}
             </div>
+          </div>
 
-            {/* Card: О чём эта сцена */}
-            <article className="rounded-xl border border-[#B69A61]/30 bg-[#121B29]/95 p-6 shadow-sm sm:p-7">
-              <div className="mb-3 flex items-center gap-2.5">
-                <BookOpen className="h-4 w-4 text-[#B69A61]" />
-                <h2 className="font-serif text-2xl font-semibold tracking-[0.01em] text-[#F7F3E9]">
-                  О чём эта сцена
-                </h2>
-              </div>
-              <p className="text-[15px] leading-relaxed tracking-[0.01em] text-[#D7DEE6]">
-                «В этом ключевом фрагменте разворачивается внутренняя трагедия Катерины,
-                оказавшейся на грани отчаяния между жестокими законами Калинова и жаждой
-                свободы. В полумраке ночной сцены героиня произносит свой прощальный
-                монолог: возвращение в ненавистный дом для неё равносильно гибели, а
-                единственным утешением кажется покой среди живой природы — под солнцем,
-                мягкой травой и пением птиц».
-              </p>
-            </article>
-          </motion.section>
+          <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[#5B6059]">
+            <span>Постановка по драме А. Н. Островского · Финал на берегу Волги</span>
+            <span className="text-[#6E5010]">
+              Нажмите на экран или кнопку «Смотреть», чтобы начать просмотр
+            </span>
+          </div>
+        </motion.section>
 
-          {/* Right 5 columns: Interactive block «Цитаты и эмоции сцены» */}
-          <motion.aside
-            aria-label="Цитаты и эмоции сцены"
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-4 lg:col-span-5"
-          >
-            <div className="space-y-1.5">
-              <h2 className="font-serif text-3xl font-semibold tracking-[0.01em] text-[#F7F3E9]">
-                Цитаты и эмоции сцены
-              </h2>
-              <p className="text-sm leading-relaxed text-[#A3B0BD]">
-                Выберите реплику из монолога, чтобы изучить её смысл и перейти к нужному
-                фрагменту сцены.
-              </p>
-            </div>
-
-            <div className="space-y-3.5">
-              {TRAILER_QUOTES.map((item) => {
-                const isSelected = activeQuote.id === item.id;
-                const isLiveMoment = currentPlaybackQuoteId === item.id && isPlaying;
-
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => handleSelectQuote(item)}
-                    aria-pressed={isSelected}
-                    className={`group block w-full cursor-pointer rounded-xl border p-5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B69A61] ${
-                      isSelected
-                        ? 'border-[#B69A61]/75 bg-[#172336] shadow-[0_14px_34px_-16px_rgba(182,154,97,0.28)]'
-                        : 'border-[#B69A61]/20 bg-[#111927]/85 hover:border-[#B69A61]/45 hover:bg-[#152031]'
-                    }`}
-                  >
-                    {/* Unboxed typographic metadata line */}
-                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex flex-wrap items-center gap-2 text-[#98A6B3]">
-                        <span className="font-mono font-medium text-[#B69A61] tabular-nums">
-                          {item.orderLabel}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className={isSelected ? 'text-[#A9C2BF]' : ''}>
-                          {item.emotionLabel}
-                        </span>
-                      </div>
-                      <span className="font-mono text-[#9DC2BE] tabular-nums">
-                        {isLiveMoment ? `Сейчас · ${item.timeLabel}` : item.timeLabel}
-                      </span>
-                    </div>
-
-                    <blockquote className="font-serif text-[1.35rem] font-semibold leading-snug tracking-[0.01em] text-[#F7F3E9] group-hover:text-[#FFF8EB]">
-                      {item.quote}
-                    </blockquote>
-
-                    <p className="mt-2 text-sm leading-relaxed text-[#C2CBD5]">
-                      {item.thesis}
-                    </p>
-
-                    {isSelected ? (
-                      <div className="mt-4 space-y-3 border-t border-[#B69A61]/25 pt-3.5">
-                        <p className="text-[13.5px] leading-relaxed text-[#D8DFE7]">
-                          {item.analysis}
-                        </p>
-                        {sourceKind === 'default' && !videoError && (
-                          <div className="flex items-center gap-2 text-xs font-medium text-[#B69A61]">
-                            <Play className="h-3.5 w-3.5" />
-                            <span>Перейти к фрагменту на {item.timeLabel}</span>
-                          </div>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#98A6B3] transition-colors group-hover:text-[#B69A61]">
-                        <span>Открыть разбор для школьников</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </div>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </motion.aside>
-        </div>
-
-        {/* Next Step Callout Banner */}
+        {/* 3. Описание финальной сцены */}
         <motion.section
+          aria-labelledby="finale-scene-heading"
           initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-xl border border-[#B69A61]/40 bg-gradient-to-r from-[#131C2B] via-[#172335] to-[#13202A] p-7 shadow-[0_18px_48px_-24px_rgba(0,0,0,0.6)] sm:p-9"
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="grid grid-cols-1 items-center gap-8 border-t border-[#C29F53]/30 pt-12 lg:grid-cols-12 lg:gap-10"
         >
-          <div className="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-            <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#B69A61]">
-                Следующий шаг проекта
+          <div className="space-y-5 lg:col-span-7">
+            <div className="space-y-2">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#294E3B]">
+                Описание финальной сцены
               </p>
-              <h2 className="font-serif text-3xl font-semibold tracking-[0.01em] text-[#F7F3E9]">
-                Откройте собственную страницу по мотивам «Грозы»
+              <h2
+                id="finale-scene-heading"
+                className="font-serif text-3xl font-semibold leading-tight text-[#252A26] sm:text-4xl"
+              >
+                Последняя сцена: когда гроза становится символом судьбы
               </h2>
-              <p className="text-sm leading-relaxed text-[#C2CBD5]">
-                Перенесите эмоции монолога в творческую мастерскую: придумайте продолжение
-                истории Катерины, подберите иллюстрации и сохраните свою книгу.
+            </div>
+
+            <MuseumFlourishDivider accentColor="#294E3B" />
+
+            <div className="space-y-4 text-[16px] leading-[1.72] text-[#252A26]">
+              <p className="editorial-dropcap">
+                В финальном эпизоде на берегу Волги встречаются Катерина, Борис, Тихон и
+                Кабаниха. Над Калиновом сгущаются тучи, усиливается ветер. Катерина
+                произносит слова о свободе, Борис зовёт её, Тихон просит прощения, а
+                Кабаниха молчит и опускает глаза.
+              </p>
+              <p className="text-[#454A44]">
+                Камера постепенно отдаляется, оставляя героев на фоне Волги и
+                надвигающейся грозы.
+              </p>
+            </div>
+          </div>
+
+          <figure className="lg:col-span-5">
+            <div className="portrait-art-frame overflow-hidden">
+              <img
+                src={VOLGA_CLOUDS_IMAGE_URL}
+                alt="Широкая Волга под облачным небом близ старинного города Калинова"
+                className="aspect-[4/3] w-full rounded-lg object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-center text-xs italic text-[#5B6059]">
+              Волжский простор и сгущающиеся облака над старинным Калиновом
+            </figcaption>
+          </figure>
+        </motion.section>
+
+        {/* 4. Литературный анализ: «Что хотел передать Островский?» */}
+        <motion.section
+          aria-labelledby="ostrovsky-meaning-heading"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-8 border-t border-[#C29F53]/30 pt-12"
+        >
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-2xl space-y-2.5">
+              <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#6E5010]">
+                Литературный анализ
+              </p>
+              <h2
+                id="ostrovsky-meaning-heading"
+                className="font-serif text-3xl font-semibold leading-tight text-[#252A26] sm:text-4xl"
+              >
+                Что хотел передать Островский?
+              </h2>
+              <p className="text-[15px] leading-relaxed text-[#5B6059]">
+                В финальной мизансцене каждое слово, жест и природный образ несут глубокий
+                художественный смысл русской классики XIX века.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+            <div className="hidden overflow-hidden rounded-xl border border-[#C29F53]/40 bg-[#FFFDF7] p-1.5 shadow-xs sm:block lg:w-72 shrink-0">
+              <img
+                src={KALINOV_PANORAMA_IMAGE_URL}
+                alt="Панорама старинного волжского города Калинова"
+                className="h-24 w-full rounded-lg object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {OSTROVSKY_SYMBOLS.map((item, idx) => {
+              const accentClass =
+                item.accentTone === 'emerald'
+                  ? 'text-[#294E3B]'
+                  : item.accentTone === 'seafoam'
+                    ? 'text-[#1F4E63]'
+                    : 'text-[#6E5010]';
+
+              return (
+                <article
+                  key={item.id}
+                  className={`album-card rounded-xl p-6 ${
+                    idx === 4 ? 'md:col-span-2 lg:col-span-1' : ''
+                  }`}
+                >
+                  <div className="mb-3 flex items-baseline gap-2.5 border-b border-[#C29F53]/25 pb-2.5">
+                    <span className="font-mono text-xs font-medium text-[#C29F53] tabular-nums">
+                      {item.order}
+                    </span>
+                    <h3 className={`font-serif text-2xl font-semibold ${accentClass}`}>
+                      {item.subject}
+                    </h3>
+                  </div>
+                  <p className="text-[15px] leading-relaxed text-[#252A26]">
+                    {item.meaning}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </motion.section>
+
+        {/* 5. Эмоциональный блок + Интерактивность */}
+        <motion.section
+          aria-labelledby="feel-finale-heading"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="relative overflow-hidden rounded-2xl border border-[#C29F53]/45 bg-[#FFFDF7] p-7 shadow-[0_18px_46px_-26px_rgba(37,42,38,0.22)] sm:p-10"
+        >
+          {/* Atmospheric watercolor background layer */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 opacity-25 lg:block"
+          >
+            <img
+              src={WATERCOLOR_VOLGA_IMAGE_URL}
+              alt=""
+              className="h-full w-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF7] via-[#FFFDF7]/65 to-transparent" />
+          </div>
+
+          <div className="relative max-w-3xl space-y-6">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#294E3B]">
+                <Feather className="h-3.5 w-3.5 text-[#C29F53]" />
+                <span>Эпилог просмотра</span>
+              </div>
+              <h2
+                id="feel-finale-heading"
+                className="font-serif text-3xl font-semibold leading-tight text-[#252A26] sm:text-4xl"
+              >
+                Почувствуй финал
+              </h2>
+            </div>
+
+            <blockquote className="font-serif text-xl italic leading-[1.6] text-[#1F4E63] sm:text-2xl">
+              «Финал „Грозы“ — это не просто завершение истории Катерины. Это напоминание о
+              том, как важно слышать друг друга, уважать чувства человека и не превращать
+              любовь в контроль. Иногда самое страшное — не сама гроза, а равнодушие
+              людей».
+            </blockquote>
+
+            {/* Interactive Actions */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <button
                 type="button"
-                onClick={onCreateMiniBookFromStorm}
-                className="inline-flex cursor-pointer items-center gap-2.5 rounded-md bg-[#B69A61] px-6 py-3.5 text-sm font-semibold text-[#0B111B] shadow-sm transition-colors duration-150 hover:bg-[#C8AD74] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F3E9] whitespace-nowrap shrink-0"
+                onClick={handleReplayFinale}
+                className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg bg-[#294E3B] px-5 py-3 text-sm font-medium text-[#FFF8E9] shadow-xs transition-colors hover:bg-[#1F3D2E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#294E3B] whitespace-nowrap"
               >
-                <span>Создать свою мини-книгу по мотивам «Грозы» →</span>
+                <RotateCcw className="h-4 w-4 shrink-0 text-[#F4D46B]" />
+                <span>Пересмотреть финал</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => onNavigate('katerina')}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-md border border-white/20 bg-white/5 px-5 py-3.5 text-sm font-medium text-[#EFECE4] transition-colors hover:bg-white/10 whitespace-nowrap shrink-0"
+                onClick={handleToggleDiscussion}
+                aria-expanded={discussionOpen}
+                className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 rounded-lg border px-5 py-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C29F53] whitespace-nowrap ${
+                  discussionOpen
+                    ? 'border-[#294E3B] bg-[#A9BDA0]/25 text-[#294E3B]'
+                    : 'border-[#C29F53]/70 bg-[#FFF8E9] text-[#252A26] hover:border-[#294E3B] hover:bg-[#F9F0DB]'
+                }`}
               >
-                <span>Поговорить с Катериной</span>
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#6E5010]" />
+                <span>Обсудить сцену</span>
               </button>
             </div>
           </div>
+
+          {/* Interactive Reflection Questions Drawer */}
+          <AnimatePresence>
+            {discussionOpen && (
+              <motion.div
+                ref={discussionRef}
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="relative overflow-hidden"
+              >
+                <div className="mt-8 border-t border-[#C29F53]/35 pt-7">
+                  <div className="mb-5 space-y-1">
+                    <h3 className="font-serif text-2xl font-semibold text-[#252A26]">
+                      Вопросы для размышления
+                    </h3>
+                    <p className="text-sm text-[#5B6059]">
+                      Выберите вопрос, чтобы осмыслить мотивы героев и записать собственную
+                      мысль.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                    <ol className="space-y-3 lg:col-span-7">
+                      {REFLECTION_QUESTIONS.map((item) => {
+                        const isSelected = item.id === activeQuestion.id;
+                        return (
+                          <li key={item.id}>
+                            <button
+                              type="button"
+                              onClick={() => setSelectedQuestionId(item.id)}
+                              aria-pressed={isSelected}
+                              className={`flex w-full cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-colors ${
+                                isSelected
+                                  ? 'border-[#294E3B]/55 bg-[#F9F0DB]/85'
+                                  : 'border-[#C29F53]/30 bg-[#FFF8E9]/65 hover:border-[#C29F53]/65 hover:bg-[#F9F0DB]/50'
+                              }`}
+                            >
+                              <span className="font-mono text-sm font-semibold text-[#6E5010] tabular-nums">
+                                {item.id}.
+                              </span>
+                              <span className="font-serif text-lg font-semibold leading-snug text-[#252A26]">
+                                {item.question}
+                              </span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
+
+                    <div className="flex flex-col justify-between gap-4 rounded-xl border border-[#C29F53]/35 bg-[#FFF8E9] p-5 lg:col-span-5">
+                      <div className="space-y-2.5">
+                        <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#294E3B]">
+                          Вопрос {activeQuestion.id} · Размышление
+                        </p>
+                        <p className="font-serif text-xl font-semibold leading-snug text-[#252A26]">
+                          {activeQuestion.question}
+                        </p>
+                        <p className="text-sm leading-relaxed text-[#5B6059]">
+                          {activeQuestion.guidingNote}
+                        </p>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <label
+                          htmlFor={`reflection-note-${activeQuestion.id}`}
+                          className="block text-xs font-medium text-[#6E5010]"
+                        >
+                          Ваша заметка по сцене
+                        </label>
+                        <textarea
+                          id={`reflection-note-${activeQuestion.id}`}
+                          rows={3}
+                          value={notesByQuestion[activeQuestion.id] ?? ''}
+                          onChange={(e) =>
+                            setNotesByQuestion((prev) => ({
+                              ...prev,
+                              [activeQuestion.id]: e.target.value,
+                            }))
+                          }
+                          placeholder="Сформулируйте ответ своими словами…"
+                          className="w-full resize-none rounded-lg border border-[#C29F53]/45 bg-[#FFFDF7] px-3.5 py-2.5 text-sm leading-relaxed text-[#252A26] placeholder:text-[#8A8D84] focus:border-[#294E3B] focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.section>
+
+        {/* Quiet Museum Continuation Strip */}
+        <footer className="flex flex-col items-start justify-between gap-4 border-t border-[#C29F53]/30 pt-7 text-sm sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2.5 text-[#5B6059]">
+            <BookOpen className="h-4 w-4 text-[#294E3B]" />
+            <span>Продолжить знакомство с драмой А. Н. Островского «Гроза»</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={onCreateMiniBookFromStorm}
+              className="cursor-pointer rounded-lg border border-[#C29F53]/55 bg-[#FFFDF7] px-4 py-2 text-xs font-semibold text-[#252A26] transition-colors hover:border-[#294E3B] hover:text-[#294E3B] whitespace-nowrap"
+            >
+              Создать свою мини-книгу →
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('katerina')}
+              className="cursor-pointer rounded-lg border border-[#294E3B]/35 bg-[#A9BDA0]/20 px-4 py-2 text-xs font-semibold text-[#294E3B] transition-colors hover:bg-[#A9BDA0]/35 whitespace-nowrap"
+            >
+              Эфир с Катериной
+            </button>
+          </div>
+        </footer>
       </div>
     </div>
   );
